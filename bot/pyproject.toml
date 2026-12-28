@@ -1,0 +1,15 @@
+[project]
+name = "zorr-hub-bot"
+version = "1.0.0"
+description = "Discord spawn reader and event API for Zorr Hub"
+license = "MIT"
+license-files = ["../LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "discord.py-self>=2.0.0",
+    "python-dotenv>=1.2.4",
+    "aiohttp>=3.14.5",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,4698 @@
+﻿
+
+IMPORTANT NOTICE
+- 19/04/2026: One of our admins, MomyX, is involved with hackers, botters & scripters. Do not reach out to MomyX for any type of support, you will likely be scammed out of your account. MomyX's admin privileges have been removed and they are banned from the game forever. 
+- 20/04/2026: A lot of misinformation is being spread around by MomyX. MomyX was not a developer, they haven't written a single line of code for the game nor can they code. MomyX was an in-game moderator, game balancer (changing numbers) & map maker only. If MomyX calls themselves a developer, YOBA is the developer of all flower games since YOBA balanced all of them.
+
+22nd October 2026
+- Fixed game crashing when joining a wave lobby (on newer clients).
+- Fixed petals like Bubble Bombs passing through mobs when a grid cell had over 100 objects. Limit increased to 200 objects.
+- Fixed corrupt squad member's health bar not being red in hud.
+- Fixed Monkey mob skin being extremely laggy with Radiant, Paranormal & Split auras.
+- /claim now shows the time left too if your bonus isn't ready.
+
+18th October 2026
+- Fixed Magnet not picking petals that were out of your view.
+- Jade armor penetrate rate: 20% -> 40%
+- Fixed diggers turning agro when cancer-ed.
+- Fixed username search showing \"Server got error\" when there were special characters.
+- Fixed large full loadout codes not being able to get copied properly on some devices (hopefully).
+- New admin setting: Show Range.
+- More UI stuff can be translated now.
+
+15th-17th October 2026
+- Upgraded EU servers.
+- Fixed damage resetting to 0% when a new squad was created sometimes.
+- To prevent multiboxing, Bloom, Amulet, Halo & Magic Halo no longer work on squad mates that are on the same device.
+- Fixed long username's damage being hidden in mob leaderboard.
+- Fixed drop multiplier showing incorrectly sometimes.
+
+9th October 2026
+- New petal: Jade.
+- Fixed totem indicator not taking into account heal buff from talents and hemoglobin.
+- Talents can be searched now.
+- Fixed Amber not working.
+- Server restart notify time: 15s -> 10m.
+- Gift mass factor: 1x -> 5x.
+
+6th October 2026
+- Fixed honey tiles of pets still showing when other pets were invisible.
+- Minor improvements to tutorial.
+- Fixed orbit speed showing NaN sometimes.
+
+3rd October 2026
+- Elixir spill heal: 4 -> 6.5
+- Coral damage: 55 -> 75
+- Nut damage: 120 -> 140
+- Nut health: 300 -> 325
+- Toilet Paper damage: 80 -> 100
+- Lotus poison reduction: 45 -> 55
+- Antler damage: 0.85 -> 0.80
+- New setting: Show Failed Crafts.
+- Guild member count limit: 50 -> 75
+- Damage of squad members that aren't on the mob leaderboard are also shown now.
+- Golden Honey no longer needs to fall on ground to work.
+
+19th September 2026
+- New aura: Shapeshifter.
+- Added a new assembler recipe.
+- Honey tiles are also rendered in low quality in potato mode now.
+
+12th September 2026
+- Projectile speed is shown in petal stats now.
+- Spin speed indicator now shows the spin speed number.
+- Fixed Magic & Arcane aura not affecting white color in mobs like Bubble.
+- Removed Mythic rarity from craft logs cos they were not even recorded.
+- Fixed searching mobs by their drops not working correctly with variants. 
+
+8th September 2026
+- Fixed daily drop multiplier bug. Sometimes it would show the multiplier active but wouldn't work.
+
+6th September 2026
+- Added \"Select All\" in crafting for mobile users (same function as Shift+Click).
+- Fixed game crashing when Ghost skin was previewed in Shop.
+
+28th August 2026
+- Improved mob hud UI. They no longer take over the entire screen. 
+- Increased Mob Hud Count limit: 10 -> 15.
+
+25th August 2026
+- Omega mob spawns & petal crafts are now notified in our Discord server. Join it!
+- Unique mobs now spawn automatically without needing to kill Omega mobs. Around 5 Unique mobs used to spawn every day, now upto 10 Unique mobs can spawn in a day.
+- Unique mob Ultra drop count: 25 -> 50.
+- Hot Water now makes mobs 1.5x faster.
+- Mass of mobs like Snake scaled by their body segment count.
+
+24th August 2026
+- Fixed shop payment not working in all EU servers and half of AS servers from July. 
+- New aura: Fireworks.
+- New skin: Pointy.
+- Neurotoxin now stacks like before.
+
+23rd August 2026
+- Fixed lower rarity Neurotoxin being able to overpower higher rarity Neurotoxin.
+- Hot Water no longer slows down enemies.
+- Buffed Nitrogen spill rate by 60%.
+- Fixed mobs & pets stopping moving sometimes.
+- Fixed maps going missing on random rare occasions.
+
+17th-18th August 2026
+- New aura: Radioactive.
+- Fixed UI and texts turning into odd colors when some browsers forced dark mode.
+- Radiation range increase is now visually shown.
+- Fixed hiding other petals not hiding glass fragments and other sub petals spawned from petals.
+- If you have more than 500 drops unpicked, Legendary- mobs stop dropping petals now. You are also hit with extremely frequent AFK checks. This doesn't apply in wave lobbies.
+- Removed leaderboards: Mobs Killed & Max Mobs Killed. This is done cos players were AFKing in low rarity zones to get on them and were causing a lot of lag.
+- Lightning now stops striking for 30m upon hitting Legendary- mobs if you strike 50 lightnings on them in under 2m. This is done to reduce lags caused by AFK famers in low rarity zones.
+- Magic Marble fragment time: 0.5s -> 1.5s
+- Bombs no longer explode on NPCs like Titan.
+- Server auto restart time: 30h -> 12h.
+
+14th August 2026
+- Reduced Lightning search range by 25%. This is also done to reduce lags.
+- Fixed Inferno map disappearing randomly.
+
+7th August 2026
+- Fixed Cresant not dropping.
+- Removed AFK omega zones from Astral, Polar & Sands. Single mob spawned used to spawn there with 100% rate.
+- Radiation time is shown now.
+
+30th July 2026
+- New aura: Delulu.
+- Mobs now increase their health & damage by 2.5% every wave after wave 110.
+- Loadouts can be searched by petals too now.
+- Fixed \"Cresant\" spelling.
+
+26th July 2026
+- New petal: Cresant. 
+- New petal: Oobleck.
+- New aura: Voices.
+- Split aura now also spins.
+
+25th July 2026
+- Mobs now increase their health & damage by 5% every wave after wave 100.
+- Totem health: 5 -> 50.
+- New indicator: Totem. Shows current healing of Totem.
+- New aura: Flower.
+- New aura: Super.
+- New aura: Unique.
+- New aura: Split.
+
+24th July 2026
+- Added 17 animated aura skins in shop. 
+- If your level difference with the highest level member in normal squad is over 50, you can't join (just like wave squad).
+- New admin command: /server_ticks.
+- Fixed Meteor not having fire damage.
+- Mob skins like Alien now also display their aura. 
+- Minor UI & performance bug fixes.
+
+21st July 2026
+- New mob: Totem
+- New petal: Totem
+- New petal: Totem Egg
+- Meteor fire damage: 0 -> 60. Stacks.
+- Fern poison: 0 -> 20. Stacks.
+- Elasmosaurus poison: 0 -> 35. Stacks
+- Super+ Magic Fire Bomb fire damage: 20 -> 30.
+- Mobs with stacking poison or fire damage are now indicated in tooltip.
+- Fixed Mimic+Joystick exploit (again).
+- Fixed corrupted players being able to use petals near dummies in spawn area.
+- Chat now expands more when focused to prevent long messages being clipped.
+- Removed duplicate Blood drop from Bat Cave.
+- Added chat flood protection.
+
+20th July 2026
+- Featured petals in shop have been updated.
+
+19th July 2026
+- New skin: Skibini.
+- Joystick damage: 300 -> 400
+- Hot Water drop rate from Geyser: 0.25 -> 0.1
+- Maple drop rate from Mantis: 0.15 -> 0.025
+- Wing drop rate from Soldier Termite: 0.35 -> 0.25
+- Bone drop rate from Dragon: 0.35 -> 0.25
+- Bone drop rate from Hel Beetle: 0.35 -> 0.25
+- Bone drop rate from Toxic Dragon: 0.35 -> 0.25
+- Gamma Ray drop rate from Black Hole & White Hole: 0.33 -> 0.25
+- Laser drop rate from Illuminati: 0.8 -> 0.5
+- Hot Water drop rate from Elasmosaurus: 0.15 -> 0.1
+- Joy Stick drop rate from Gift: 0.2 -> 0.05
+- Fixed Mimic+Joystick exploit.
+
+12-14th July 2026
+- XP of mobs in waves reduced by 35%
+- Fixed white screen game crash bug.
+- Fixed /whisper max length being too small.
+- Antler damage: 1 -> 0.85.
+- If your level difference with the highest level member in wave squad is over 50, you can't join. Removed squad level range reduction post squad level 240.
+- All recent map changes have been removed. 
+- Manhole xp factor: 1x -> 10x
+- Joystick damage: 400 -> 300
+- Hot Water damage: 15 -> 10
+- Fixed squad usernames not being clickable on touch devices.
+- Clicking petals while holding Shift now instantly puts them in inventory.
+
+8th July 2026
+- Squad usernames can be clicked now.
+- Wound no longer falls on the ground with Magic Sapphire. 
+- Fixed agro-ed mobs still chasing you after using Pinky Promise.
+- Laser fire time: 1s -> 1.5s
+
+22th June 2026-6th July 2026
+- Woods slightly adjusted.
+- Reduced mobs in all Bio maps by 20%.
+- Increased Avacado rate & reduced Ant Hole rate in Garden's ant zone.
+- Fixed some custom fonts not working inside game.
+- Removed minimum 0.5% damage requirement in waves to get loot.
+- Magic Grapes lightning poison: 5 -> 7
+- Magic Grapes poison: 12 -> 16
+- Magic Pollen health: 100 -> 145
+- Magic Hel Lightning lightning damage: 10 -> 16
+- Magic Hel Lightning lightning fire damage: 0.6 -> 1.2
+- Magic Usain Bolt lightning damage: 10 -> 15
+- Magic Usain Bolt lightning poison: 1.8 -> 3.2
+- Magic Lightning damage: 18 -> 24
+- Magic Tomato damage: 55 -> 75
+- Magic Claw damage: 90 -> 115
+- Magic Bur armor percent debuff buffed
+- Magic Bur mana cost: 30 -> 15
+- Magic Fire health: 120 -> 160
+- Magic Fire fire damage: 15 -> 21
+- Magic Gas health: 275 -> 325
+- Magic Gas damage: 2 -> 4
+- Magic Gas poison: 35 -> 50
+- Magic Stardust radiation fire: 3 -> 6
+- Magic Stardust radiation poison: 20 -> 25
+- Magic Pipe Bomb explosion: 300 -> 420
+- Magic Antimatter flower explosion: 75 -> 110
+- Laser health: 900 -> 750
+- Laser fire time: 2s -> 1s
+- Maple damage: 100 -> 135
+- Spikeball damage: 150 -> 160
+- Tooth reload: 2s -> 1.5s
+- Fixed Magic Quartz working with no mana.
+- Forest reworked.
+- New petal: Magic Nitro.
+- Omega & Unique Bubble & Acid Bubble Egg pet count: 6 -> 4
+- Buffed Omega & Unique Nitro.
+- Pangea reworked.
+- Ocean, Sea & Waterways have been re-adjusted. Ocean rates have been buffed.
+- Sands & Wastelands slightly re-adjusted.
+- DVD fire damage: 20 -> 7
+- Garden map reworked. 
+- Fixed Magic Starfish mana regen not getting by Hemoglobin on the client. It always worked on the server.
+- Level 240 players can no longer squad with level 270+ players in waves.
+- Minor UI bug fixes.
+
+17th June 2026
+- Maple damage: 200 -> 100.
+
+10th June 2026
+- Fixed Magic Sapphire effect not going away when it was removed or your man fell too low.
+- All magic petals now drain mana even if they are on ground.
+- Fixed petal tooltips not disappearing sometimes.
+- Fixed a minor memory leak issue.
+
+6th June 2026
+- Corrupt flowers can no longer use petals in even more low rarity zones to futher reduce spawn kills.
+
+4th June 2026
+- Profiles now also shows owned mob skins.
+- New skin: Pipeman.
+
+29th May 2026
+- New command: /craft_block
+- New command: /craft_unblock
+- New command: /craft_unblock_all
+
+24th May 2026
+- Fixed command helper for /join_squad.
+- Fixed tab key auto completing to admin commands sometimes. 
+- Fixed players noclipping in waves when there are too many mobs.
+
+9-20th May 2026
+- Ultra Velociraptor Egg now spawns Mythic pet at 1s reload.
+- Buffed Fern Egg.
+- Fixed Topaz armor disabling for 1 tick when changing petals.
+- Adjusted mobs & removed some walls in Drains (3rd Sewers map).
+- Reduced Angelic mob heal range by 80% in waves.
+- Adjusted mobs in Gutter (2nd Sewers map).
+- Increased mobs in Sea (2nd Ocean map). Fixed Oracle not spawning.
+- Increased mobs in Waters (3rd Ocean map).
+- Increased mobs in (2nd Ocean map).
+- Increased mobs in Micro (3rd Bio map).
+- Increased mobs in Lab (2nd Bio map).
+- Increased mobs in early zones of Glacier (2nd Arctic map).
+- Increased mobs in early zones of Polar (3rd Arctic map).
+- Diggers no longer push flowers.
+- Adjusted mobs in Null (3rd Void map). Reduced and turned easier.
+- Adjusted mobs in Astral (2nd Void map). Reduced and turned easier.
+- Unique Acid Bubble now spawns Unique pets. 
+- Ultra Velociraptor egg reload: 27s -> 35s.
+- Fixed Yin Yang+Bubble bug on some touch devices. You can also tap the number keys to swap petals even faster. 
+- Increased mobs in Woods (3rd Jungle map).
+- Increased mobs in Forest (2nd Jungle map).
+- Golden Honey agro range increased by 35%.
+- Buffed Rattle agro range increased by 20%.
+- Fixed Lithium spawning lightning strikes upong hitting honey tiles.
+- Fixed Mimic working on wave blacklisted petals. 100+ Max Wave world records have been rewinded back.
+- To prevent spawn kills, corrupt players can no longer use petals in low rarity zones.
+- Fixed Trader not spawning in Forest & Woods.
+
+7th May 2026
+- Added Target Mummies in Sands.
+- Increased mobs in Ultra+ zones of Lawn (2nd Plains map).
+- Increaesd mobs in Ultra+ & Ant zones of Garden (3rd Plains map).
+- Loadouts can be searched now.
+- R button in menu can be used to swap loadout now (for mobile users).
+- Fixed Elasmosaurus drops not showing in crafting when filtered view by Jurassic.
+
+6th May 2026
+- Mobs like Black Holes & White Holes that pull or push no longer do that with full intensity immediately after spawn (to make Void waves easier).
+- Increased mobs in Doom (3rd Hel map).
+- Increased mobs in Sands (2nd Desert map).
+
+4th May 2026
+- Increased mobs in Inferno.
+- Reduced mobs in low rarity zones of Hel.
+- Reduced Ticket reload time. Ultra Ticket now only takes 2.5min to create a wave match.
+
+3rd May 2026
+- Big squads no longer overflow the UI. 
+- Squad menu can be hidden in wave lobbies too now (cos mobile users couldn't change loadout).
+- Blood Scythe reload: 10s -> 7.5s.
+- Coconut health: 12500 -> 10000.
+- AS servers lag improvement (hopefully)
+
+2nd May 2026
+- Fixed Sacrifice spawning way too many mobs.
+- New setting: Show Damage In Wave. Turned off by default.
+- New setting: Low Quality Walls. Might be useful if you have high FPS in menu but really low in game.
+- Nerfed ant zone from Garden.
+
+30th April 2026
+- Boss mobs now give 3x drops.
+- Boss mob mass factor: 5x -> 25x.
+- 1 boss spawns for each player every 5th wave in Waves now instead of random count.
+- Fixed mobs spawn killing players in waves.
+- New skin: Hammerhead.
+- New skin: Sunshine.
+- Minor server optimization.
+
+29th April 2026
+- New variant: Boss. 
+-> They have 10x health, 1.5x damage, bigger size, 3x speed & 5x XP multiplier.
+-> They drop 2x petals, explode on death & are always agro.
+-> They spawn honey tiles with fire, poison and normal damage.
+-> 1/4666 chance of spawning in normal maps.
+-> Upto 3 bosses can spawn every 5th wave in Waves (after a minimum of 4 waves are cleared).
+- Fixed waves waiting for ally mobs (diggers) to die. 
+- Fixed squad code being wrong after attempting to join an invalid wave lobby.
+- Fixed /droprates overflowing UI.
+- Fied time alive counter not resetting upon death.
+- New skin: Baddie.
+
+28th April 2026
+- Uniques now spawn in waves. Same rate as normal mode.
+- Reduced mob size in waves. Around 30% at Omega.
+- Magic Halo & Halo effect no longer applies if you are dead.
+- Talisman is now blacklisted from waves.
+- Server now announces when a new wave lobby is created.
+
+27th April 2026
+- Fixed NPCs being killable.
+- Flash mobs now always drop tickets, not based on RNG like their other petals.
+- Fixed one of the proxies not working.
+- Reduced Ticket reload & delete rate. Ultra Ticket now has 10m reload.
+- Squad members in waves no longer get drops if they deal 0% damage to sub Ultra mobs.
+- Ticket health: 0 -> 50.
+- Ticket no longer extends like Rose.
+- Reduced Ticket price.
+
+23rd-26th April 2026
+- Added waves. 
+-> Wave lobbies can be created using Ticket petal. 
+-> All mob variants except magic variants have some chance of dropping Ticket.
+-> Biome & spawn rate of waves depend on the map you used Ticket in.
+- New petal: Ticket.
+- New setting: Share Lobby With Squad. Auto shares your wave lobby code with your squad. Enabled by default.
+- New admin command: /create_lobby, /close_lobby, /set_wave.
+- Public waves can be searched now.
+- Squad members can be kicked in lobbies now.
+- New command: /kick_squad.
+- Menu background now changes according to wave biome.
+- Corruption, Magic Corruption, Pinky Promise no longer work in waves.
+- Squad limit is increased to 10 players.
+- Mimic no longer works on Ticket.
+- Big squad joins & leaves are now shown in chat too now. 
+- Increased size of squad menu for larger size.
+- Wave mob type limit: 5 -> 10.
+- User list now also shows lobbies.
+- Fixed some bugs with big squad UI.
+- Magic Shovel no longer works in waves now.
+- Fixed others being able to join lobby before lobby creator sometimes.
+- Fixed fresh accounts being able to join squads they were kicked from.
+- /close_lobby can now close current lobby too.
+- Removed setting: Share Lobby With Squad. Use /whisper instead.
+- Start wave is now affected by player level too to prevent new high level players starting at wave 1.
+- Start wave & max wave is now biome specific. Max Wave still shows your highest wave across all biomes.
+- Added variant waves. Same chance for a wave to only spawn a single variant as the variant mob spawn rate. 
+- Potato Hardware now shows mobs as only circles in waves.
+- Fixed teleporting mobs like Momy teleporing outside the map.
+- Marks no longer work in waves.
+- Vampire Fang & Magic Vampire Fang no longer work in waves. 
+- Wave blacklisted petals are now indicated in tooltip.
+- To reduce text flickerings during too many mobs, increased caching limit: 50 -> 100.
+- Fixed some wave blacklisted petals still having their effects enabled.
+- Increased wave map size by 25%.
+- Minor server bug fix.
+- /create_lobby now supports squad size & map size.
+- Admins can now join already started wave lobbies too. Only for spectating.
+- Squad level range cap is back in test server. 
+- Variant waves now do not occur in the first 5 waves (to prevent abuse).
+- New setting: Show Kills In Wave. Turned off by default.
+- Unique Ticket now has 0% self delete rate.
+- New achievement: Into the waveroom...
+- New achievement: Anomaly
+- All players in waves get drops now, even if they deal 0% damage to a mob.
+
+22nd April 2026
+- Patched Manhole+Magic Fang infinite mana glitch.
+- Patched a squading exploit.
+
+20th April 2026
+- To prevent carrying, if a player disconnects immediately after harming a mob for another player to loot most of the XP, the overall XP of the mob gets reduced.
+- Nerfed Velociraptor egg.
+
+18th April 2026
+- Most of the Assembler recipes have been rebalanced.
+
+17th April 2026
+- All Jurassic eggs spawn more pets at Omega rarity now.
+- Rebalanced Velociraptor egg.
+- To prevent trolling, bigger flowers now have lesser mass during flower to flower collision. Effect of Singularity is also nullified. Every other collision is same as before.
+- New skin: Demonic.
+- New skin: Deity.
+- New skin: Barrel.
+- New skin: Poopy.
+
+13th April 2026
+- New proxy: teachflower.com
+- New proxy: explainflower.com
+- New proxy: answerhome.work
+
+12th April 2026
+- Reduced effect of Dizzy, Wound, Puppeteer, Elemental on fire & poison by 75%.
+
+11th April 2026
+- Battery body lightning: 69.
+- Fixed Warp not teleporting. 
+- Warp is now affected by Golden Leaf & Golden Palm Leaf and teleports to the furthest squadmate.
+- New admin command: /user_mob_mkt
+
+9th April 2026
+- Battery flower body lightning: 120 -> 100.
+- Dizzy, Wound, Puppeteer, Elemental now increase fire & poison damage too.
+- Amulet now allows all eggs to spawn.
+
+8th April 2026
+- New petal: Amulet. 
+- Battery flower body lightning: 144 -> 120.
+- Nerfed Relic damage spread. 
+- Relic flower armor: 0 -> -3.
+
+7th April 2026
+- Wing damage: 35 -> 45
+- Uranium radiation poison: 150 -> 400
+- Plutonium radiation fire: 150 -> 250
+- Corium radiation poison: 100 -> 200
+- Corium radiation fire: 75 -> 150
+- Pyrite radiation fire: 15 -> 36
+- Lithium lightning bounces: 3 -> 3 + floor(n/2)
+- Nut damage: 100 -> 120
+- Hel Fire explosion: 150 -> 450
+- Hel Fire lightning damage: 30 -> 150
+- Hel Fire lightning fire: 5 -> 10
+- Grapes poison: 12 -> 35.
+- Grapes poison no longer stacks.
+- Magic Electron Missile lightning damage: 40 -> 26
+- Flower poison: 2500 -> 1250.
+- Magic Zodiac damage: 1500 -> 2500.
+- Magic Zodiac fire now stacks.
+- Battery body lightning: 28 -> 144.
+- Patched Hel Spider + Magic Fang exploit.
+
+4th April 2026
+- Star purchases stack now. For example, if you purchase a $5 star pack and purchase a second $5 star pack later on, you will receive as much stars as a $10 pack in total. 5000 stars + 5000 stars + 2000 stars bonus on second purchase, total 12000 stars. For gift purchases, the gift receiver shall receive the bonuses and not the gifter. Applies to past purchases too. Another example, if a player spends $30 in total by purchasing 6 different $5 packs, the game will auto calculate the most stars they can gain using $30 and reward the difference as bonus. 
+-> Purchases: 6 * $5 = 6 * 5k stars = 30k stars.
+-> Optimal: $30 = $20 + $10 = 25k stars + 12k stars = 37k stars. 
+-> Bonus: 37k stars - 30k stars = 7k stars.
+- New command: /optimal_stars
+
+3rd April 2026
+- Fixed some players losing petals sometimes when changing builds & servers extremely quickly on multiple devices. (hopefully)
+
+2nd April 2026
+- Added search in settings.
+
+23rd March 2026
+- Fixed Griffin preview being goofy.
+
+20th March 2026
+- Fang & Magic Fang no longer heal & generate mana when they are hit by a corrupted flower.
+- Nerfed Elemental.
+- New skin: Comet.
+- New skin: Cookie.
+- New skin: Iceberg.
+
+18th March 2026
+- New command: /inventory_csv.
+- Fixed /mob_gif not working.
+- Ice Dragon skin is now 10 times bigger.
+
+16th March 2026
+- New petal: Elixir.
+- Nerfed Elemental.
+- Fixed tooltips of mobs that dropped too many petals overflowing page.
+- Fixed Stegosaurus, Diplodocus, Fern not dropping Pea.
+- Fixed crafting UI losing its transparency and color when it was maximised and table was changed.
+
+26th February 2026
+- All maps have been re-added.
+- Fixed Assembler UI glitching a bit.
+
+23rd February 2026
+- New language: Chinese Traditional.
+
+17th February 2026
+- Added 10 more assembler recipes.
+- All new maps have been temporarily disabled for a while. 
+
+14th February 2026
+- Added Assembler. You can combine different petals to craft a new petal. Find Assembler in Bio. Look under Craft section to assemble petals.
+- Fixed server crash issues.
+
+8th February 2026
+- Rebalanced 2 desert & 1 jurassic maps.
+
+28th January 2026
+- New petal: Magic Mask.
+- Fixed Paranormal Angel doing telepathic damage to you despite not wearing goggles.
+
+27th January 2026
+- New Jurassic map: Pangea.
+- New Jurassic map: Tectonics.
+- Fixed radiant pets also depleting health of flowers.
+
+19th January 2026
+- New petal: Azalea.
+- Oil poison: 0 -> 200 (for 0.5s)
+- Buffed Omega+ Oil spill rate.
+- Fixed paranormal black holes attracting you even if you aren't wearing paranormal goggles.
+- Fixed Joy Stick not working on Snow Stick.
+- If you manage to join multiple lobbies at the same time to dupe, you should be auto kicked after some time now.
+
+17th January 2026
+- New petal: Scales.
+- New petal: Oil.
+
+16th January 2026
+- Magic Bone armor: 18 -> 20.
+- Antler damage is now one-forth of armor instead of one-third.
+- Antler reload: 5s -> 8s.
+
+15th January 2026
+- New petal: Feather.
+- New petal: Antler.
+- New petal: Pyrite.
+- New petal: Amber.
+- Bone armor: 15 -> 13.
+- Magic Bone armor: 20 -> 18.
+- Compass now faces behind you.
+
+13th January 2026
+- Relativity & Magic Relativity now pick their maximum effect at 5x base speed instead of 20x.
+- Kitty critical rate now increases every rarity.
+- Singularity now reduces pull from Black Holes too.
+
+9th January 2026
+- All Jurassic mobs now drop petals.
+- Mob variants now auto despawn.
+
+6th January 2026
+- New mob: Fern.
+- New mob: Elasmosaurus.
+- New mob: Dodo.
+- New mob: Ankylosaurus.
+- New petal: Fern Egg.
+- New petal: Dodo Egg.
+- New petal: Elasmosaurus Egg.
+- New petal: Ankylosaurus Egg.
+- Grapes poison damage: 20 -> 12.
+- Trex damage: 135 -> 175.
+- Reduced Pterodactyl Egg pet rarity by 1.
+- Fixed jurassic squad codes not being clickable in chat.
+- Increased mob count in Jurassic.
+
+5th January 2026
+- New biome: Jurassic.
+- New mob: Nigersaurus.
+- New mob: Tyrannosaurus.
+- New mob: Stegosaurus.
+- New mob: Diplodocus.
+- New mob: Velociraptor.
+- New mob: Pterodactyl.
+- New mob: Meteor.
+- New petal: Nigersaurus Egg.
+- New petal: Tyrannosaurus Egg.
+- New petal: Stegosaurus Egg.
+- New petal: Diplodocus Egg. 
+- New petal: Velociraptor Egg.
+- New petal: Pterodactyl Egg.
+- New petal: Meteor Egg.
+
+3rd January 2026
+- New petal: Puppeteer.
+
+1st January 2026
+- Added a new Hel map. We have 3 maps per biome now :skul:
+- Target Dummy & Target Mummy can longer be DMCA-ed.
+- All maps have been renamed.
+
+31st December 2025
+- Added a new Void map.
+
+30th December 2025
+- Added a new Sewers map.
+
+28th December 2025
+- Added a new Sewers map.
+- Fixed Forge petal cost not increasing when Unique petal owners had the petal equipped.
+
+25th December 2025
+- New skin: Droplet.
+- Pets of corrupt players can no longer be subdivided.
+- Magic RNA mana drain: 0 -> 4.
+- Magic Latrine poison damage 4 -> 3
+- Magic Latrine spill rate 10 -> 8
+- Fire & Poison from Magic & Arcane mobs now stack.
+
+24th December 2025
+- Added a new Ocean map.
+- Latrine Poison 3.5 -> 5
+- Latrine Spill Rate 7.5 -> 9
+- Latrine no longer works with fission
+- Magic Latrine Poison 2 -> 4
+- Magic Latrine Spill rate 6 -> 10
+- Magic Latrine no longer works with fission
+- Acid Poison 75 -> 80
+- Acid Spill Rate 10 -> 11
+- Lava Fire 60 -> 65
+- Lava Spill rate 10 -> 11
+- Hot Water Damage 12 -> 15
+- Hot Water Spill Rate 3.5 -> 5
+- Maple is now blacklisted from healing.
+- Unqiue Ghost egg now spawns Unique rarity ghosts
+- Hel Fire Damage 5 -> 10
+- Hel Fire Explosion 125 -> 150
+- Hel Fire Radiation Lightning 15 -> 30
+- Hel Fire Radiation Lightning Bounces 3 -> 1
+- Hel Fire Radiation Lightning Fire 4 -> 5
+- Hel Fire Cooldown 3 -> 5
+- Fractal lightning damage: 32 -> 70.
+- Golden Honey mob agro range increased by 25%.
+- Corn Damage: 5 -> 10.
+- Corn reload: 15 -> 10.
+- Blood Corn Health 8000 -> 5000
+- Blood Corn Damage 6 -> 10
+- Blood Corn Armor 0 -> -1
+- Rock damage 20 -> 30.
+- Magma Fire Damage 100 -> 20
+- Magma Health 50 -> 300
+- Magma Damage 50 -> 0
+- Magma special damage now stacks
+- Magic Tomato Damage 45 -> 55
+- Pea damage: 40 -> 100.
+- Magic Pea Damage: 40 -> 80.
+- Magic Tomato Damage 45 -> 55
+- Pea Damage 40 -> 100
+- Magic Pea Damage 40 -> 80
+- Blueberries Damage 35 -> 90
+- Cherry damage: 40 -> 80.
+- Cherry fire damage: 30 -> 50.
+- Graphes poison: 75 -> 40.
+- Grapes Damage 20 -> 1
+- Grapes special damage now stacks
+- Magic Grapes poison: 40 -> 12.
+- Magic Grapes Lightning damage 6 -> 0
+- Magic Grapes Lightning posion 4 -> 5
+- Magic Grapes special damage now stacks
+- DVD special damage now stacks.
+- Chitin armor: 0 -> 7.
+- Dvd fire damage 50 --\x3e 20
+- Dvd health 500 -> 300
+- Dvd armor 10 -> 5
+- Grapes poison damage 40 -> 20
+
+23rd December 2025
+- Rebalanced Hel2 map.
+- Maple damage: 250 -> 200.
+- Maple health: 75 -> 60.
+- Maple reload: 10s -> 12s.
+- Maple reload reset chance: 10% -> 15%.
+- Flower poison damage: 1250 -> 2500
+- Flower health: 400 -> 100
+- Warp reload is 20% less now.
+- Dice damage: 42 -> 40.
+- Magic Dice damage: 8 -> 10.
+- Tooth damage: 100 -> 125.
+- Claw 7x damage when enemy is over 70% health -> 7x damage when enemy is over 50% health.
+
+20th December 2025
+- Rebalanced Void.
+
+19th December 2025
+- Added a new Hel map.
+- Fixed corrupt pets also inverting movement.
+
+18th December 2025
+- All Shiny mobs now reduce stars when you die by them. 
+- All Radiant mobs now reduce your max health when they are in view. 
+- All Corrupt mobs now invert your movement when they are in your view.
+- Players need to be in the server for at least 30s to whisper now.
+
+16th December 2025
+- All Sweet mobs now have 31% less health.
+
+15th December 2025
+- New petal: Warp (Magic Bloom)
+
+14th December 2025
+- Added a new Void map.
+- Added a new Arctic map.
+
+13th December 2025
+- New variant: Flash.
+-> Has 1/2000 chance of spawning.
+-> They have 2.25x speed.
+-> They have telepathic lightning.
+-> They drop all lightning based petals randomly.
+- Chilly no longer expands.
+- Ultra- pet Urchin missile count: 12 -> 3.
+- Magic Electron Missile Damage 45 -> 65
+- Magic Electron Missile Lightning Damage 10 -> 40
+- Magic Electron Missile Lightning Bounces 5 -> 2
+
+12th December 2025
+- Added 2 new Bio maps.
+- Maple armor: 5 -> 3.
+- Maple reload: 5s -> 10s.
+- Bur armor debuff: 6 -> 8.
+- Wing armor: 4 -> 3.
+
+11th December 2025
+- New skin: Invisible.
+- Fixed Fractal not working with golden leaf.
+
+10th December 2025
+- Fixed all snake like paranormal mobs hurting you despite not having paranormal goggles.
+- Fixed auto mute duration being NaN.
+- Hel Fire reload: 1s -> 3s.
+- Hel Fire radiation interval: 0.5s -> 2s.
+- Hel Fire radiation lightning damage: 5 -> 15.
+- Hel Fire radiation lightning fire: 2 -> 4.
+- Fractal reload: 1s -> 3s.
+- Fractal damage: 16 -> 32.
+- Fractal is no longer affected by Capacitor & lowered its bounces.
+- Acid Bomb & Lava Bomb reload: 2s -> 3s.
+- Acid Bomb & Lava Bomb spill rate is now same was Acid & Lava.
+- Fixed lightning not spawning when mobs died on impact of the petal.
+- Fries & Magic Fries no longer expands.
+
+9th December 2025
+- Added a new Arctic map.
+- Lava Bomb spill rate: 9 -> 14.
+
+8th December 2025
+- Added 2 new Jungle maps.
+- Reduced Acid Bomb liquid life cos lag.
+
+7th December 2025
+- New skin: Ash.
+- New skin: Sol.
+- New skin: x.
+
+6th December 2025
+- New petal: Acid Bomb.
+- New petal: Lava Bomb.
+- Gift spawn rate buffed by 50% in Arctic.
+
+5th December 2025
+- New skin: Rubber.
+- New skin: Electric.
+- Radiation lightning bounce no longer increases by Capacitors.
+
+4th December 2025
+- New Ocean map.
+- New Plains map.
+- Rebalanced a Desert map.
+- Removed Magic Sacrifice pet cap. All pets spawned using Magic Sacrifice now auto despawn after 60s.
+- Magic Palm Leaf Mana Regen 4 -> 4.5
+- Magic Stinger Mana Cost 15 -> 12
+- Magic Banana Mana Cost 3 -> 1
+- Wing Armor 5 -> 4
+- Trident Armor 10 -> 5
+- Magic Trident Armor 15 -> 7
+- Magic Pollen Damage 75 -> 100
+- Magic Wing Damage 80 -> 100
+- Magic Orange Damage 75 -> 90
+- Magic Fries Mana Regen 1.5 -> 2.5
+- Magic Rose Mana Regen 7 -> 8
+- Magic Iris Mana Cost 10 -> 6
+- Magic Iris Reload Speed 1 -> 0.5
+- Magic Pipe Bomb Reload 1 -> 0.5
+- Magic Viper Poison Damage 18 -> 25
+- Magic Honey Mana Cost 15 -> 5
+- Magic Lightning Lightning Damage 16 -> 18
+- Magic Cherry Mana Cost 4.5 -> 3.5
+- Magic Missile Damage 35 -> 50
+- Magic Dice Mana Cost 5.5 -> 5
+- Magic Tomato Damage 40 -> 45
+- Magic Latrine Spill Rate 4/s -> 6/s
+- Magic Chromosome Passive Petal Shield 75 -> 110
+- Magic Chromosome Mana Drain 2/s -> 3/s
+- Magic Aztec Coin Mana Cost 0 -> 2
+- Magic Aztec Coin Reload 1 -> 0.4
+- Magic Aztec Coin Damage 30 -> 65
+- Dice Damage 50 -> 42
+- Increased mass by 2x of Queen Bee, Hel Queen Bee, Barrel, Alien Digger, Nuke
+
+3rd December 2025
+- New desert map.
+- New mob: Acid Bubble.
+- New petal: Acid Bubble Egg.
+- Fixed some variants including Paranormal showing incorrect XP on UI.
+- Hel wall fire duration: 5s -> 3s.
+- Magic Sacrifice pet count is now capped at 8.
+- Joy Stick damage: 500 -> 400.
+
+2nd December 2025
+- Ice Dragon, Frost Digger, Hel Digger mass is now 3x.
+- Zatan, Igloo, Illuminati, Eye mass is now 2x.
+- Astral paranormal rate: 5% -> 10%.
+- Fractal lightning damage: 13 -> 16.
+- Golden Honey reload: 10s -> 5s.
+
+1st December 2025
+- New plains map. 
+- Rebalanced Gift, Gift Egg & Joy Stick.
+- Gift spawn rate: 1/100k -> 1/5k.
+
+30th November 2025
+- New mob: Gift. Killing it gives you a temporary skin. Spawns in all biomes with same spawn rates as Square.
+- New petal: Gift Egg.
+- New petal: Joy Stick.
+- Paranormal XP factor: 2x -> 4.666x.
+- Aute mute duration now increases by 1hr with each mute.
+- Increased Giant mobs size.
+- Paranormal Goggles no longer flashbangs your eyes.
+
+28th November 2025
+- New desert map. Every desert server has a random map.
+- Bio walls now give you cancer: 2 + 2 * n.
+- Void walls now give you fog that lasts in other biomes: 1min + n * 1min
+
+27th November 2025
+- New petal: Magic Halo.
+- New petal: Magic Shovel.
+- Demonic fog time: 15s -> 6s
+- All Demonic mobs now auto teleport every 6.66s like Momy now.
+- Increased Mirror hitbox size: 22 -> 88.
+- Increased Golden Honey range by 50%.
+- Paranormal pets are now rendered over all other pets.
+- Bio wall poison: 15.
+- Iodine radiation heal: 2 -> 3.
+
+26th November 2025
+- New petal: Astral. 
+- Pinky Promised flowers no longer get hurt by walls.
+- Sand damage: 30 -> 80.
+- Sand health: 5 -> 1.
+- Sand armor: 12 -> -1.
+- Needle Damage 60 -> 150
+- Needle Poison Damage 20 -> 80
+- Bandages Passive Heal 5 -> 7
+- Proboscis Damage 45 -> 80
+- Proboscis Damage Healed 12 -> 30
+- Needle Reload 2s -> 3s
+- Fire fire damage: 35 -> 50.
+- Cactus damage: 65 -> 80.
+- Cactus extra flower health: 75 -> 80.
+- Cactus health: 15 -> 25.
+- Soil extra flower health: 75 -> 100.
+- Pincer slowness time: 2s -> 3s.
+- Corn Damage 3 -> 5
+- Stinger Damage 120 -> 200
+- Stinger Reload 5s -> 7.5s
+- Blood Stinger Damage 200 -> 300
+- Blood Stinger Reload 5s -> 7.5s
+- Blood Stinger Self Damage 10 -> 15
+- Coral Damage 40 -> 55
+- Coral Split 7 -> 9
+- Rock Damage 20 -> 40
+- Faster Damage 20 -> 40
+- Light Damage 15 -> 25
+- Sunflower Passive Shield 3hp/s -> 5hp/s
+- Lightsaber Damage 50 -> 75
+- Pollen Armor 10 -> 15
+- Pea Damage 30 -> 40
+- Pea Armor 2 -> 3
+- Legs flower speed: 20 -> 25.
+- Gas poison: 45 -> 80.
+- Pumpkin Seed Damage 5 -> 10
+- Blood Corn Damage 3 -> 6
+- Blood Corn Self Damage 1 -> 2
+- Abacus Damage 1000 -> 1250
+- Grapes Poison Damage 50 -> 75
+- Graphite Extra Radiation Range 5% -> 7.5%
+- Marble Damage 75 -> 100
+- Viper Poison Damage 30 -> 50
+- Visaber Poison Damage 60 -> 100
+- Mirror Reload 2s -> 0.5s
+- Orb Damage 150 -> 175
+- Triangle Armor 5 -> 8
+- Thorn Fire Damage 50 -> 100
+- Antimatter Flower Explosion 200 -> 1200
+- Antimatter Flower Explosion Size 200 -> 150
+- Hot Water Damage 8 -> 12
+- Hot Water Fire Damage 25 -> 35
+- Hot Water Spill Rate 3 -> 3.5
+- Dice Damage 35 -> 50
+- Crystal Leaf Passive Pet Heal 180 -> 250
+- Blood Rose Blind Time 5s -> 2s
+- Cutter Body damage 32.5 -> 40
+- Acid Poison Damage 60 -> 75
+- Rocket Explosion Damage 30 -> 75
+- Magic Marble Damage 50 -> 100
+- Cherry Armor 2 -> 4
+- Cherry Fire Damage 15 -> 30
+- Magic Electron Missile Damage 45 -> 65
+- Magic Electron Missile Lightning Damage 10 -> 40
+- Magic Electron Missile Lightning Bounces 5 -> 2
+- Honey Damage 5 -> 8
+- Hel Honey Damage 25 -> 40
+- Magic Rocket Explosion Damage 30 -> 70
+- Amethyst Armor 5 -> 6
+- Devil's Plague Health 150 -> 250
+- Devil's Plague Damage 15 -> 30
+- Horn Extra Pet Damage Percent 5 -> 7.
+- Scythe Reload 20 -> 15
+- Blood Scythe Damage 609 -> 909
+- Blood Scythe Self Damage 15 -> 40
+- Magic Blood Scythe Armor 10 -> 5
+- Magic Blood Scythe Damage 850 -> 1009
+- Magic Blood Scythe Health 850 -> 1009
+- Magic Gas Bomb Explosion Poison 20 -> 40
+- Laser fire damage: 20 -> 35.
+- Sugarcane Damage 100 -> 125
+- Sugarcane Health 100 -> 125
+- Plank Reload 3s -> 1.5s
+- Fixed Mirror description.
+
+25th November 2025
+- New variant: Paranormal
+-> 1/2666 chance of spawning.
+-> They have 10x health & 0.1x damage.
+-> They give 2x XP.
+-> They can only be seen if you are wearing paranormal goggles.
+-> They can move through mobs.
+- New petal: Paranormal Goggles.
+- Date damage: 400 -> 500.
+- Halo psychic heal: 3 -> 8.
+- Halo passive heal: 5 -> 3.
+- Heavy damage: 20 -> 35.
+- Heavy health: 1250 -> 1000.
+- Heavy armor: 0 -> 1.
+- Bamboo armor: 1 -> 2.
+- Bamboo damage: 35 -> 45.
+- Antimatter flower explosion: 200 -> 1200.
+- Antimatter explosion size: 200 -> 150.
+- Magic Nut armor: -2 -> -1.
+- Snowflake now gives frost to enemies.
+- Mushroom flower poison: 900 -> 1250.
+- Flower poison: 900 -> 1250.
+- Knife damage: 60 -> 100.
+
+24th November 2025
+- New petal: Fractal. Dropped from Charged mobs.
+- New petal: Golden Honey. Dropped from Sweet.
+- New petal: Magic Balloon.
+
+23rd November 2025
+- New variant: Sweet.
+-> 1/1666 chance of spawning.
+-> They have honey tiles around them.
+-> They are slower & smaller.
+-> Drops Honey.
+- New skin: Pumpkin.
+- Legendary & lower rarity pets now despawn when they hit the walls.
+- Hel Fire lightning damage: 10 -> 5
+- Hel Fire lightning fire: 3 -> 2
+- Demonic fog time: 30s -> 15s
+
+22nd November 2025
+- New petal: Magic RNA.
+- New skin: Body.
+- New skin: XD.
+- New setting: Show All Variant Hud.
+- Gunpowder now also increases projectile speed.
+- Nerfed Hel Fire drop rate.
+- Magic Latrine poison: 1 -> 2.
+- Hel Fire lightning bounces: 6 -> 3.
+- Fixed players getting poison from walls while being dead.
+- Mob Hud for all variants is shown now.
+
+21st November 2025
+- Lightning per tick cap: 10 -> 15.
+- Fixed pooled lightnings activating over dead entities.
+- Map walls are now lethal based on your max petal rarity equipped:
+-> Hel wall fire damage: 4
+-> Arctic walls give frost.
+-> Sewers wall poison: 6
+-> Jungle wall poison: 1
+
+20th November 2025
+- New variant: Bloody.
+-> 1/420 chance of spawning.
+-> They spawn with 40-80% health.
+-> They are wounded, fast & drip blood :c
+-> Drops Wound.
+- New petal: Wound.
+- Angel now drops Halo.
+- Buffed Bamboo drop rate.
+- Magic Rubber now requires mana on hit. Doesn't stack. Mana drain turned into cost: 3 -> 2.
+- Bloom is no longer affected by Golden Palm Leaf.
+- Vampire Fang now stacks harmonically.
+- Reduced Zatan spawn rate by 50%.
+- Cutter body damage: 65 -> 32.5.
+- Fixed variants with extra speed not really exhibiting any difference in speed.
+- Fixed radiation hurting spider webs.
+- Variants now have colorful health bars XD.
+
+19th November 2025
+- New variant: Angelic. 
+-> 1/777 chance of spawning.
+-> Has telepathic damage.
+-> Heals all nearby mobs.
+-> Drops Halo.
+- New variant: Demonic. 
+-> 1/666 chance of spawning.
+-> Gives 30s fog when flower gets hit with it OwO.
+-> Explodes on death.
+-> Drops Hel Fire.
+- New petal: Bamboo.
+- New petal: Halo.
+- New petal: Hel Fire.
+- Zatan now drops Scar.
+- Landmine explosion size size increased by 20%. 
+- Landmine explosion knockback increased by 30%.
+- Zatan health: 1900 -> 3200.
+- Zatan damage: 66.6 -> 150.
+
+18th November 2025
+- New mob: Zatan.
+- New petal: Zatan Egg.
+- New skin: Pinky.
+- New skin: White Dwarf.
+
+17th November 2025
+- New petal: Elemental. Dropped from Elemental mobs.
+- New petal: Shrinker. Dropped from Tiny mobs.
+- New petal: Expander. Dropped from Giant mobs.
+- Giant mobs now drop 2x drops for 1 random petal.
+- Tiny variant evasion: 0.1 -> 0.2. 
+- Tiny Mosquito evasion now caps at 0.95%.
+- 1 random petal drop from Giant variant now gets multiplied by 2.
+- Nut damage: 300 -> 100.
+- Nut reload: 1s -> 1.5s.
+- Magic Nut damage: 200 -> 75.
+- Magic Nut reload: -0.6 -> -2
+- Toilet Paper damage: 50 -> 80.
+- Toilet Paper health: 120 -> 10.
+- Toilet Paper reload: 2s -> 1.25s.
+- Flower poison: 750 -> 900.
+- Flower damage: 500 -> 0.
+- Flower reload: 100s -> 69420s.
+- Maple damage: 240 -> 250.
+- Maple health: 100 -> 75.
+- Reduced crowd cap for spawning mobs using Sacrifice.
+
+16th November 2025
+- New variant: Tiny. 1/333 chance of spawning. All of them have evasion.
+- New variant: Giant. 1/333 chance of spawning. All of them are fat XD.
+- New variant: Charged. 1/666 chance of spawning. All of them drop Lightning & shoot lightning.
+- New variant: Elemental: 1/666 chance of spawning. All of them have fire, poison & frost.
+
+15th November 2025
+- New skin: Watermelon.
+- New skin: Speartus Longaly.
+- Changed Pinky Promise art.
+
+14th November 2025
+- New petal: Magic Nut.
+- Nut armor: -15 -> -2
+- Fixed negative cost thingy in skill tree.
+- Fixed editted shortcuts being kinda sussy when you reloaded the page.
+
+13th November 2025
+- New petal: Flower.
+- New petal: Maple.
+
+12th November 2025
+- New petal: Pinky Promise.
+- Increased cost of Particle talent.
+- New talent branch: Corrupt Damage.
+- New talent branch: Corrupt Range.
+- New talent branch: Corrupt Reload.
+- Magic Pearl damage: 70 -> 60.
+- Alien telepathic damage: 30 -> 45
+- Angel telepathic damage: 100 -> 120
+- Barrel telepathic damage: 5 -> 20
+- Barrel telepathic poison damage: 25 -> 75
+- Alien Digger telepathic damage: 200 -> 225.
+- Telepathy no longer affect petals, only their bodies.
+- Dung now stacks harmonically.
+- Changed rarity shortforms in commands: q -> unique & n -> unusual.
+- Bubble pets now spawn with 100x more damage.
+
+11th November 2025
+- New talent branch: Particle.
+- New talent branch: Petal Health.
+- New skin: Wild Flower.
+- New skin: Plus.
+- New skin: BWF
+- New skin: Freg.
+- New skin: Candy
+- New skin: Zerrorist
+- Knife damage: 45 -> 60.
+
+8th November 2025
+- New petal: Toilet Paper.
+- Servers now auto restarts every 24h.
+- Fixed Magic Compass pointing to dummies & mummies.
+
+3rd November 2025
+- Reduce memory usage during sprite rendering & possibly fix a crash bug at game load.
+
+2nd November 2025
+- New petal: Nut.
+- Unique Target Dummy spawn rate: 50% -> 20%
+
+1st November 2025
+- New petal: Magic Pollen.
+- New petal: Magic Latrine.
+- Fixed map editor showing too many decimals in spawn rates.
+
+31st October 2025
+- Fixed commons spawning in higher rarity zones.
+- Re-added setting: Show Icons.
+- New skin: White.
+- New language: Korean.
+- New maps were removed cos L balancing.
+- Fixed a client crash bug.
+- Fixed icon resolution not re-rendering icons when you had a custom font set.
+- Reduced memory usage.
+
+30th October 2025
+- Biomes will now rotate between multiple maps after each restart.
+- Added another plains map. 
+- Fixed Commons spawning in Omega zones.
+- Lithium lightning bounces is now fixed 3 for all rarities.
+- Lithium lightning damage: 15 -> 18.
+- Lightning is capped to 10 per tick. Rest are spawned on the next tick.
+- Sapphire no longer works on Eggs.
+- Dandelion Egg count: 2 -> 1.
+
+29th October 2025
+- New plains map moment.
+
+28th October 2025
+- New petal: Sugarcane.
+- Fixed mob gallery not showing different stats for different variants.
+- Fixed game crashing game at crafting step in tutorial.
+
+27th October 2025
+- New petal: Magic Trident.
+- Removed setting: Show Icons.
+- Removed setting: Min Icon Rarity.
+- Removed setting: Lazy Render Icons.
+- Oraganised settings.
+- Fixed unwanted stuff showing up in shortcut settings.
+- Fixed death screen flower's large petals appearing clipped sometimes.
+
+26th October 2025
+- Wing damage 30 -> 35
+- Faster damage 15 -> 20
+- Stinger damage 100 -> 120
+- Blood Stinger damage 175 -> 200
+- Blood Stinger self damage 5 -> 10
+- Pollen armor 6 -> 10
+- Bone damage 35 -> 50
+- Spikeball damage 45 -> 75
+- Spikeball reload 1s -> 3s
+- Pinecone damage 125 -> 150
+- Plasma poison 75hp/s -> 100 hp/s
+- Plasma lightning damage 32 -> 40
+- Plasma fire damage 75 -> 100
+- Orb damage 125 -> 150
+- Triangle damage 37 -> 50
+- Triangle poison 50hp/s -> 75 hp/s
+- Thorn reload 1.5s -> 1s
+- Magic Nazar mana cost 20 -> 15
+- Cutter body damage 75 -> 65
+- Root flower armor 2 -> 4
+- Magic Stinger damage 200 -> 240
+- Blood spill rate 8/s -> 10/s
+- Magic Blood Stinger damage 300 -> 350
+- Magic Blood Stinger self damage 10 -> 15
+- Gamma Ray damage 30 -> 40
+- Gamma Ray health 300 -> 400
+- Ring fire time 3s -> 5s
+- Ring reload 7.5s -> 6s
+- Zodiac damage 150 -> 200
+- Zodiac fire damage 150 -> 200
+- Zodiac Flower Reload Factor -4% -> -5%
+- Trident armor 5 -> 10
+- Magic Antimatter mana cost 3 -> 2
+- Magic Antimatter flower explosion 40 -> 75
+- Comb reload 5s -> 3s
+- Irey honey tile poison 125 -> 200
+- Hel honey tile fire 100 -> 175
+- Fixed petal/mob count in gallery or inventory being under icons sometimes.
+- Profile UI also use optimized inventory thingy now. Removed bubble maps from there, UI is same as your inventory now.
+- Removed setting: Show Icon Count.
+- Removed setting: Extreme Freeze Fix.
+
+25th October 2025
+- Crafting & Mob Gallery optimization. Multiple second lag while opening it for the first time should be fixed now if you experienced them.
+- Fixed pumpkins not being killable.
+- Troll Demon & Fireworks have been moved to Zorraine Museum. If you still see them in game, you are possessed.
+- Increased Knife size. 
+- Knife damage: 30 -> 45.
+- All Sticks reload at super: 7.5s -> 6s.
+- All Sticks pet count: 2 -> 3.
+- Waterspout pet count: 3 -> 4.
+
+24th October 2025
+- Inventory optimization. If the game used to lag for multiple seconds when opening inventory when you had too many petals, this should fix it and if it actually does we will update crafting too.
+
+23rd October 2025
+- New petal: Knife.
+- New petal: Devil's Plague (Magic Bubonic Plague)
+
+22nd October 2025
+- New mob: Pumpkin.
+- New petal: Pumpkin Egg.
+- New petal: Pumpkin Seed. 
+- New petal: Magic Pumpkin Seed. 
+- Fixed commons spawning in Omega zones due to Sacrifice.
+
+21st October 2025
+- Added fireworks.
+- New petal: Cyanide Pill (Magic Pill)
+
+20th October 2025
+- Killing Troll turns you into a troll temporarily for today. Won't persist across biome.
+- Abacus now does 0%, 25%, 50%, 75% or 100% damage instead every 10min.
+- Coconut final damage: 7500 -> 5000.
+- Coconut armor: -2 -> 0
+- Powder speed: 22 -> 25.
+- Magic Banana damage: 5 -> 15.
+- Magic Bone damage: 45 -> 60.
+- Magic Lily Pad passive heal: 4 -> 5.
+- Magic Rose mana: 6 -> 7
+- Magic Dahlia: 4.5 -> 5.
+- Magic Leaf mana heal: 3.5 -> 4
+- Magic Ice Rose mana: 8 -> 10.
+- Magic Fire fire damage: 12 -> 15
+- Magic Gas poison damage: 27 -> 35.
+- Magic Rock damage: 20 -> 25.
+- Magic Tooth damage: 135 -> 150.
+- Magic Electron Missile lightning damage: 10 -> 20.
+- Magic Electron Missile poison: 8 -> 0.
+- Magic Dice damage: 7 -> 8.
+- Magic Pipe Bomb explosion damage: 275 -> 300.
+- Magic Zodiac mana cost: 67.5 -> 60.
+- Magic Wing damage: 75 -> 80.
+- Magic Orange armor: 9 -> 11.
+- Magic Claw damage: 90 -> 90.
+- Fixed /petal_usage not working.
+- Mass of pets no longer reduce when they get out of map or they are touching walls for 4s.
+- New language: Ukraine.
+
+19th October 2025
+- New petal: Abacus.
+- New setting: Min Icon Rarity.
+- New setting: Show Icon Count.
+- New setting: Lazy Load Icons. 
+- Final damage of Coconut now decreases by 2^n when fissioned or split.
+
+18th October 2025
+- Fixed Magic Fission exploit.
+- Date damage: 250 -> 400
+- Kitty critical rate: 8% -> 12.5%
+- Root flower armor: 0 -> 2
+- Coconut health: 50 -> 12500 
+- Coconut damage: 5 -> 1
+- Coconut final damage: 500 -> 7500
+- Coconut armor: 0 -> -2
+- Corn damage: 5 -> 3
+- Corn health: 400 -> 10000
+- Corn reload: 15s.
+- Blood Corn health: 10 -> 8000
+- Blood Corn damage: 25 -> 3 
+- Blood Corn self damage: 3 -> 1
+- Blood Corn reload: 12s
+- New skin: SinbadX.
+
+00th October 0000
+- New petal: Schizo (Magic Sad)
+- Yggdrasil & Mark now pick the nearest dead player to you instead of any around you.
+- Explosion cap per tick: 8 -> 15.
+- Fixed too many particles spawning in a single frame when you were tabbed out for too long and possibly crashing the client.
+- Only 2 week old changelogs are now displayed to prevent freezing issues for some users. Keep scrolling to see more logs.
+
+16th October 2025
+- New petal: Magic Fission.
+- New petal: Golden Nazar.
+- Buffed Whiskers sense speed by around 30%.
+- Only 8 Explosions can be created a tick in a server to reduce laggy. Rest will occur after some time.
+- Bloom no longer extends.
+- New language: French.
+
+15th October 2025
+- Silverfish Egg reload: 13.6s -> 10s.
+- Momy egg now spawns 2 pets.
+- Magic Sacrifice now spawns 2 pets.
+- Magic Sacrifice mana cost now scales like other magic petals with base cost 20.
+- Omaga Target Dummy & Mummy now have 50% chance to get replaced with Unique.
+
+14th October 2025
+- New skin: Zactus
+- New admin command: /reset_token.
+- Date damage reduction: 50% -> 80%
+- New language: Slovak.
+
+13th October 2025
+- New petal: Magic Sacrifice.
+- Sacrifice can no longer spawn Square, Cube & Tesseract.
+- Fixed eggs that spawned multiple pets not reducing their mass.
+- Fog talent can now remove fog totally at max.
+- Date health: 10 -> 20.
+- Date damage: 150 -> 250.
+- Relativity & Magic Relativity critical speed: 50x -> 20x.
+- Sacrifice reload: 5s -> 10s. Isn't affected by golden leaf now. Lightens in fog now. Minor changes to its appearance uwu.
+- Blood Corn now increases damage by 10% every second.
+
+12th October 2025
+- New petal: Relativity.
+- New petal: Magic Relativity.
+- Unique petals now scale by 3x instead of 9x and 6x. Omega petals still scale by the same factors.
+- Fixed Mimic+Coral exploit.
+- Changes to Magic Grape, Magic Pea, Magic Cherry, Magic Blueberries: 
+-> Reload: 0.2s -> 1s.
+-> Secondary Reload: 0.05s -> 0.2s.
+-> Lightning damage: 3 -> 6.
+-> Their petal count reduced significantly.
+-> Normal variant count is now fixed 4 for all rarities.
+-> Magic Cherry lightning damage: 4.5 -> 9.
+- Small change to how Magic Ruby looks.
+- Sacrifice now shakes screen too. Increased effect size too.
+
+11th October 2025
+- New petal: Coral.
+- New petal: Magic Coral.
+- New petal: Date.
+- New petal: Sad.
+- New petal: Kitty.
+- New petal: Sacrifice.
+- Cutter flower body damage: 200 -> 75.
+- Magic Cutter now drains mana & has percentual damage increase.
+- Fire & Poison duration buffed using Oxygen & Cyanide now caps at 30s. Once reached the threshold, it won't be increased further.
+- Nerfed Vampire Fang drop rates.
+- Fixed game still rendering drops in high quality in background when petal drop was below min drop rarity.
+
+10th October 2025
+- New petal: Coconut.
+- New petal: Corn.
+- New petal: Blood Corn.
+- New petal: Root. Drops from Bush & Snowbush.
+
+9th October 2025
+- New talent branch: Mana.
+- New petal: Golden Cactus.
+- New petal: Magic Quartz.
+- Disabling Show Other Pets now also hides their fire & tiles.
+- Nerfed Bush/Snake zone in Jungle.
+- New setting: Min Drop Rarity. Drops below this will not be rendered in high detail.
+- Potato hardware now hides mobs under Mythic rarity if you have Ultra Antennae.
+- Nerfed Chromosome again (it was an accidental buff.)
+- Yeba mass factor: 1x -> 5x.
+- Poo agro range reduction rebalanced.
+- We have reverted to old servers cos L network on new servers. 
+- Removed setting: Proxy Connection.
+
+8th October 2025
+- New petal: Coordinate.
+- New petal: Magic Topaz.
+- New setting: Proxy Connection. Enable this if you have been experiencing unplayable ping/lag since the server upgrade. This might or might not improve the lag, could worsen it too. Use it with caution. Temporary feature.
+- Unique forges are now broadcasted in all servers.
+- All flower & petal healing and shielding now scale by 3x2 after Omega instead of 3x3.
+- Talents don't save with loadouts by default now.
+
+7th October 2025
+- 20 players can now loot Unique mobs. 
+- Mininum damage required to loot Unique: 5% -> 2.5%.
+- Unique mob health increased by 5x.
+- Magic Opal critical rate: 50% -> 25%.
+- New skin: 5gram.
+- Unique color: #333 -> #444.
+- Fixed Cross coming back to you.
+- All variants now once again spawn when mobs get auto despawned.
+- Latrine spill rate nerfed by 30%. 
+- Mobs now change their direction when they hit walls.
+
+6th October 2025
+- Upgraded all servers. If you get stuck at connecting, give it some time for the DNS to update or play on EU.
+- New petal: Magic Opal.
+- New setting: Show Other Pets.
+- Disabling Show Other Petals now makes the server not send petals too (reduces network usage). Same for Show Other Pets. Moved both settings under Game section instead of Visual.
+- Craft logs can be filtered by Omega rarity too now.
+- Unique mobs are now bigger & have 20x mass.
+- Fixed Latrine + Magic Citron big size latrine exploit.
+- Web rendering optimization.
+- Magic Web now appears differently.
+
+5th October 2025
+- New petal: Magic Emerald.
+- New petal: Magic Sapphire.
+- New petal: Magic Citron.
+- Minor server optimization.
+- Loadout settings now persist after page reload.
+- Lightning talent now affects radiation lightning.
+- Reduced Dizzy flower dizzyness by 40%.
+
+4th October 2025
+- New mob: Vampire Digger. Spawns from Rat Cave.
+- New petal: Vampire Digger Egg.
+- Unique mobs now have 0.01% chance of replacing Omega mobs.
+- All Unique eggs now have 2x variant rate:
+-> Normal: 70%
+-> Cursed: 16%
+-> Shiny: 8%
+-> Corrupt: 4%
+-> Radiant: 2%
+- Fixed potato hardware+mob cached rendering making pets appear as mobs instead of circles.
+- Minimap rendering optimization.
+- Increased Nuke spawn rates by 2x.
+- Aliens no longer spawn naturally. Only UFOs spawn them.
+- Bee zone expanded in Plains.
+- Fixed guild squad not working (fr this time).
+
+3rd October 2025
+- New mob: Bat Cave.
+- New petal: Bat Cave Egg.
+- New membership: Ruby.
+- We now sell zorr merch. Check shop.
+- Diamond extra drop buff duration: 60m -> 90m.
+- New proxy: florr.xyz.
+
+2nd October 2025
+- New petal: Magic Compass.
+- Unique Quantum now has a new orbit shape.
+- New setting: Petal Cached Rendering. Enabling all cached rendering settings should get you to really high FPS if the game is laggy. 
+- Fixed Quick Squad not working.
+- Unique mob spawn message is now broadcasted to every server.
+- Unique mobs no longer spawn when a mob is despawned.
+- Unique mobs no longer auto despawn.
+- Streak drop buff now only gets to 4x every 5th day after the first 9 days.
+- Diamond membership extra drop buff: 2x -> 1x.
+- Unique Magic Honey size reduction: 90% -> 75% (cos server crash).
+- Omega Magic Honey size reduction: 50% -> 40%.
+- Honey tile rendering optimization.
+- Fixed Mob Cached rendering making some mobs appear rotated & clipped. 
+- Unique mobs now show hud like variants.
+- Fixed Omega Cancer having chance to split into Unique. Players who abused this, they have been rolled back 24h.
+
+1st October 2025
+- All Unique eggs have been rebalanced. They spawn Omega pets now.
+- Unique mobs now have 1 / 10000 chance of replacing Omega. They no longer spawn when servers are restarted.
+- Omega Chromosome scaling wrt Super: 6x -> 3x.
+- Omaga Magic Chromosome scaling wrt Super: 9x -> 3x.
+- Unique petals now emit black particles.
+- Changes to Unique petals:
+- Blood Stinger count: 5 -> 7.
+- Increased Wing & Magic Wing swing.
+- Magic Honey honey size reduction 90%.
+- Light count: 8 -> 11.
+- Sponge & Magic Sponge soak time: 100 -> 160.
+- Yggdrasil reload: 2s -> 0.5s.
+- Antennae extra vision: 6 -> 11
+- Omega & Unique Magic Antennae vision offset increased.
+- Third Eye extra range: 500 -> 800.
+- DMCA reload: 10s -> 2s.
+- Pea, Grapes, Cherry & blueberries count: 6 -> 7.
+- Omega Magic Pea, Magic Grapes, Magic Cherry & Magic Blueberries count: 6 -> 7.
+- Unique Magic Pea, Magic Grapes, Magic Cherry & Magic Blueberries count: 6 -> 9.
+- Omaga & Unique petal orbit distance increased.
+- Omega & Unique Avacado extra pet size increased.
+- Sand count: 6 -> 7.
+- Dahlia count for all rarities is now 3.
+- All variants of Omaga Mark useTime: 4 -> 3.
+- All variants of Unique Mark useTime: 3 -> 0.5.
+- Plank critical damage: 600x -> 900x.
+- Scar reload: 22s -> 11s.
+- Corruption reload: 25s -> 10s.
+- Magic Corruption reload: 7.5s -> 3.5s.
+- Quartz reload skip rate: 35% -> 45%.
+- Capacitor extra lightning bounces: 6 -> 10.
+- Fusion fusion limit: 6 -> 69.
+- Fission fission limit: 4 -> 6.
+- Golden Palm leaf secondary reload factor: 1.35x -> 1.75x.
+- Bloom use time: 20s -> 10s.
+- Candlestick & Magic Candlestick rate: 123% -> 99%.
+
+30th September 2025.
+- New rarity: Unique. 
+- New NPC: Titan. Spawns in Void. It forges Omega petals into Unique petals. Price of a Unique petals start at 5 Omega petals & increases by 1 after each craft globally. The forginh UI only shows the minimum price, the real price is calculated when you forge and might differ. Base price for Trader petals is 10.
+- Omega mobs have 1/2500 chance of getting replaced by a Unique mob.
+- Unique eggs haven't been balanced & spawn same as Omega eggs (blame MomyX). They should be balanced in the next update.
+- Hexagram is now blacklisted from healing.
+- Unique mobs now drop 1x Super, 25x Ultra & 625x Mythic.
+- Buffed Unique mob drop rates by 30%.
+- Tomato growth: 10x -> 8x.
+- Tomato growth time: 5s -> 4s.
+- Fixed eggs spawning a lil too many pets.
+
+29th September 2025
+- New skin: G-Dash.
+- New skin: z69.
+- New debug info: Speed.
+- Fixed Sugar splitting with Snail.
+- New setting: Mob Cached Rendering. Disables all animations & effects on mobs. Enable this when you are surrounded by too many mobs to get better FPS. 
+- Fixed Potato Hardware not showing Shiny mob particles & DPS.
+- Minimap now shows usernames of squad members when hovered.
+- Bloom now works with Golden Leaf.
+- Loadout update now requires a confirmation (cos ppl blind :skul:).
+
+28th September 2025
+- New petal: Magic Vampire Fang.
+- Vampire fang body damage healed: 1.5 -> 1.25.
+- Mob stats now show their speed too.
+- Performance optimization (maybe).
+- New setting: Map Cached Rendering. It might improve performance or worsen it. Use with caution.
+
+27th September 2025
+- Short keys for all settings can be changed now. Scroll down to bottom of settings.
+
+26th September 2025
+- Magic Chromosome now stacks harmonically.
+- Fixed Chinese text stroke not appearing correctly.
+- Fixed game load time being a lil too high from a few days.
+- 3D Effect performance optimization moment.
+- Potato Hardware now lowers the quality of map walls more now instead of removing their randomness.
+- Reduced memory usage slightly.
+- Invert Attack shortcut: +
+- Invert Defend shortcut: -
+#- We now sell dildos.
+
+25th September 2025
+- Pet Damage talent cost: 7 -> 5.
+- Pet Health talent cost: 7 -> 5.
+- Petal Poison talent: 5% -> 7.5%.
+- Petal Fire talent: 5% -> 7.5%.
+- Petal Lightning talent: 5% -> 7.5%.
+- Luck talent: 0.3 -> 0.45%.
+- Body Damage talent: 3% -> 4%.
+- Secondary reload talent: 5% -> 7.5%.
+- Larva Egg reload reduced by 20%.
+- Increased Bloom reload by 10x. All blooms now get destroyed at the same time when used.
+- Potato Hardware now lowers the quality of walls & fog.
+- Health & Damage talents now stack with extra health & extra damage too.
+- Fixed Hexagram working on despawned mobs.
+
+24th September 2025
+- New talent branch: Explosion Range.
+- New petal: Bloom.
+- New petal: Hexagram.
+- Trashcan no longer drops Cotton.
+- Loadouts can also save talents too now.
+
+23rd September 2025
+- Talents can be translated now.
+- Flower health & damage are now shown inside talents too now.
+- Added a confetti effect when talents are unlocked uwu.
+- Fixed client code accidentally not being obsfucated enough.
+- Magic Cutter damage is now affected by Talent.
+- Vampire Fang body damage healed: 1 -> 1.5.
+- Agro-ed Sandstorm like mobs now move less randomly to their target.
+- A zone in Bio was nerfed.
+
+22nd September 2025
+- New talent branch: Fog.
+- New talent branch: Range.
+- New talent branch: Orbit Speed.
+- Nerfed Vision talent by 40%.
+- Nerfed Laminar talent by 10%.
+- Increased Speed talent price & nerfed it by 20%.
+- Talents short key: Z.
+- You can now scroll in Talents too now.
+- Effect of talent is now shown in petal stats.
+- Effect of Heal Buff, Shield Buff, Mana Buff is now shown in petal stats.
+- Fixed Glass doing damage every tick instead of every 1s.
+
+21st September 2025
+- Added Talents. 
+-> They give you additional upgrades. 
+-> You need TP to unlock talents. 
+-> You earn 1 TP every level.
+- Diamond membership drop buff time: 120m -> 60m.
+
+20th September 2025
+- Fixed a crash bug.
+
+19th September 2025
+- New skin: Banana Man.
+- Performance optimization (maybe).
+- Vampire fang body damage healed: 6 -> 1.
+- Usain Bolt poison: 30 -> 40.
+- Magic Usain Bolt poison: 1.6 -> 1.8.
+- Hel Beetle now drops Bone.
+- Fixed Fusion fusing different rarity petals.
+- Sandstorm, Firestorm, Tumbleweed, Snowstorm, Waterspout, Atom, UFO, Poostorm now slowly move towards their target too.
+
+18th September 2025
+- New mob: Lily Pad.
+- New petal: Lily Pad Egg.
+- New petal: Lily Pad.
+- New petal: Magic Lily Pad.
+- New petal: Blood Rose.
+- Rebalanced Bat & Bat Egg.
+- Hel Digger now drops Quartz. Doesn't drop Topaz.
+- Dizzy now gives temporary fog.
+- Omega Bat Egg now spawns 2 pets.
+- Vampire Fang body damage healed: 30 -> 6.
+
+17th September 2025
+- Fixed Fusion+Scythe meta. 
+- Fusion is now capped to 3 fuses. Omega Fusion capped to 6 fuses.
+- New mob: Bat.
+- New petal: Bat Egg.
+- New petal: Vampire Fang.
+- Fusion now fuses multiple petals placed right to it into a single petal. For example: If you have a Super Fusion and 3 Super Bones placed right to it, it will fuse all of them into a single strong Super Bone with 3x stats (damage, health, armor etc).
+- New setting: Show Position To Guild. 
+- Squid fog time: 0.5 -> 0.1
+- Cicada 3301 fog time: 0.25 -> 0.1
+- Fog performance optimization (maybe).
+- Sunflowers now also illuminate.
+
+16th September 2025
+- Buffed illumination size of Torch, Fire, Lightsaber, Visaber, Magic Torch.
+- Illumination size is now shown in petal size. 
+- Reduced Squid & Cicada 3301 fog time by 50%.
+- Removed fog from Black Hole.
+- Added fog to Void. 
+- Some petals, mobs, explosions, lightnings illuminate.
+- Squid, Cicada 3301 & Black Hole give temporary fog. 
+- Ink petal gives fog to enemy players.
+- Fixed Magic Dice description.
+
+14th September 2025
+- New petal: Magic Agarbatti. If you haven't noticed: When a new petal is added to the game, discounts change. 
+- All Omega Eggs can now spawn different variant pets. Rates are not affected by clover.
+-> Normal: 85%.
+-> Cursed: 8%
+-> Shiny: 4%
+-> Corrupt: 2%
+-> Radiant: 1%
+- Orange armor: 3 -> 9.
+- Buffed Omega Wind push.
+- Claw now deals 7x damage above 70% hp.
+- Buffed Omega Honey range.
+- Buffed Omega Dizzy petal damage percent.
+- Battery body lightning: 14 -> 25.
+- Sugar reload: 1.5s -> 1s.
+- We had been accidentally buffing Salt+Sponge instead of nerfing it all along. Its reflection is now reduced by 80% when using Sponge.
+- Performance optimization (maybe)
+
+13th September 2025
+- Fixed Super quartz and Omege Quartz values being swapped.
+- Salt reflection now reduces by 90% when Sponge is active.
+- Cutter body damage: 150 -> 200.
+- Magic Cutter body damage: 300 -> 350.
+- Chromosome no longer stacks harmonically. It stacks linearly.
+- Bad words are cleaned from chat nicknames too now.
+- Magic Salt range: 400 -> 500.
+- Magic Salt cost: 2 -> 1.5.
+- Fixed a bug with membership renews.
+
+12th September 2025
+- New petal: Magic Rubber.
+- New setting: Show Pet Damage.
+- Chitin temp armor: 10 -> 15.
+- Lightsaber damage: 40 -> 50.
+- Lightsaber health: 200 -> 250.
+- Visaber damage: 40 -> 30.
+- Visaber poison: 40 -> 60.
+- Tooth damage: 75 -> 100.
+- Magic Tooth damage: 125 -> 135.
+- Diamond damage: 130 -> 150. 
+- Magic Dice critical chance: 1% -> 2%.
+- Magic Dice damage: 10 -> 7.
+- Pearl damage: 140 -> 160.
+- Magic Blood Stinger: 275 -> 300.
+- Omega Chromosome now scales by 6x instead of 9x. It also stacks harmonically now.
+- Super Quartz reload skip rate: 20% -> 25%.
+- Omega Quartz reload skip rate: 20% -> 35%.
+- Triangle poison damage: 50 -> 75
+- Triangle fire: 50 -> 75
+- Triangle damage: 25 -> 37.
+- Salt reflection now reduces by 80% when Sponge is active.
+- Buffed Omega Web size.
+- Omega Nazar damage block increased by 3.
+
+11th September 2025
+- Obsidian armor: 100 -> 150.
+- Fixed Hel wall color.
+- Mob hud also shows percentage now.
+- Fixed chat scrolling to latest message when you were looking at past messages.
+- Obsidian count: 1 -> 2.
+- Client performance optimization (maybe)
+- Fixed drop buff & timer being incorrect when you reconnected after a random disconnect while having a membership.
+
+10th September 2025
+- New petal: Agarbatti.
+- New setting: AFK Challenge Size.
+- New skin: Yoby.
+- Silk damage: 8 -> 12.
+- Grapes reload: 1s -> 0.5s.
+- Frost health: 500 -> 750.
+- Magic Iris poison cap: 500 -> 750.
+- Gunpowder damage: 15 -> 30.
+- Chargesheet is now a missile. 
+- Omega White Blood Cell egg useTime: 22.25s -> 13s
+- Fixed shield not reducing when you removed extra hp petals like Cactus.
+
+9th September 2025
+- Omega Clover luck increased by 0.2%.
+- Omega Mask now gives 100% detox.
+- Buffed Magic Bur. Armor Debuf now goes upto 30% omega.
+- Instead of dropping a rarity probability that goes out of rarity range, Cancer now just clamps it between Common & Omega. AKA Omega Cancer is buffed now.
+- Walls of all biomes are colored differently now.
+- Latrine poison: 4 -> 3.5.
+- Dung flower fire: 125 -> 150.
+- Soil extra flower health: 50 -> 75.
+- Salt+Sponge damage reflection reduction: 50% -> 70%.
+- Some more omega petals have been buffed:
+-> Coffee temp flower speed
+-> Cucumber pet size reduction.
+-> Legs flower speed.
+-> Hemoglobin heal buff.
+-> Magic Hemoglobin heal buff & mana buff.
+-> Chloroplast shield buff.
+-> Pill cancer cure.
+-> Balloon upward boost.
+-> Singularity flower mass.
+-> Neurotoxin & Magic Neurotoxin damage reduction.
+-> Magic Nazar pet hit block.
+-> Soil extra flower size.
+- Fixed membership description not translating.
+- Added guild quick squading. Disable it from settings if you don't want other guild members to join your squad.
+- Featured petals in shop updated.
+
+8th September 2025
+- New petal: Pinecone.
+- New setting: Disable Crafting.
+- Discounts are now only available on Omega petals. 
+- Shop can be filtered by discounted petals now.
+- Discount change timer is shown now.
+
+7th September 2025
+- 25 random petals in shop are now discounted every 12 hours.
+- Fixed membership payment page not opening for some users.
+- Removed Target Dummy Egg & Target Mummy Egg from shop.
+
+6th September 2025
+- New petal: Dung. Dropped from rats & baby rats.
+- Magic Microplastics poison: 60 -> 45
+- Loadout limit cap: 100 -> 200
+- Username length limit: 16 -> 24.
+- Mob stats now also show their mass now.
+- Nerfed Termite zone in Jungle.
+- Using Salt with Sponge now reduces reflection by 50% instead of 70% now.
+- Battery is now affected by Ruby.
+
+5th September 2025
+- New skin: Blek.
+- New skin: Transparent.
+- New skin: Nebula.
+- New skin: Omniba.
+- New skin: Joe.
+- Magic Sycthe is now blacklisted from healing.
+
+4th September 2025
+- New petal: Neem. Dropped from Yeba.
+- Cutter flower damage: 75 -> 150.
+- Magic Cutter flower damage: 150 -> 300.
+- Corium fire: 35 -> 75.
+- Corium poison: 45 -> 100.
+- Lotus poison reduction: 25 -> 40.
+- Omega Solider Termite egg count: 3 -> 5.
+- Omega Solider Ant egg count: 3 -> 5.
+- Omega Solider Fire Ant egg pet count: 4 -> 6.
+- Omega Fire Eel egg pet count: 2 -> 4.
+- Omega Bacteria egg count: 2 -> 3.
+- Buffed Omega Chilly.
+- Squid Egg use time at super: 7s -> 6.75s.
+- Bubonic Plague poison: 15 -> 30.
+- RNA extra pet speed buffed by 50%.
+- Stem Cell pet heal rate buffed by 100%. 
+- Snail effect buffed by 100%
+- Buffed Bugatti flower speed by 2x.
+- Magic Antennae view offset buffed by 50%.
+- Copper Rod lightning reduction: 5 -> 15.
+- Silk damage: 5 -> 8.
+- Cyanide poison duration buffed by 50%.
+- Sycthe works with Chromosome again now.
+- Removed Monkey from challenges.
+- Fixed joysticks overlapping on touch devices.
+- Health bars of NPCs are now shown regardless of zoom.
+- Illuminati & Hel Digger now drop Cross.
+- Fixed Cross double teleport exploit.
+
+3rd September 2025
+- New petal: Basil.
+- New petal: Magic Basil.
+- Magic Ruby now also increase fire and poison based on number of targets in view.
+- Capacitor bounces: 2 -> 4. At omega: 3 -> 6.
+- Soap stacks linearly like before now. Extra spill rate is still the same.
+- Nerfed droprate of ladybug egg droprate.
+- Using Salt with Sponge now reduces damage reflection by 70% instead of 90%.
+
+2nd September 2025
+- New membership pack: Diamond.
+- New petal: Magic Splitter.
+- New petal: Magic Slime.
+- New proxy: zorr.fun.
+- New setting: Chat Size.
+- Snake now drops Gas.
+- Magic Cotton reload: 7.5s -> 0.2s.
+- Fixed \"Add to homescreen\" not showing up on iOS devices.
+- Chromosome can heal cotton again.
+- Petals that are blacklisted from healing are now indicated in their stats.
+- Changed art of Toy.
+- Reduced Grave Digger & Trash Digger reload by 1.5s at super.
+- Stem Cell now spawns 10 pets instead of 7.
+- Termite Digger health: 300 -> 375.
+- Digger health: 150 -> 190.
+- Spider Digger health and damage buffed by 25%.
+- Reduced all Sewer Eggs reload by 15%.
+- /spawn command supports sizeFactor once again.
+- Magic Zodiac mana cost: 75 -> 68.5.
+- Laser fire time: 1s -> 2s.
+
+1st September 2025
+- New monkey: Monkey. Doesn't spawn, only devs can spawn it.
+- New petal: Toy. Drops from monkey, can't be bought from shop.
+- Soap buffed by 2x but stacks harmonically.
+- Chromosome now doesn't work on all Scythes & Cotton.
+- Squid health: 450 -> 225.
+- Hel Queen Bee fire damage: 1.25 -> 2.5.
+- Hel Bee fire damage: 5 -> 1.25.
+- Passive petal healing & shielding is now divided by the number of progenies. If a petal has 3 particles, every child will received 1/3rd of the healing.
+- Queen Bees no longer heal spawner mobs. People who abused this, their mob kills will be reduced.
+
+31st August 2025
+- Latrine poison: 6 -> 4.
+- Hel Queen Bee fire damage: 2.5 -> 1.25.
+- Gamma ray armor: 0 -> -5.
+
+30th August 2025
+- New skin: Nova2
+- Petal stats now show up on touch devices when you drag them from inventory or your loadout.
+- Fixed Magic Singularity working when you didsn't have enough mana too.
+- Fixed Igloo spawning 2 pets instead of 20 at Omega.
+
+29th August 2025
+- Fixed Trashcan Egg spawning 2 pets instead of 30 at Omega.
+- Fixed a client crash bug caused due to crafting. This should also fix the infinite craft spin bug.
+- Mob Gallery can be searched by petals too now.
+- Mob skins of mobs that spray particles display particles now. Mobs like Yeba, Waterspout, Fossil, etc.
+
+28th August 2025
+- Omega Eggs now spawn a lot more pets than lower rarities.
+- Omega Whiskers now gets buffed like other Omega petals.
+- Fixed ally mobs being able to go outside walls.
+- Lotus poison reduction: 25 -> 45.
+- Rebalanced Trashcan Egg & Black Hole Egg.
+- Nerfed droprates of Latrine & Microplastics.
+- Fixed Magic Sponge exploit.
+
+27th August 2025
+- Omega variants of petals with special effects now have extra scaling too. 
+-> Bubble: Boost.
+-> Faster: Orbit Speed.
+-> Golden Leaf: Flower Relaod Factor.
+-> Magnet & Ring Magnet: Pick Range.
+-> Antennae: Extra Vision.
+-> Third Eye: Extra Range.
+-> Air: Extra Flower Size.
+-> Pincer: Slowness Time.
+-> Dandelion: Heal Affect Time.
+-> Powder & Flower Speed: Flower Speed.
+-> Rubber: Extra Flower Knock.
+-> Clover & Koban: Luck.
+-> Slime: Knockback Factor.
+-> Citron: Extra Petal Size.
+-> Relic: Spread Damage.
+-> Magic Relic: Spread Mana.
+-> Uranium, Plutonium, Corium, Lithium, Iodine, Magic Iodine: Radiation Range.
+-> Graphite: Extra Radiation Range.
+-> Cross: Swing.
+-> Golden Palm Leaf: Secondary Reload Factor.
+-> Bubonic Plague: Poison Time.
+- Lotus poison reduction: 15 -> 25.
+- Some omega petal fields no longer scale by extra 3x.
+-> Self Damage
+-> Self Fire Damage
+-> Self Poison
+
+26th August 2025
+- All stats of Omega petals have been scaled by 3x.
+- Removed gold membership drop buff thing.
+- Nerfed mimic droprate by Ice Dragon by 50%.
+- Baby Rat mass: 5 -> 1.5
+- Fixed Manhole Egg spawning infinite rats cos it kept healing.
+- New proxy: studyflower.com
+- New proxy: researchflower.com
+- New proxy: learnpetals.com
+- New command: /proxies.
+- Reduced spawnrates of fat mobs (rats) in sewers cos they made it unplayable.
+
+25th August 2025
+- Fixed Chromosome still working on Magic Scythe.
+- Gold membership now gives +1x drop buff multiplier. (2x -> 3x, 3x -> 4x, 4x -> 5x)
+- Rebalanced Silverfish egg.
+
+24th August 2025
+- Trash Digger poison: 20 -> 50
+- Rat mass: 7 -> 3
+- Silverfish spawn rate divided by 3
+- Manhole spawn rate divided by 3
+- Magic Scythe can no longer heal or gen shield.
+- Trash Digger droprate 4x.
+
+23rd August 2025
+- Super+ Rat now do latrine. 
+- Silk now despawns after 20s.
+- Manhole Egg no longer respawns when a spawned Rat is alive (to fix infinite pets moment)
+- Omega mob drops have been reverted.
+
+22nd August 2025
+- New mob: Pooworm.
+- New petal: Pooworm Egg.
+- Rebalanced all droprates. Early game is now more difficult.
+- Roach mass: 1x -> 3x
+- Rat mass: 1x -> 7x
+- Baby Rat mass: 1x -> 5x
+- Mosquito mass: 1x -> 0.75x
+- Larva mass: 1x -> 10x
+- Silverfish egg pet count: 2 -> 1. Reduced all reloads by 5s.
+- Yeba damage: 35 -> 50.
+- Rebalanced Nazarlion & Nazarlion Egg.
+- Rebalanced Manhole & Manhole Egg.
+- Fixed air + legs visual artifact.
+- Fixed Magic Crystal Leaf & Magic Chromosome & Magic Iodine working when you had 0 mana too.
+- Fixed mana drain petals not draining mana :skul:
+- Increased Poostorm spawn rate
+- XP of players that killed Tesseract has been reduced. 
+- Rebalanced Trash Digger.
+- Removed silk armor.
+
+21st August 2025
+- New mob: Nazarlion.
+- New mob: Trash Digger.
+- New mob: Manhole.
+- New petal: Nazarlion Egg.
+- New petal: Trash Digger Egg.
+- New petal: Man Hole Egg.
+- New petal: Silk.
+- New petal: Proboscis.
+- New petal: Latrine.
+- Super+ Roach now lay eggs.
+- Mosquito now shoots missiles.
+- Silverfish Egg count: 3 -> 2
+- Nerfed all Sewers egg droprate by 4x.
+- Nerfed Poo Mark drop rate: 0.2 -> 0.01
+- Larva mass factor: 1 -> 5
+- Rat Egg increased reload by 5s
+- Roach Egg increased reload by 4s
+- Larva Egg increased reload by 1s
+- Mosquito Egg reload increased by 2s.
+- Bubonic Plague now stacks. Reduced damage by 50%.
+- Yeba damage: 10 -> 35.
+- Tesseract xp factor: 25k -> 5k
+- Cube xp factor: 5k -> 2k.
+- Petals with stacking poison or fire are now indicated in the tooltip. 
+
+20th August 2025
+- New biome: Sewers.
+- New mob: Roach.
+- New mob: Yeba.
+- New mob: Trashcan.
+- New mob: Rat.
+- New mob: Baby Rat.
+- New mob: Poostorm.
+- New mob: Silverfish.
+- New mob: Larva.
+- New mob: Mosquito.
+- New petal: Roach Egg.
+- New petal: Yeba Egg.
+- New petal: Trashcan Egg.
+- New petal: Rat Egg.
+- New petal: Baby Rat Egg.
+- New petal: Silverfish Egg.
+- New petal: Larva Egg.
+- New petal: Mosquito Egg.
+- New petal: Poo Stick.
+- New petal: Legs.
+- New petal: Bubonic Plague.
+- New petal: Microplastics.
+- New petal: Magic Microplastics.
+- New petal: Poo Mark.
+- New petal: Neurotoxin
+- New petal: Magic Neurotoxin
+- New petal: Whiskers.
+- New petal: Chitin.
+- Fixed Magic Bone.
+- Special attack children can no longer be cancered.
+- Fixed Unabomber not dropping bombs.
+
+19th August 2025
+- New skin: Nova.
+- Buffed Magic Ruby.
+- Magic Banana damage: 4 -> 5
+- Magic Bone damage: 35 -> 45
+
+18th August 2025
+- New petal: Magic Ruby.
+- New skin: Hel.
+- New skin: Bowser.
+- Fixed Hornet and similar mobs not having 5x missile damage.
+- Fixed a server crash bug caused due to poison.
+- Ultra Hel Queen Bee Egg pet rarity increased by +1
+- Nerfed Queen Bee Egg & Hel Queen Bee Egg.
+
+17th August 2025
+- New petal: Magic Air.
+- New petal: Magic Bone.
+- New skin: Kirby.
+- New skin: Kurchin.
+- Shovel no longer expands.
+
+16th August 2025
+- Global crafts no longer shows pages cos too many pages and lag. Increased logs per page to 250 from 100.
+
+15th August 2025
+- New skin: Gear.
+- Nerfed a zone.
+- Shovel no longer lets you go through walls.
+- Magic Marble no longer spawns fragment instantly.
+- Magic Marble fragment spawn time: 1s -> 0.5s
+- Magic Marble fragment damage: 120 -> 60.
+- Pet Hornet, Hel Hornet, Ice Hornet, Wasp missile health & damage is now scaled by 5x.
+- Beekeepers now show their honey stats too.
+- Fixed pets stopping movement when they target a mob spawned from special attacks.
+- Magic Usain Bolt poison: 0.8 -> 1.6
+
+14th August 2025
+- New setting: Extreme Freeze Fix. Client optimization thingy is now contained in this setting. Only enable this if you are experiencing multiple second lags when opening inventory.
+- Magic Yggdrasil no longer gives you immunity.
+- Sponge can no longer absorb Magic Scythe mana cost.
+- Marble count is now fixed 1.
+- Magic Marble stats multiplied by 4.
+- Magic Marble glass spawnrate divided by 4.
+- Reduced Omega price by 33%.
+- Bone Health: 5 -> 1
+- Bone Reload: 1 -> 1.5
+- Bone Damage: 15 -> 35
+- Buffed Magic Web size.
+- Unabomber bomb count: 3 -> 1
+- Buffed Golden Palm Leaf.
+- New admin command: /petal_use_time.
+- New admin command: /broadcast.
+- Removed language: Arabic, Japanese, French, German, Polish & Romanian. They are incomplete and translators aren't active.
+
+13th August 2025
+- New petal: Golden Palm Leaf.
+- Client performance optimizations.
+- Projectiles render in low quality when potato hardware is enabled too now.
+- Magic Scythe now requires you to have over 90% mana to generate its damage. 
+- Fission no longer reduces Magic Scythe damage.
+- Pincer health: 5 -> 10
+- Pincer poison: 15 -> 0
+- Pincer slowdown increased by 50%.
+- Plank armor: 0 -> 50.
+
+12th August 2025
+- Magic mob spawn rate: 1/100 -> 1/250
+- Magic Battery no longer extends.
+- Shovel health: 5 -> 20.
+- Magic Blood Scythe health: 1000 -> 850
+- Magic Blood Scythe damage: 1000 -> 850
+- Magic Blueberries mana cost: 5 -> 4
+- Magic Cactus flower mana: 33 -> 42
+- Fission now reduces Magic Sycthe damage.
+
+11th August 2025
+- New skin: Tonker.
+- Mobs now lay eggs every 5% hp reduction. Not time based anymore cos it was getting a lil too spammy.
+- Players with big skins are now rendered below mobs and petals.
+- Trident reload: 7.5 -> 3.75
+- Magic Iris damage cap: 200 -> 500
+- Magic Iris mana cost: 7.5 -> 10
+- Nerfed ant zone in Desert.
+
+10th August 2025
+- Fixed Hel Digger, Tesla Coil, Grave Digger & Hel Beekeeper not having body fire.
+- Magic Pearl damage: 120 -> 70.
+- Super+ Scorpions now have special attacks.
+- Super+ Mushroom, Snowbush, Bush & Palm Tree now have special attacks like Rock.
+- Super+ Spider, Arctic Spider, Hel Spider, Spider Yoba now lay eggs.
+- fixed mythic queen bee egg being worse than legendary queen be egg.
+
+9th August 2025
+- Fixed quartz exploit.
+- Dragon, Toxic, Ice Dragon, Hel Bee now have special attacks now.
+- Special attacks now spawn same variant mobs.
+- Super+ Queen Ant, Queen Fire Ant & Queen Bee now lay eggs.
+- Magic Pearl damage: 140 -> 120.
+- Reduced Hornet type special attack trigger rate.
+- Mirror higher rarity missile damage reduction: 95% -> 50%.
+- Mirror reload: 5s -> 2s
+- Corruption, Mirror, Sunflower & Magic Sunflower no longer expands.
+- Magic Hel Lightning lightning fire: 6 -> 0.6. Effect stacks.
+- Magic Usain Bolt lightning poison: 8 -> 0.8. Effect stacks.
+- Fixed special attack thingy getting trigged by despawning mobs.
+- Fixed Laser fire timer being 3s instead of 1s.
+- Removed special attack from Bush. Cancer has it now.
+- Fixed Common Lamprey Eel egg not working.
+- Mobs spawned from special attack no longer drop petals.
+- Ice Hornet, Hel Hornet, Hornet, Tick and Wasp also have special attacks now.
+- Hel Hornet shoots missiles from its butt now. 
+- Increased Wasp and Hel Hornet missile size.
+
+8th August 2025
+- New petal: Magic Iodine.
+- New petal: Magic Iris.
+- Magic Zodiac mana cost: 100 -> 75.
+- Magic Pipe Bomb reload: 2s -> 1s.
+- White Blood Cell mass: 12.5 -> 7.5.
+- Hel Digger fire damage: 80 -> 120.
+- Laser fire now stacks with itself. Fire time: 2s -> 1s.
+- Fixed reload not being accurate when you mimic-ed a golden leaf.
+- Prices of some petals in shop have been slightly adjusted.
+- Fixed rotation speed not changing in build when an old build was updated.
+- Added special attacks on some Super+ mobs: Rock, Sponge, Fossil, Sandstone, Bacteria, Bubble, Virus.
+- New language: Romanian.
+
+7th August 2025
+- Petals are no longer dropped for squad members that deal no damage to sub Ultra mobs. To prevent lags.
+- You can no longer do squad chats if you are muted. Squad chats can be reported too now.
+- Nuke Egg now spawns 2 pets.
+- Magic Claw damage: 35 -> 70.
+- Magic Cherry lightning damage: 2.5 -> 4.5.
+- Magic Grapes, Pea, Blueberries lightning damage: 1 -> 3
+- Magic Dice damage: 7.5 -> 10
+- Spider Digger damage: 100 -> 150.
+- Frost Digger health: 75 -> 125
+- Fixed user chat not hiding correctly from settings.
+
+6th August 2025
+- Tesla Coil Egg reload reduced by 25%.
+- Shark Egg reload reduced by 25%.
+- Nuke Egg reload reduced by 25%.
+- Illuminati Egg reload reduced by 25%.
+- Eye Egg reload reduced by 25%.
+- Pirate Digger Egg reload by 1s across all rarities.
+- Beekeeper honey tile damage: 0.5 -> 1.
+- Hel Beekeeper honey tile damage: 1 -> 2.
+- Magic Baby Ant reload reduced by 0.5s across all rarities.
+- Magic Rock Egg now spawns same rarity pets as the egg. Buffed overall.
+
+5th August 2025
+- New petal: Chargesheet. (Magic Job Application)
+- Fixed game not loading correctly after updates sometimes (cache issue.)
+- Battery body lightning: 7 -> 14.
+- Buffed Magic Pearl critical damage by 50%.
+- Thorn useTime: 0.2s -> 0.1s. 
+- Thorn damage: 65 -> 80.
+- Gamma Ray health: 250 -> 300.
+- Pipe Bomb explosion: 250 -> 300. Buffed its explosion radius by 20%.
+- Magic Pipe Bomb damage: 225 -> 275. 
+- Magic Pipe Bomb mana cost: 7 -> 8.
+- Buffed Magic Antimatter explosion size.
+- Magic Battery mana interest: 200% -> 400%. Its description is easier to understand now.
+- Magic Battery reload: 3s -> 1s.
+- Obsidian armor: 50 -> 100.
+- Buffed Splitter orbit split distance.
+- Buffed Salt & Magic Salt reflection by 50%.
+- Magma damage: 35 -> 50
+- Magma fire damage: 50 -> 100
+- Magma reload: 2 -> 4 
+- Magic Ladybug Egg now spawns +1 rarity pets. 
+- Magic Ladybug Egg mana drain: 3.6 -> 3.9
+- Tooth reload: 3s -> 2s
+- Dice damage: 25 -> 35
+- Magic Dice damage: 5 -> 7.5
+- Cyanide extra poison time: 0.075s -> 0.1s
+- Oxygen extra poison time: 0.075s -> 0.1s
+- Diamond damage: 100 -> 130
+- Magic Dahlia mana regen: 3 -> 4.5
+- Carrot damage: 25 -> 75
+- Lithium range: 300 -> 450
+- Magic rock armor: 0 -> 5. Health: 500 -> 750.
+- Soil and Cactus no longer expands.
+
+4th August 2025
+- Fan now reduces fire based on a percent. Stacks harmonically.
+- Buffed Talisman. 
+- Mushroom flower poison: 60 -> 220.
+- Landmine explosion: 50 -> 250. Reduced its range a little bit.
+- Nuke damage: 60 -> 150.
+- Rice damage: 12 -> 20. It penetrates armor now.
+- RNA now stacks harmonically (1 + 1/2 + 1/3 + 1/4 + ...)
+- Magic Stardust radiation fire: 10 -> 3
+- Buffed Magic Antennae vision offset.
+- Magic Marble fragment life: 5s -> 2.5s
+- Buffed Magic Bur.
+- Magic Antimatter mana cost: 4 -> 3
+- Capacitor extra bounces: 1 -> 2
+- Sapphire now drops all petals time: 3s -> 1s.
+- Buffed Cryo Bomb freeze time by 50%. 
+- Lightnings now only stun mobs till the same (rarity+1) 
+- Orb armor: 0 -> 10
+- Light armor: 5
+- Orange armor: 3
+- Wing armor: 5
+- Pollen armor: 6
+- Sugar armor: 4
+- Sand armor: 12
+- Peas, grapes, cherry armor: 2
+- Blueberry armor: 6
+- All magic variants have the same armor.
+- Fusion now fuses armor too.
+- New skin: Big Brain.
+
+3rd August 2025
+- New skin: Sprunki
+- New skin: Liu Wenzhi
+- New skin: Floofy.
+- New skin: Germ.
+- New skin: Bush.
+- New skin: Error.
+- New skin: Helios.
+- Buffed Soap by 50%. 
+- Magic Zodiac damage: 1250 -> 1500.
+- Fixed pet missiles knockbacking pets.
+- Fixed mutliple connections not getting kicked.
+- Some more stuff can be translated now.
+- Fixed Magic Fang giving mana on hitting dead corrupted flowers.
+
+2nd August 2025
+- New petal: Magic Crystal Leaf.
+- New petal: Magic Honey.
+- New petal: Magic Poo.
+- New petal: Magic Blood Scythe.
+- New petal: Magic Zodiac.
+- Added a lil rate limit on switching servers.
+
+1st August 2025
+- Memberships can be purchased for others now.
+- Fixed some UI glitches with Russian language.
+- Fixed squad arrow being wrong.
+- Some more stuff can be translated now.
+
+31st July 2025
+- Desert overhauled.
+- New petal: Magic Antennae.
+- Magic Fire damage: 8 -> 12.
+- Magic Gas poison: 18 -> 27
+- Plank critical damage: 100x -> 300x.
+- Attractor health: 1500 -> 7500.
+- Some more stuff can be translated now.
+- New setting: Fast Crafting.
+
+29th July 2025
+- New petal: Magic Chromosome.
+- New petal: Magic Pearl. 
+- Fixed drop buff duration appearing wrong on the UI when you had a membership.
+- Magic Cancer dupe rate: 5% -> 10%. Works with clovers.
+
+28th July 2025
+- Added Memberships. Check shop.
+- Magic Cancer now requires mana to dupe pets.
+
+27th July 2025
+- New petal: Magic Cancer.
+- Failed crafts can now be hidden in craft logs.
+- More stuff can be translated now.
+
+26th July 2025
+- New petal: Magic Tomato.
+- Fixed Quartz not working.
+- Quartz reload skip rate: 10% -> 20%
+- Magic Fire fire damage: 4 -> 8. Effect stacks.
+- Magic Gas poison: 6 -> 18. Effect stacks.
+- Magic Gas Bomb explosion poison: 40 -> 20. Effect stacks.
+- Magic Fire Bomb explosion fire: 40 -> 20. Effect stacks.
+- Magic Stardust radiation fire: 25 -> 10. Effect stacks.
+- Magic Web use time: 0.1s -> 1s.
+- Soap spill rate nerfed by 5x.
+- Magic Gunpowder explosion size nerfed by 2x.
+- Fixed Fission description.
+- Chinese characters now appear better cos better font.
+- Landmine is now dropped from Unabomber. Removed it from Nuke. Removed Fire Bomb from Unabomber.
+- Nerfed Magic Bubble Bomb & Bubble Bomb explosion knockback.
+- Liquid petals now despawn in a different manner.
+- More stuff can be translated now.
+- New skin: Fern & Algae.
+- Nerfed Hel worm zone.
+- Virus no longer gives you infection.
+- Cancer infection time: 1.5m -> 2m.
+
+25th July 2025
+- Buffed Biologist damage growth.
+- Beekeeper & Hel Beekeeper damage reduced by 25% & health increased by 25%.
+- Alien damage & telepathic damage: 100 -> 200.
+- Plasma Lighting damage: 16 -> 32
+- Nerfed Magic Nazar by 50%.
+- More stuff can be translated now.
+- Fixed mobs giving you infection even if you had spawn protection.
+
+24th July 2025
+- New mob: Geyser.
+- New petal: Geyser Egg.
+- New petal: Hot Water.
+- New petal: Magic Gunpowder.
+- All regions in Ocean now spawn Squid & Shark.
+- Additional damage caused by Bur by the effecter is now capped at 5x. Stuff that penetrates armor like Honey no longer deals extra damage.
+- Some more stuff can be translated now.
+- Fixed rotation speed not changing in the menu on phone.
+- Fixed loadout, clear, reset buttons not translating correctly during startup.
+- Fixed all issues with Hot Water. It also slows down mobs now.
+
+23nd July 2025
+- Spin speed is now shown in the main menu too.
+- New setting: Spin Change Speed.
+- Some more stuff can be translated now.
+- Dice damage: 45 -> 5. Critical damage: 300x -> 1000x.
+- Bur 2x damage cap no longer applies to the guy that did it.
+- Bur & Magic Bur debuff multiplied by 1.5x
+- Magic Bur cost multiplied by 2x.
+- Some minor changes to Bio.
+
+21st July 2025
+- Loadouts now save spin speed too.
+- Plasma now has lightning that multi hits the same target.
+- Increased AFK check time: 30-60m -> 40-60m
+- Nerfed infection time of Virus & Cancer by 25%.
+- Biome buttons are now colored based on the biome.
+- Some more stuff can be translated now (for translators.)
+- Mgaic Starfish mana regen: 5 -> 6
+
+20th July 2025
+- New petal: Magic Web.
+- New petal: Magic Dice.
+- Fixed magic poison not stacking.
+- I = shortcut for show other petals.
+- Fixed Magic Mark not being tradeable.
+- Infection effect is now less gross.
+- magic tooth reload: 3s -> 0.2s
+- magic gas and fire reloads: 2s -> 0.2s
+- magic gas and fire health: multiplied by 2
+- magic tooth health: 1 -> 5
+- Buffed Digger eggs droprates. They all drop at the same rates now.
+- Beekeeper honey damage: 0.03 -> 0.5
+- Hel Beekeeper honey damage: 0.05 -> 1
+
+19th July 2025
+- Magic Viper poison: 9 -> 18
+- Magic Hel Missile fire: 9 -> 18
+- Magic Fries mana generation: 0.25 -> 1.5
+- Glass damage: 35 -> 75
+- Mask protection increased by 1%.
+- New debug stat: Ping.
+
+18th July 2025
+- New petal: Magic Yuan.
+- New petal: Magic Dollar.
+- New petal: Magic Bitcoin.
+- New petal: Magic Candlestick.
+- New petal: Magic Fries.
+- Trader can now trade magic petals into magic variants too.
+- Nerfed Magic Viper & Magic Hel Missile. But their fire and poison now stack.
+- Buffed Magic Sponge by 50%.
+- Nerfed Magic Corruption. It is no longer affected by Magic Golden Leaf.
+
+17th July 2025
+- New petal: Mask.
+- Virus & Cancer now infect you when you hit them without wearing a mask. When you are infected, you can't regenerate health over 50%. Infection auto cures after some time period.
+- New indicator: Infection & Slowness.
+- Patched all Magic Sponge exploits.
+
+16th July 2025
+- New mob: Shark.
+- New mob: Squid.
+- New petal: Shark Egg.
+- New petal: Squid Egg.
+- New petal: Tooth.
+- New petal: Magic Tooth.
+- New petal: Ink.
+- Buffed Opal. Magic Scythe isn't affected by Opal.
+- Mob body lightnings are no longer triggered upon getting hit by a petal.
+
+15th July 2025
+- Fixed Magic Relic not working.
+- Magic Salt no longer reflects damage when damage is done by a corrupted player.
+
+14th July 2025
+- New petal: Magic Nazar.
+- New petal: Magic Cherry.
+- Changed Moon petal positioning.
+- Cicada 3301 now inverts flower movement for 1s when they get too close to it.
+- Mob health bars now auto hide based on your zoom.
+- Cursed, Shiny, Corrupt & Radiant mob mass factors scale by 3x instead of 10x now.
+- Fixed mobs spawned from spawners & subdivided mobs being able to go inside walls.
+- Magic Wing damage: 45 -> 75 (it wasn't really changed yesterday :skul:)
+- Dying to Cicada 3301 no longer gives the goofy ahh effect.
+
+13th July 2025
+- Cicada 3301 damage: 66 -> 11.
+- Reduced egg droprate of Cicada 3301, Alien Digger, Grave Digger & Tesla Coil.
+- Magic Wing damage: 45 -> 75.
+- New mob: Cicada 3301.
+- New petal: Cicada 3301 Egg.
+- Reduced difficulty of Void.
+- New skin: Moss.
+- Fixed players spawning inside walls in Desert sometimes.
+- Pets now reduce their mass by 50% if they have been touching wall for 4s.
+
+12th July 2025
+- New petal: Magic Ice Rose.
+- New petal: Magic Pipe Bomb.
+- Body Lightning cooldown: 0.25s -> 0.1s.
+- Antimatter & Magic Antimatter now stack.
+- Dice damage: 15 -> 25.
+- New setting: Magic Pet Count. You can now reduce the number of max magic pets that can spawn from your magic eggs (for lowering overall mana consumption.). 
+- Cucumber now drops from Watersprout.
+- Pets now reduce their mass by 90% if they have been touching wall for 3s.
+- New admin command: /kill.
+- /tp & /speed commands can now affect other players too.
+
+11th July 2023
+- AS servers have been upgraded & migrated from Singapore to Hong Kong.
+- Fixed AFK challenges not working by touch when desktop site was enabled.
+- New language: Vietnamese & Arabic.
+- Black hole mass: 100 -> 150.
+- Magic Fang damage mana: 3 -> 5
+- Nerfed Magic Bubble Bomb knockback.
+- Fission petal split: 2x -> 3x.
+
+10th July 2025
+- Squad codes are now case insensitive.
+- Pipe Bomb explosion: 130 -> 250.
+- Biologist damage: 150 -> 100.
+- Biologist health: 200 -> 225.
+- Biologist damage now grows based on its health. 50% health = 50% more damage.
+- Unabomber explosion knockback is significantly lower now.
+- Magic Mark now has fixed 5s useTime & its mana cost now changes inversely.
+- Fixed Single Loadout import not saving the loadout on your device.
+- Fixed Hel Beekeeper not spawning.
+- Minor server optimization.
+- Minor client optimization. Icons could look blurry on high res displays.
+- A confirmation is now before purchasing petals with price over 1000 stars.
+- Squad codes can be copied from chat now.
+
+9th July 2025
+- New petal: Pipe Bomb.
+- New mob: Biologist.
+- New petal: Biologist Egg.
+- Added some anti-cheat stuff.
+- Commands can be ran using dashes too now. For eg: /leave-squad & /leave_squad will both work.
+- Loadouts can be renamed now.
+- Balancing:
+-> Unabomber health: 350 -> 500.
+-> Cherry damage: 30 -> 40
+-> Trident damage: 750 -> 1000.
+-> Trident reload: 10s -> 7.5s.
+-> Shovel underground time: 2s -> 3s.
+-> Buffed Singularity extra flower mass.by 2x.
+
+8th July 2025
+- Void overhauled.
+- Fixed people being able to open multiple tabs from a day apparently.
+- New mob: Unabomber.
+- New petal: Unabomber Egg.
+- Ultra Kill messsages are no longer shown.
+- Added AFK challenges. They are shown randomly while playing.
+- Added 3s ratelimit to respawning.
+- Blackhole mass factor: 250 -> 100.
+- Pets now produce 80% less knockback on their explosions.
+- Fixed Frost Digger being able to push dummies.
+- Singularity now stacks additively instead of multiplicatively.
+- Fixed AFK challenge going offscreen sometimes.
+
+7th July 2025
+- New mob: Tesseract. Has 1 / 62.5m chance of spawning.
+- New petal: Tesseract.
+- New petal: Singularity.
+- New petal: Magic Singularity.
+- New petal: Copper Rod.
+- New petal: Magic Copper Rod.
+- Cube now has 1 / 2.5m chance of spawning.
+- New skin: Floren.
+- Map size: 52k -> 69k
+- Server optimizations.
+- Fixed Jungle not having Trader.
+- Fixed a dupe bug (maybe).
+- Fixed a client crash bug.
+
+6th July 2025
+- Hel map redone.
+- New mob: White Hole.
+- New petal: White Hole Egg.
+- New petal: Antimatter.
+- New petal: Magic Antimatter.
+- New petal: Stardust.
+- New petal: Magic Stardust.
+- Queen Bee & Hel Queen Bee nearby healing: 10 -> 50.
+- Hel Queen Bee now breathes fire.
+- Termite Digger appearance changed.
+
+5th July 2025
+- Jungle overhauled.
+- New mob: Cube.
+- New mob: Fire Eel. 
+- New mob: Lamprey Eel.
+- New mob: Hel Centipede.
+- new mob: Frost Digger.
+- New petal: Fire Eel Egg.
+- New petal: Lamprey Eel Egg.
+- New petal: Hel Centipede Egg.
+- New petal: Frost Digger Egg.
+- New petal: Cherry.
+- New petal: Cube.
+- New petal: Magic Cube.
+- Slight changes to Alien Digger visuals.
+- Magic Sycthe nerfed by around 65%.
+
+4th July 2025
+- Bio map redone.
+- New mob: Queen Bee.
+- New mob: Hel Queen Bee.
+- New petal: Queen Bee Egg.
+- New petal: Hel Queen Bee Egg.
+- Fixed magic golden leaf not really reducing mana cost.
+- Removed some languages cos the translators used AI: Greek, Italian, Swedish, Hungarian, Ukrainian.
+- Magic Stinger Damage: 300 -> 200.
+- Magic Blood Stinger damage: 450 -> 275.
+- New Magic Sycthe formula.
+
+3rd July 2025
+- New mob: Alien Digger. Spawns from UFO.
+- New petal: Alien Digger Egg.
+- New petal: Soap.
+- New petal: Attractor.
+- New petal: Magic Bur.
+- New petal: Magic Rock.
+- New petal: Magic Aztec Coin.
+- New lanuage: Swedish, Greek & Hungarian. 
+- Changes to Cicada easter egg.
+
+2nd July 2025
+- New mob: Beekeeper. Spawns from Hive.
+- New mob: Hel Beekeeper. Spawns from Hel Hive.
+- New petal: Beekeeper Egg.
+- New petal: Hel Beekeeper Egg.
+- New language: Italian.
+- New skin: Heavy.
+- New skin: Yoba.
+- New skin: Pinkman.
+- Alive mobs no longer play the death animation when they go out of your screen.
+- New setting: Icon Resolution. Try reducing this if you have frequent multiple second lag spikes.
+- Stalagmite jump time: 0.6s -> 3s.
+- Players will be now shown an alert before update happens (after this update).
+
+1st July 2025
+- New mob: Palm Tree.
+- New mob: Stalagmite.
+- New mob: Arctic Spider Cave.
+- New petal: Stalagmite Egg.
+- New petal: Palm Tree Egg.
+- New petal: Arctic Spider Cave Egg.
+- New petal: Palm Leaf.
+- New petal: Magic Palm Leaf.
+- New petal: Aztec Coin.
+- Arctic map redone.
+- New language: Arabic.
+
+30th June 2025
+- New mob: Pirate Digger.
+- New petal: Pirate Digger Egg.
+- New petal: Magic Torch.
+- Crystal Leaf pet heal: 90 -> 180. 
+- Carrot reload: 1s -> 0.5s.
+- Marble damage: 50 -> 75.
+- Grapes poison: 40 -> 50.
+- Heavy mass buffed by 2x.
+- Added biome filter in crafting.
+- Long petal names are now split into multiple lines in icons for better readability.
+- Fixed grammar being wrong in mob kill messages.
+- All magic eggs have 1 mana cost now.
+- Rebalanced all magic eggs.
+- Fixed Magic & Arcane mobs having way too less mass.
+- Magic & Arcane mobs are both faster in speed now.
+- Fixed Magic DNA not showing its mana drain.
+
+29th June 2025
+- Plains map redone.
+- New language: Japanese, Ukrainian, French.
+- New petal: Magic Rock Egg
+- New petal: Magic Ladybug Egg
+- New petal: Magic Baby Ant Egg
+- New petal: Magic Soldier Ant Egg
+- New petal: Magic DNA.
+- Magic mobs now have 2x mass. Arcane mobs now have 4x mass.
+
+28th June 2025
+- Shop now has a featured section.
+- Fixed radiation based petal drops showing radiation effects.
+- New petal: Magic Yggdrasil.
+- Radiation effect shouldn't be too much of a flashbang now. 
+- Radiation petals only get 50% weaker at the edges now.
+- Fixed some flaws in desert map.
+- Oxygen & Cyanide no longer increases duration of Magic Fire & Magic Poison.
+
+27th June 2025
+- New mob: Shipwreck.
+- New petal: Shipwreck Egg.
+- New petal: Magic Relic.
+- New petal: Magic Fire.
+- New petal: Magic Gas.
+- Desert map redone.
+- Fixed Oracle missing from Ocean.
+- Magic claw reload: 1s -> 0.2s.
+- Magic Marble use time: 0.5s -> 0.2s.
+- Fixed Magic Mark not really teleporting people.
+- Fixed magic petals not showing in biome filters.
+- Magic Leaf passive mana: 2 -> 3.5. (forgot to actually edit yesterday)
+- Slight improvements to how search works.
+
+26th June 2025
+- Ocean map redone.
+- New petal: Magic Marble.
+- New petal: Magic Salt.
+- Fixed golden leaf affect on reload being wrong visually.
+- Buffed Magic Stick mana robbing by 2x.
+- Magic Rose mana: 4 -> 6.
+- Magic Leaf passive mana: 2 -> 3.5.
+- Magic Dahlia mana: 2.5 -> 3.
+- Changed Magic Lightning & Magic Rocket color.
+- New admin command: /mana.
+- Fixed Magic claw crashing server.
+
+25th June 2025
+- New petal: Magic Bubble.
+- New petal: Magic Golden Leaf.
+- New petal: Magic Battery.
+- New petal: Magic Corruption.
+- New petal: Magic Stick.
+- New petal: Magic Claw.
+- Fixed Magic Soil being a circle in appearance.
+- Fixed DPS graph going bananas when you switched tab for too long.
+- Base flower mana: 5 -> 10
+
+24th June 2025
+- New mob variant: Arcane.
+-> They have 1 / 100k chance of spawning.
+-> They give 2x magic petal drops.
+-> They give 10x XP.
+-> They are slightly faster.
+- Magic mob spawnrate: 1 / 100.
+- New petal: Magic Cotton.
+- New petal: Magic Sunflower.
+- New petal: Magic Cutter.
+- Fang mana cost: 2 -> 0
+- Magic Scythe damage formula changed.
+- Fixed another issue with magic petal DPS recording.
+- Fixed DPS graph being affected by /client_speed.
+
+23rd June 2025
+- New petal: Magic Mark.
+- New petal: Magic Sponge.
+- New petal: Magic Electron Missile.
+- New petal: Magic Hel Missile.
+- New petal: Magic Viper.
+- New petal: Magic Scythe.
+- New petal: Magic Soil.
+- New petal: Magic Dahlia.
+- New petal: Termite Digger Egg.
+- New mob: Termite Digger.
+- Fang damaged mana now scales by powers of 2 instead 3.
+- Magic bombs now emit blue explosion particles.
+- Magic Bubble Bomb knockback reduced.
+
+22nd June 2025
+- New petal: Magic Square.
+- New skin: Moon.
+- Fixed a bug with magic petal DPS recordings.
+- New petal: Magic Bomb.
+- New petal: Magic Gas Bomb.
+- New petal: Magic Fire Bomb.
+- New petal: Magic Bubble Bomb.
+- New petal: Magic Cryo Bomb.
+- New petal: Magic Rocket.
+- New petal: Magic Orange.
+- New petal: Magic Hemoglobin.
+- New petal: Magic Starfish.
+- New petal: Holy Water (Magic Nitrogen)
+- Magic Lightning damage: 12 -> 16.
+- Magic Leaf mana: 1 -> 2
+- Most magic petals now have 0.2s reload.
+- Fixed magic petals with multiple progenies consuming more mana than they were supposed to.
+- Fixed collisions skipping if a grid block had too many objects.
+- Fixed termites not showing in biome filters.
+- Max Password length: 16 -> 32.
+- Potato Hardware shortcut key: P.
+- New petal: Magic Mimic.
+- You can now purchase stars for others. Enter their username in shop before purchasing.
+- Magic spawn rate: 1 / 1000 -> 1 / 250.
+
+21st June 2025
+- New petal: Magic Fang.
+- New petal: Magic Wing.
+- New petal: Magic Grapes.
+- New petal: Magic Blueberries.
+- New petal: Magic Pea.
+- New petal: Magic Blood Stinger.
+- New petal: Magic Lightning.
+- New petal: Magic Hel Lightning.
+- New petal: Magic Usain Bolt.
+- New petal: Magic Banana.
+- Magic Rose mana: 1 -> 4.
+- Mana gen & Mana costs now scale by powers of 2 instead of 3.
+- Fixed pets being able to subdivide using cancer.
+- Missile damage: 25 -> 35.
+
+20th June 2025
+- Added magic petals. They are dropped from magic mobs. You need mana to spawn them. Mana Rose & Mana Leaf generate Mana.
+- New mob variant: Magic. 
+-> 1 / 1000 chance of spawning.
+-> They give 2x XP.
+-> They don't drop any eggs. 
+-> Some of them drop some magic petals. More magic petals should be added soon.
+- New petal: Magic Rose.
+- New petal: Magic Leaf.
+- New petal: Magic Cactus.
+- New petal: Magic Missile.
+- New petal: Magic Stinger.
+
+19th June 2025
+- New mob: Termite Overmind.
+- New mob: Worker Termite.
+- New mob: Soldier Termite.
+- New mob: Baby Termite.
+- New mob: Termite Hole.
+- New petal: Termite Overmind Egg.
+- New petal: Worker Termite Egg.
+- New petal: Soldier Termite Egg.
+- New petal: Baby Termite Egg.
+- New petal: Termite Hole Egg.
+- They spawn in jungle. They share damage to eachother.
+- Job Application no agro time: 2.5s -> 5s.
+
+18th June 2025
+- New petal: Job Application. Dropped from Nazar Beetle.
+- New skin: Bird.
+- New skin: Umbrella.
+- Fixed ally mobs targetting NPCs.
+
+16th June 2025
+- New petal: Talisman.
+- New skin: Titan
+- New skin: A-60
+- New skin: Dwajl
+- New skin: Glitch
+- Fixed text getting selected on iOS.
+- Dummies no longer show mob hud.
+
+15th June 2025
+- New mob variant: Radiant. 
+-> Gives 40x XP.
+-> Gives 4x drops.
+-> They are all aggressive.
+-> 1 / 216k chance of spawning.
+- DPS data is now only collected from mobs of the same or higher rarity.
+- Frost now also reduces your petal orbit speed.
+
+14th June 2025
+- New petal: Bandages.
+- Beetle & Hel Beetle no longer drops Bone.
+- Lava fire: 25 -> 60.
+- Acid poison: 25 -> 60.
+- Glass damage: 15 -> 30.
+- Marble reload: 3s -> 1.5s.
+- Buffed Ruby multi hit rate.
+- Tomato growth multiplier: 5x -> 10x
+- Buffed Fan fire speed reduction.
+- Special mob variants health bar is now shown at the top of screen now (like florr.io). Use setting \"Mob Hud Count\" to hide them.
+- Added a new glitch effect on Corrupt mobs.
+- Change variant rates:
+-> Cursed: 1 / 1000
+-> Shiny: 1 / 6000
+-> Corrupt: 1 / 36000
+
+13th June 2025
+- Trident damage: 350 -> 750.
+- Stem Cell now attempts to heal pet twice (at 66% & at 33%).
+- Fire & poison now stacks from multiple players/mobs.
+- Buffed Oxygen & Cyanide extra duration by 3x.
+- Oxygen & Cyanide health: 200 -> 150
+- Buffed Mirror drop from Angel by 2x.
+- Mirror can also reflect missiles upto +1 rarity but their damage is nerfed by 95%.
+- Mirror health: 1 -> 30.
+- Mirror damage: 200 -> 0.
+- DPS recordings are now disabled on ghosts.
+- Disabling Show Particles no longer hides particles from Shiny mobs,
+
+12th June 2025
+- New petal: Trident. Dropped from Urchin.
+- Gamme Ray useTime: 0.5s -> 0.1s
+- Thorn useTime: 0.05s -> 0.2s
+- Icicle useTime: 0.5s -> 0.2s
+- Antibody useTime: 0.5s -> 0.2s
+- Fixed lightning not being counted in our DPS recordings.
+- Fixed Nuke explosion fire not scaling with rarity.
+
+11th June 2025
+- Fixed a dupe bug.
+- Fixed minor issue with spin speed changer on touch devices.
+- Fixed some UI titles being undefined in custom language.
+- Carrot speed: 6 + n -> 10
+- Gamma Ray speed: 30 -> 20
+- All missile speed: 6 + n -> 11
+- Rocket speed: 6 + 2n -> 14
+- Pea speed: 6 + n -> 10
+- Grapes speed: 6 -> 8
+- Blueberries speed: 6 + n -> 8
+- Icicle speed: 6 + n -> 10
+- Snowball speed: 6 -> 8
+- Antibody speed: 6 + n -> 8
+- Thorn speed: 6 -> 9
+- Marble life: 20s -> 15s
+- All ranged petals with useTime of 0.2s have been changed to 0.5s.
+- Gamma Ray useTime: 0.05s -> 0.5s
+- All ranged petals now deal 50% less damage when they haven't been fired.
+- Fixed Marble not bouncing.
+- Fixed /whisper not working when you didn't have a nickname.
+- Reduced star rewards for some achievements.
+- Changed variant spawnrates:
+-> Cursed: 1 / 2000
+-> Shiny: 1 / 10000
+-> Corrupt: 1 / 50000
+
+10th June 2025
+- Added Cursed mobs:
+-> They give 5x XP.
+-> They have 1 / 1000 chance of spawning.
+- Added Shiny mobs:
+-> All drops are multiplied by 2. This is not RNG based. If you get a super drop, it will be turned into 2 super drops. If you have 2x daily drop buff active and get 2 super drops, it will be turned into 4 super drops.
+-> They give 10x XP.
+-> They have 1 / 5000 chance of spawning. 
+-> All of them turn aggressive when they are hurt.
+- Added Corrupted mobs: 
+-> They give 20x XP.
+-> All drops are multiplied by 3.
+-> They have 1 / 25000 chance of spawning.
+-> All of them are aggressive.
+- All new variants of mobs are immune to DMCA & Cancer.
+- Show Text shortcut key: I -> U.
+- Removed sizeFactor param from /spawn.
+- Fixed Glass & Marble not working as expected.
+
+9th June 2025
+- Fixed game crashing at attack & defend tutorial steps.
+
+8th June 2025
+- Indicators can be toggled from settings now.
+- UI icons are now rendered faster.
+- New mob: Sandstone.
+- New petal: Marble.
+- New petal: Sandstone Egg.
+- Fixed corrupted players not being able to mark.
+- Desert Dummy damage: 50 -> 100.
+- Fixed telepathic mobs doing damage when they are immune.
+- Mob body lightning now fires every 0.25s instead of every tick. Buffed mobs producing body lightning by 2. Petals also trigger mob body lightning now.
+- Wasp missile reload: 1s -> 1.5s.
+- Mantis missile relload: 2s -> 3s.
+- Turtle health: 250 -> 175.
+- Grave Digger damage: 5 -> 15.
+- Hel Beetle no longer drops pincer.
+- Wasp no longer drops missile. Buffed its Viper drop.
+- Hel Hornet no longer drops missile. Buffed its Hel Missile drop.
+- Scar fire damage: 0 -> 6.66.
+- Scar use time: 4s -> 6.66s
+- Buffed Ruby hit rate at higher rarities and nerfed at lower rarities.
+- Emerald now gives XP buff to all mobs of all rarities including mobs with rarities higher than it.
+- Gunpower reload: 1.5s -> 1s.
+- New setting: Show Text. Disable it to hide all player usernames, nicknames, mob names etc. Might help with lag.
+- New setting: Invert Attack/Defend Button.
+- Settings are now categorized.
+- Hel Digger can teleport around now.
+
+6th June 2025
+- Urchin Missile Damage: 0.2 -> 1.
+- Grave digger health: 250 -> 300.
+- Grave Digger pet now does 10x damage.
+
+5th June 2025
+- Fixed crafting only burning upto 3 petals instead of 4.
+- Grave Digger now goes inside mobs like Ghost. Changed its appearance too.
+- Grave Digger damage: 100 -> 5.
+- Grave Digger health: 375 -> 250.
+- Fixed DPS recorder for petals like Light & Stinger.
+- Fixed diggers now spawning in biome filter.
+
+4th June 2025
+- New mob: Hel Digger.
+- New mob: Grave Digger.
+- New petal: Hel Digger Egg.
+- New petal: Grave Digger Egg.
+- New petal: Glass.
+- New petal: Shovel.
+- Rain Frog now drops Cyanide.
+- Disc now reduces incoming damage instead of giving more body damage.
+- We now record DPS data for all petals for better balancing.
+- Fixed /user_petal_drops being accessible to non-admins (lol)
+
+3rd June 2025
+- New petal: Compass.
+- New petal: Dark Matter.
+- Scar fire damage: 666 -> 0.
+- Scar reload reduced.
+- Buffed opal drop rate from black hole by 2x.
+- Nazar no longer expands.
+- Muted people can now chat in squad and guild chat.
+- New command: /unblock_all
+- New command: /set_squad_private.
+- New setting: Show User Chats.
+- Zodiac drop rate buffed.
+
+2nd June 2025
+- Gunpowder damage: 40 -> 15
+- Gunpowder reload: 1 -> 1.5
+- Ruby now works based on RNG.
+- Zodiac damage: 300 -> 150.
+- Reduced Zodiac droprate from Momy. Removed it from Gravestone.
+- Reduced Zodiac impact on reload.
+- Momy no longer drops ring.
+- Momy damage: 90 -> 75
+- Momy health: 2048 -> 2000
+- Momy missile damage: 5 -> 10
+- Momy missile damage: 5 -> 10
+- Blackhole mass factor: 500 -> 250
+- Blackhole damage: 100 -> 85
+- Balckhole health: 1400 -> 1300
+- Scar teleport time: 5 -> 4
+- Buffed Opal critical rate.
+
+1st June 2025
+- New petal: Nuke.
+- New petal: Gunpowder.
+- Gravestone pet count: 7 -> 15.
+- Fixed stars not showing in player search.
+- Fixed achievements: Racist & Omega.
+
+31st May 2025
+- New petal: Splitter.
+- Fixed a dupe bug. 
+- Fixed Cross giving immunity.
+
+30th May 2025
+- Inventory can be filtered by biome now. Removed inventory bubblemaps.
+- New ally mob: Digger. Spawns from ant holes.
+- New ally mob: Spider Digger. Spawns from spider caves.
+- New petal: Digger Egg.
+- New petal: Spider Digger Egg.
+- Ally mobs have 10% chance to spawn when the spawner is destroyed.
+- Fixed petals spawning twice at times when your reload speed was way too fast.
+- Cancer no longer transfers from friendly players. Only corrupted players & their pets transfer cancer to others now.
+- Balancing: 
+-> Dice damage: 10 -> 15
+-> Claw damage: 15 -> 20
+-> Hel Lightning damage: 0 -> 10
+-> Hel missile damage: 15 -> 30
+-> Hel missile fire damage: 35 -> 30
+-> Gravestone egg pet count: 15 -> 7
+-> Gravestone egg now spawns pets of the same rarity. 
+
+29th May 2025
+- Cross now permanent stays on grond and teleports you when it breaks.
+- Fixed inventory search showing unmatched petals when you picked a new petal.
+- magma damage 20 -> 35
+- magma reload: 3 -> 2
+- cactus health: 65 -> 15
+- cactus damage: 15 -> 65
+- Guild members in the same server are now shown on minimap.
+
+28th May 2025
+- New petal: Cross. Dropped from Cicada.
+- Spill petals no longer expand.
+- Fixed some skill issues with Cancer pets. Players will transfer cancer to any other player. Pet cancer will affect enemy players.
+- Cutter body damage: 50 -> 75.
+
+27th May 2025
+- Buffed Eye fire damage.
+- Nuke now has explosion fire & poison too.
+- All arctic mobs now give frost & penetrate armor.
+- Your whispers are also shown to you now. You are also notified if the recepient was offline and failed to receive your message.
+- Clicking on a whisper now auto fills in the command for you.
+- Fixed Mimic & Fission being able to split eggs sometimes.
+- DMCA health: 1 -> 100.
+
+26th May 2025
+- New mob: Nuke. Spawns in Arctic.
+- New petal: Oxygen.
+- New petal: Cyanide.
+- New petal: Fusion.
+- New petal: Fission.
+- New petal: Nuke Egg.
+- New skin: Onion.
+- Arctic map revamped.
+- Bubblemap rendering optimization.
+- Fixed some admin commands showing for non-admins.
+- Cicada no longer drops Landmine.
+
+25th May 2025
+- New skin: Tredor.
+- New command: /whisper. Sends a cross server message to a player.
+- Fixed low level players being able to chat using /squad & /guild.
+- Fixed a bug with mute command.
+
+24th May 2025
+- Drop buff indicator now shows time in-game too.
+
+23rd May 2025
+- New petal: Fan.
+- New petal: Graphite.
+- New petal: Capacitor.
+- New petal: Koban. Only available through shop.
+- Renamed Yen to Yuan.
+- Fixed Ruby not affecting Lithium.
+- Fixed Omega Hel Worm Egg & Omega Hel Hornet Egg spawning Ultra pets.
+- Radiation petals no longer expand.
+- Fixed fire not working.
+- New setting: Show Icons. 
+- Fixed joystick getting stuck on touch devices sometimes.
+- Smol client optimization (maybe)
+- Sponge indicator now shows damage to soak instead of time.
+- Squad members are highlighted in mob leaderboard too now.
+- New petal: Cucumber.
+
+22nd May 2025
+- New petal: RNA.
+- Super petal drops are now logged in chat. Disable from settings if you want.
+- Mobile users are now shown alert to enter fullscreen & rotate device.
+- Horn reduces pet speed less now.
+- Petals can be searched in different languages too now. Some more UI stuff can be translated now. 
+
+21st May 2025
+- New petal: Blood.
+- Players now drop Basic & Air when killed by an enemy player based on their score. Max drop rarity is Ultra.
+- Nerfed Horn & it also slows down your pets now.
+
+20th May 2025
+- New mob: Barrel.
+- New petal: Barrel Egg.
+- New petal: Acid.
+- New petal: Lava.
+- New petal: Corium.
+- New petal: Nitrogen.
+- New petal: Landmine. Temporarily dropped from Cicada, will be changed later.
+- Fixed some typos in tutorial.
+
+19th May 2025
+- New mob: Stem Cell.
+- New petal: Stem Cell Egg.
+- New petal: Stem Cell.
+- New skin: Stick.
+- Square health: 100 -> 200.
+- Blackholes now pull pollen fell on ground too.
+- Chat now shows level too.
+- Fixed badwords showing when filter was on and vice-versa.
+
+18th May 2025
+- New petal: Tomato.
+- New petal: Banana.
+- New setting: Show Particles.
+- Chilly now also does normal self damage.
+- Chat now shows max player petal rarity too.
+- Nickname & Guild names are also cleaned from badwords now.
+- New setting: Show Other Petals.
+- Fixed some minor bugs with chat.
+- Omega petals now emit particles.
+- Drop buff timer is now shown in game too.
+
+17th May 2025
+- New petal: Iodine.
+- New petal: Chilly.
+- Duration of player poison, fire, slowness, cancer, etc are now shown in the game.
+- New setting: Show Indicators.
+- Squad level cap thingy: 225 -> 240.
+- Patched a balloon + honey abuse.
+- Radiation lightning now gets weaker with distance.
+- Heavy no longer causes orbit to go negative. 
+- Fixed relic crashing server.
+- New indicator: Frost.
+- Increased indicator time limit: 255 -> 6500. Also shows decimals now.
+
+16th May 2025
+- New petal: Snail.
+- New mob: Snail.
+- New skin: Relic.
+- New setting: Show Radiation.
+- Sapphire fall time: 2s -> 3s.
+- Changed troll egg color.
+- Fixed not being able to click on some usernames in chat.
+- Fixed touch button setting selected on iOS.
+- Fixed spacebar toggling settings sometimes.
+- Squad member health bar is now in a different color.
+
+15th May 2025
+- New setting: 3D Effect. Shows walls in 3D. It might be laggy though.
+- New mob: Coil.
+- New petal: Coil Egg.
+- New petal: Lithium.
+- Fixed another bug with Quartz.
+
+14th May 2025
+- New petal: Relic.
+- New petal: Uranium.
+- New petal: Plutonium.
+- Telepathy Range now shows when Potato Hardware is enabled too.
+- Fixed a very big Quartz abuse/exploit. 
+- Nazar reworked. It can block damages till multiple ticks now. Tick count increases with rarity.
+- New skin: Bigtus.
+- Balancing: 
+-> Opal critical rate buffed.
+-> Rocket: Explosion dmg 20 -> 30
+-> Moon Pull Reduction 3% -> 7%
+-> Powder: 15 speed -> 22 speed
+-> Sand damage: 27 -> 30
+-> Dice: 7.5% chance -> 8% chance
+-> Amethyst: 1000 dmg -> 1250 dmg
+-> Tumbleweed egg: x1 spawn -> x3 spawn
+-> Spikeball: 40 Dmg -> 45 Dmg
+-> Claw: 10 dmg -> 15 dmg
+-> Urching Egg: Spawn x2
+-> Mushroom: Flower Poison 40->60
+-> Usain Bolt poison: 10 -> 30
+-> Scar: Super reload 44 -> 55, Omega reload 22 -> 33
+-> Carrot: Dmg 15-> 25
+-> Plasma: Poison/fire 40 -> 75
+-> Quantum: 5 dmg -> 25 dmg
+-> Zodiac reload increase: +3% -> +4%
+-> Bitcoin dmg: 45 -> 40 
+-> Candlestick reload: 2s -> 1s
+-> Fries heal: 1.33 -> 1.66
+-> Alien & Angel: Telepathy Range 65% -> 45%
+
+13th May 2025
+- New petal: Diamond.
+- New petal: Citron.
+- New petal: Quartz.
+- New petal: Topaz.
+- New petal: Opal.
+- Candlestick reload: 2s -> 1s.
+- Buffed Candlestick heal rate. It also gives full shield now.
+- Sapphire now makes petals fall after 2s instead of instantly cos people lagged using Rice.
+
+12th May 2025
+- New trader petal: Candlestick. 
+- New petal: Ruby.
+- Buffed all trader petals.
+- Fixed game crashing sometimes when you switched tabs for a while.
+
+11th May 2025
+- New mob: Trader. Spawns in Jungle. You can trade petals for other currencies using it.
+- New mob skin: Trader.
+- New petal: Dollar. 
+- New petal: Yen.
+- New petal: Bitcoin.
+- New petal: Fries.
+- New petal: Emerald.
+- New petal: Sapphire.
+- Pets now do 10x damage to eachother (for egg wars).
+- Rattlesnake no longer drops Slime.
+- Fixed Cancer mob skin being blank.
+- Players over level 225 will be counted as level 225 for squadding
+
+10th May 2025
+- New mob: Oracle. Spawns in Ocean. Guarantees a craft. See the crafting menu.
+- New mob skin: Oracle. 
+- Mobs with telepathic damage now show a circular aura around them. 
+- Telepathic damage range: 30% -> 65%.
+- Frost petal now gives frost like Ice Dragon.
+- Balancing (by MomyX): 
+-> moon damage: 15 -> 1
+-> carrot damage: 43 -> 15
+-> soil damage: 44 -> 10
+-> magma damage: 20 -> 35
+-> magma reload: 5 -> 2
+-> obsidian damage: 15 -> 25
+-> obsidian reload: 5 -> 2
+-> blueberries damage: 50 -> 35
+-> thorn use time: 0 -> 0.05
+-> bone reload: 1.2 -> 1
+-> Heavy & Moon now decreases petal orbit speed.
+- Fixed pets & missiles targetting Oracle. Increased its mass factor cos people covered it with pets.
+- Oracle now has 0.001% chance of giving 2x crafts.
+- Oracle craft messages are now different from normal craft messages.
+- Petals which can't be crafted can now be hidden in the crafting table.
+
+9th May 2025
+- New mob: Target Mummy. Spawns in desert.
+- New petal: Target Mummy Egg.
+- New mob skin: Target Mummy.
+- Yggdrasil from a corrupted player can now not be used on a normal player and vice-versa. Same for other healing petals.
+- Mob leaderboard now also shows your own damage even if you are not in the top-10.
+- Ghosts can now go inside enemy mobs & flowers.
+- Ghosts are now aggressive. 
+- Void Mark now drops from all Void mobs.
+- New admin command: /tp_random.
+- Dragon Nest mass factor: 1 -> 5
+- Urchin missile damage: 0.1 → 0.2
+- Fossil bone damage: 1 → 2
+- Fixed squad players show horns sometimes.
+- Balancing (by Yoba): 
+-> Moon damage: 0 → 15
+-> Visaber damage: 25 → 40
+-> Laser health: 1000 → 900
+-> Lightsaber damage: 25 → 40
+-> Amethyst damage: 1250 → 1000
+-> Pearl damage: 120 → 140
+-> Blueberries damage: 40 → 50
+-> Viper damage: 25 → 30
+-> Bomb damage: 8 → 5
+-> Cactus damage: 15 → 65
+-> Torch damage: 15 → 12
+-> Mirror damage: 225 → 200
+-> Soil reload: 2s → 1s
+-> Soil damage: 20 → 44
+-> Carrot damage: 10 → 43
+-> Scythe reload: 15s → 20s
+-> Heavy reload: 8s → 7s
+-> Sponge damage: 5 → 8
+-> Rocket explosion: 30 → 20
+-> Snowball damage: 30 → 45
+-> Snowflake damage: 35 → 44
+-> Sand damage: 30 → 27
+-> Sugar damage: 40 → 45
+-> Antibody poison: 10 → 0
+-> Nerfed Horn by 40%.
+- New admin command: /user_pass.
+
+8th May 2025
+- New mob: Square. Has 0.001% chance of spawning randomly around in any biome.
+- New petal: Square.
+- Telepathic Damage Range: 20% -> 30%.
+- Nazar health: 0 -> 1000.
+- Nazar armor: 0 -> 1000.
+- Mob skins price reduced by 50%.
+- Black hole mass factor: 1000 -> 500.
+- Illuminati fire damage: 1 -> 2
+- New admin command: /petal_usage. Also added search bar in global petal galleries.
+
+7th May 2025
+- Added 1 hunnid mob skins in shop.
+- Fixed Mimic reloading itself whenever you changed a petal.
+- Moon now also reduces pull from blackholes & ufos.
+- Fixed cancer pet exploit thingy.
+- Fixed Coffee giving permanent speed sometimes.
+- Coffee speed boost buffed.
+
+6th May 2025
+- New skin: Godrays.
+- New skin: Blocked.
+- New skin: Angey.
+- New skin: Stewie.
+- New skin: Face.
+- New skin: Balls.
+- New skin: Worm.
+- New skin: Tear.
+- New skin: Peanut.
+- Fire growth every 0.1s: 25% -> 10%. 
+- Fixed mobs spawned from spawners not showing in biome filter. Mobs like Baby Ant.
+- Consumable petals can now heal other players too: Rose, Dahlia, Shell, Ice Rose, Pill, etc.
+- Skin preview is now more visible. 
+
+5th May 2025
+- New skin: Yin Yang.
+- New skin: Blades.
+- Hovering over a skin now shows its preview in shop.
+- Potato Hardware now renders all pets as circles too.
+- Fixed fire lasting shorter than it should be. This might buff the overall strength of fire petals. 
+- Petals can be filtered by biome now in shop.
+- Newly created squads are now private by default.
+- Abbreviate DPS now also abbreviates damage particles.
+- Blood Scythe damage: 1250 -> 609.
+- Fixed global crafts being stuck for a long time.
+
+4th May 2025
+- Added daily challenges. You have to do the most damage to complete a challenge, not just 5%. Challenge reset time could be lowered in the future.
+- New profile & leaderboard stat: Challenges completed.
+- New command: /squad_code. Displays your current squad code and copies it.
+- Tapping on minimap on mobile now pins it. No need to hold it anymore.
+
+3rd May 2025
+- New mob: Eye.
+- New petal: Thorn.
+- New petal: Blood Scythe.
+- Ghost can now penerate armor.
+- Ghost pets now do 10x damage.
+- Fixed Yin Yang not dropping.
+- New command for admins: /petal_reload & /petal_damage.
+- Fixed tutorial sometimes covering craft button on phone.
+- Death screen can now be minimized/hid.
+
+2nd May 2025
+- New mob: Electric Eel.
+- Rebalanced most void eggs.
+- Fossil spawnrate 2x.
+- Ice Dragon spawnrate nerfed by 0.5x.
+- Irey droprate buffed by 1.5x.
+- Fixed hemoglobin not working after you die and get ygged.
+- Fixed Balloon moving you upwards when you are dead.
+- Fixed yin yang spelling: \"ying yang\" -> \"yin yang\"
+- Fixed hel hive description: \"thei\" -> \"their\"
+- Balancing: 
+-> Momy damage: 128 -> 90
+-> Troll damage: 142 -> 100
+-> Grapes damage: 5 -> 20.
+-> pincer reload - 1.5s -> 1s
+-> ice dragon egg reload - 7.5s -> 8.5s
+-> yoba egg reload - 10s -> 6s
+-> spider egg reload -> 7s -> 6s
+-> amethyst reload - 25s -> 20s
+-> dice critical damage - 42x -> 69x
+-> torch damage 10 -> 15
+-> icicle freeze: 0.2s -> 0.3s
+-> hel honey - tile fire 50 -> 100
+-> irey - tile poison 50 -> 125
+-> cicada egg - 10s -> 6s
+-> rose - heal 7 -> 10
+-> obsidian - damage 5 -> 15
+-> soldier fire ant egg - 9s -> 7.5s
+-> worker fire ant - 7.5s -> 6s
+-> crystal leaf - heal 60 -> 90
+-> scorp egg - spawns 2
+-> artic spider egg - spawns 3
+-> heavy - 10s -> 8s
+-> fly egg - spawns 2
+-> all centi egg - 7.5s -> 6s
+
+1st May 2025
+- New petal: Void Mark.
+- New petal: Plasma.
+- New petal: Quantum.
+- New petal: Claw.
+- Momy no longer teleports over blackholes.
+- Scythe is no longer affected by Golden Leafs. This is done to prevent some people abusing it with scripts.
+- Mimic can now only up the rarity by 1. If you have Super Mimic & Mythic Rocket, you will get a Ultra Rocket. 
+- Fixed Eyeball not targetting corrupted players.
+- Pull from blackholes now increase with rarity.
+- Removed Mimic drop from Rattlesnake & Shiny Ladybug.
+- UFO now also pulls like black holes.
+- Ice Dragon no longer drops Scythe.
+- Fixed Eyeball making rockets not explode.
+- Void Balancing: 
+-> Ring fire damge: 450 -> 200
+-> Ring reload: 3s -> 7.5s.
+-> Ring damage: 5 -> 1
+-> Comb poison: 250 -> 125
+-> Comb reload: 2s -> 5s.
+-> Troll & Black Hole xp factor: 1 -> 3
+-> UFO xp factor: 10 -> 20
+-> Angel & Alien XP factor: 1 -> 5
+-> Momy xp factor: 2 -> 6
+
+30th April 2025
+- Many Void eggs have been made rarer. Their prices have been increased too.
+- Reduced the particles blackholes spawn cos server laggy.
+- Fixed Telepathic Damage not showing in stats.
+- Buffed Horn & increased its price.
+- Reduced blackholes in Void.
+- Fixed game freezing at step 3 of tutorial.
+- New biome: Void.
+- New mob: Illuminati.
+- New mob: Black Hole.
+- New mob: Troll.
+- New mob: UFO.
+- New mob: Alien.
+- New mob: Angel.
+- New mob: Momy.
+- New mob: Ghost.
+- New mob: Gravestone.
+- New petal: Illuminati Egg.
+- New petal: Black Hole Egg.
+- New petal: Troll Egg.
+- New petal: UFO Egg.
+- New petal: Alien Egg.
+- New petal: Angel Egg.
+- New petal: Momy Egg.
+- New petal: Ghost Egg.
+- New petal: Gravestone Egg.
+- New petal: Gamma Ray.
+- New petal: Horn.
+- New petal: Orb.
+- New petal: Mirror.
+- New petal: DVD.
+- New petal: Triangle.
+- New petal: Ring.
+- New petal: Comb.
+- New petal: Eyeball.
+- New petal: Zodiac.
+- New petal: Balloon.
+- Telepathic damage from Alien penetrates armor.
+- Added tutorial for new users. 
+- New command: /guild-name. Use it to change your guild name.
+- New skin: Reddit.
+- New skin: Baby Ant.
+- New skin: WTF.
+- New skin: Zatrix.
+- New skin: Inception.
+- Increased Ultra+ petal drop life significantly.
+
+26th April 2025
+- New petal: Dizzy. Dropped from Cicada.
+- Text rendering optimization. Game shouldn't be laggy any more if you have too many mobs in your view now.
+- Fixed disconnected players being able to heal and not dying on their own.
+- Existing loadouts can be updated now.
+- Corrupted players can no longer use eggs.
+- Added some more achievements.
+- New profile & leaderboard stat: Players Killed.
+
+25th April 2025
+- New petal: Moon.
+- New petal: Pearl.
+- New petal: Orange.
+- New skin: Bacteria
+- New skin: Florr
+- New skin: Alien
+- New skin: Avacado
+- New skin: Clown
+- New skin: #000
+- Petal spelling correction: Sythe -> Scythe
+- Pressing Tab now auto completes a command.
+- Pressing Tab now also changes chat mode.
+- Lightning no longers bounces multiple times from target dummy. This is done to prevent Corrupted flowers from camping at spawn zone.
+- Fixed pet jellyfish spawning lightning from flower.
+- Guild is now shown on top left hud too.
+- Fixed killer name being wrong sometimes.
+- Skin prices can be shown in USD too. Also added search bar there.
+- Chat mode can now be changed by pressing tab.
+
+24th April 2025
+- New petal: Corruption. When consumed PvP is enabled for you and any other flower can harm you. The PvP resets when you respawn.
+- New petal: Sythe. Dropped from Ice Dragon.
+- DPS graph is now rendered over everything cos it was getting blinded by pets.
+
+23rd April 2025
+- New petal: Mimic.
+- New petal: Disc. 
+- New command: /guild-transfer-owner.
+- Fixed search in guild not working. 
+- All map size has been increased by 30%.
+- Added guilds.
+- New command: /guild. Send a message to your guild members across all servers uwu.
+- Clicking on chat mode now makes you change your chat broadcast method. No need to type /squad & /guild all the time now.
+- Fixed guild name being wrong over players sometimes.
+- Pea damage 25 -> 30.
+- Worker Fire Ant Egg: spawn count 3 -> 4.
+- Rock Egg reload: 7s -> 6s.
+- Magma fire damage: 25 -> 50.
+- Add Slime Ball drop to Rain Frog.
+- Add Cryo Bomb drop to Igloo.
+- Turtle egg becomes 1+6s reload at super rarity.
+- Super toxic dragon egg can become 1s+5s.
+- Lightning buff base damage 10 -> 16
+- Cactus extra flower health: 15 -> 75.
+- Potato hardware no longer shows mobs as just circles cos people used for that hitboxes.
+- legendary urchin egg useTime: 713s -> 13s.
+- Fixed Fire Bomb not having explosion fire.
+- Fixed pets wall glitch thingy.
+
+17th April 2025
+- New proxy: flowergame.fun. 
+- New proxy: studypetal.com.
+- New proxy: learnhorti.com.
+- Press \\ to show a fake google sheets overlay. Stay sneaky at school uwu. 
+- Fixed squad average level not updating when a member left the squad which lead to users outside of the level range being able to join.
+
+16th April 2025
+- Added squad chat. Use /squad to send a message to only squad members. Squad chats can't be reported. Swearing and stuff is allowed. We might change that if it becomes too annoying.
+- Potato Hardware now shows all mobs as circles too.
+- Increase squad level range: 20 -> 30.
+- Flowers now auto join/create squads. Disable from settings if you don't like it.
+- If a pet goes outside wall, its mass factor is reduced by 90%. This is done to reduce people AFK-ing near walls with a lot of pets.
+
+15th April 2025
+- Added Squads. 
+-> You have to be around the same level of members to join a squad. Average level of all members plus-minus 20.
+-> Mobs drop loot loot for all squad members if they collectively do over (MemberCount * 5%) damage. That is also the minimum damage required.
+-> New commands: /join_squad, /create_squad, /find_public_squad, /set_squad_public, /leave_squad.
+- Fixed eyes of other flowers not moving.
+- Fixed map editor code import not working.
+- New command: /client_speed.
+- Fixed squads not showing levels & arrows for players.
+- Squad members are also colored differently in chat.
+- Fixed squad showing wrong level sometimes.
+- Egg war is now disabled for squad members.
+- Fixed players sometimes being in multiple squads at the same time.
+
+14th April 2025
+- Map Editor overhauled (could be buggy T-T)
+- Added some more fonts.
+- New skin: Zurchin.
+- Fixed menu text being too big.
+- Added some more pro tips.
+- Admins can now post images in chat.
+
+13th April 2025
+- Buffs:
+-> Snowball - damage 25 -> 30
+-> Fire Bomb - Buff explosion from  10 -> 30, Fire damage: 75 -> 90
+-> Bur - 3 -> 4
+-> Wind - health 500 -> 1500
+-> Hell Hornet Egg - 10s -> 7.5s
+-> Viper - damage 15 -> 25
+-> Leaf - damage and health  12 -> 15
+-> Powder - speed 10 -> 15
+-> Worker Ant Egg - spawn count 3 -> 4
+-> Worker Ant Egg - 7.5s -> 5s
+-> Snow Stick - 10s -> 7.5s
+-> Water Stick - 6s -> 3s 
+-> Electron Missile - 1.25s + 0.1s -> 1s + 0.2s
+-> Bubble Bomb - 5s -> 2s
+-> Rock - health 200 -> 250
+-> Cancer - (10% +1 rarity) (25% same rarity) ( 65% rarity -1)
+- Nerfs:
+-> Rock Egg - 3s -> 7s
+-> M28 Egg - 8s -> 10s
+-> Soldier Ant Egg - spawn count 4 -> 3
+-> Dice - crit multiplier 69 -> 42
+-> Toxic Dragon Egg - 4s -> 7s
+-> Blood Stinger - damage 200 -> 175
+-> Crystal Leaf - 4x more heal (doesn't stack)
+- Cancer no longer works on Centipedes.
+- Menu flower now shows some pro tips.
+
+11th April 2025
+- New mob: Rain Frog. Spawns in Desert.
+- New petal: Rain Frog Egg.
+- Lowered egg drops. Super mobs no longer drop super eggs.
+- Buffed Bugatti petal speed.
+- Lowered Fossil spawnrate in Desert.
+- Bacteriophage now moves like Crab.
+- Ubisoft goes Steamworks bye bye, always on DRM.
+
+10th April 2025
+- New mob: Igloo.
+- New mob: Snowman.
+- New petal: Igloo Egg.
+- New petal: Snowman Egg.
+- New petal: Carrot.
+- Reduce Fossil spawn rate desert.
+- Fixed some new mobs not showing in gallery biomes.
+
+9th April 2025
+- New skin: fq69
+- New skin: Gren
+- Cicada now drops Dice. M28 now doesn't drop dice.
+- Cicada now has 11% of doing 42x damage.
+- Removed some more camp areas from Bio.
+- Fixed cancer effect not showing up on top left hud.
+- Fixed some artifacts in death screen player sometimes.
+
+8th April 2025
+- New mob: Fossil.
+- New mob: Rattlesnake.
+- New mob: Cicada.
+- New petal: Rattle.
+- New petal: Crystal Leaf.
+- New petal: Cicada Egg.
+- New petal: Fossil Egg.
+- New petal: Rattlesnake Egg.
+- Spray health now scales like mob health.
+- Hel internal walls are now thicker.
+- Target Dummy no longer shows for everyone in gallery.
+- Cancer pets no longer give anyone cancer.
+- WBC health: 250 -> 125.
+- Turtle now drops Sand too.
+- Inventory stack is now sorted by alphabet.
+- Snowball is now a shootable petal.
+- Pets no longer explode when you just remove egg.
+- Added an easter egg uwu.
+- Fixed 'The Nazar Beetles' achievement not working.
+- Increased auto mute threshold: 65% -> 70%
+
+7th April 2025
+- Reduced chat toxicity auto mute: 2h -> 1h
+- Fixed your pets giving you cancer.
+- Pill no longer extends & is affected by cancer. 
+- Pill Reload: 2.5s + 2.5s → 2.5s + 0.5s
+- Nitro health: 100 -> 1000
+- Air now increases your flower size.
+- Urchin missile damage: 0.25 → 1
+- Cancer spray damage: 0.5 → 1
+- We now collect how much time players have spent in a server. Admins can view that using /server_times.
+- Nerfed Air & Soil flower size increase.
+
+6th April 2025
+- New skin: Urchin.
+- Mark & Frozen Mark now takes away your damage on mobs.
+- Fixed /run_on_join not working for non-admins.
+- Removed all camp zones from Bio.
+- Added some internal walls in Hel map to increase distance between spawn & Omega zone (to prevent luring).
+- Admins can now see full gallery.
+- Pet health bars can now be disabled from settings (if got a potato.)
+- Volcano Spray Health: 3 → 5
+- Nitro Health: 10 → 100
+- Dahlia Heal: 3 → 6 
+- Stickbug missile count: 9 -> 5
+- Mantis missile health: 5 -> 2
+- Bubble bomb reload: 2s -> 5s.
+- Buffed Cancer subdivision rates.
+- Lower rarity mobs now have lower spawn immunity.
+- Cancer now spreads by touching another player. 
+- Cancer petal can now be consumed to get cancer & spread it. Might be good to troll eggers uwu.
+- Cancered flowers now display some effect.
+- Drop buff can be manually started now. Use /claim while being in-game to claim uwu.
+
+5th April 2025
+- New petal: Scar. Dropped by Hel Beetle.
+- Balancing (by MomyX):
+- All Omega eggs spawn Super pets now.
+-> irey and hel honey buffed
+-> added 0.1s useTime to icicle
+-> nerfed bubble bomb knockback
+-> fire bomb buffed
+-> slime knockback buffed
+-> stinger damage nerfed to the ground: 101 -> 100
+-> turtle armor nerfed: 3 -> 1.5
+-> fixed fire ant hole not spawning worker ants evey pop
+-> boba droprates buffed
+-> target dummy egg buffed
+-> all low rarity eggs (common to mythic) now have way shorter reloads to actually make them usable. this will also affect some ultra and super eggs
+- New language: Chinese.
+- Mob explosion now increases with mob rarity.
+- You need to be at least level 15 to chat now.
+- All Pet explosion knockbacks have been nerfed by 25%.
+- Username can only be changed once every 14 days now.
+- Egg knockbacks now reduce a lot if they spawn a lot of pets at the same time. Spawner eggs like Hive & Nest will be impacted.
+- Added in-game moderator tag. They have limited admin priveleges.
+
+4th April 2025
+- New mob: Atom.
+- New mob: Snake.
+- New mob: Turtle.
+- New mob: Hel Hive.
+- New petal: Slime.
+- New petal: Hel Honey.
+- New petal: Atom Egg.
+- New petal: Snake Egg.
+- New petal: Turtle Egg.
+- New petal: Hel Hive Egg.
+- All projectiles not have 3x mass factor.
+- Improvements to /gen_egg.
+- More code protection (hope it doesn't break again uwu).
+
+3rd April 2025
+- Balancing (by MomyX):  
+-> snowflake damage 60 -> 35
+-> yin yang damage 40 -> 30 
+-> hel jellyfish needs to be 2 eggs
+-> spikeball damage 55 -> 40
+-> mark & frozen mark damage 25 -> 0 
+-> nazar beetle egg spawns 2 now
+-> Buffed Torch.
+-> baby ant and baby fire ant now spawn 3 babies, theyre also faster
+-> queen ant and queen fire ant have shorter reloads
+-> ant hole and fire ant hole eggs now spawn 15 soldiers instead of 10
+-> nerfed stick and fire stick: they only spawn 2 storms now and are slower at ultra - omega rarity
+
+2nd April 2025
+- New command: /gen_egg.
+- Mob Gallery can be filtered by biome now.
+- Search bar now shows in profile gallery too. 
+- Fixed anotehr dupe bug.
+
+1st April 2025
+- New petal: Ice.
+- New petal: Lotus. Dropped by Bacteriophage.
+- New skin: Banana.
+- New skin: Goof.
+- New skin: Potato.
+- New skin: Flower.
+- Fixed another petal dupe bug (maybe)
+- Super Spider Egg reload: 15s -> 5s
+- Super Hel Spider Egg reload: 25s -> 12.5s
+- Super Arctic Spider Egg reload: 15s -> 5s
+- Upto 10 people can loot from Omegas now.
+- Jellyfish & Starfish egg now spawns 2 pets.
+- Fixed Tumbleweed not spawning in Desert.
+- Ice Cube drops Amethyst again.
+- Hel spider now shoots web forwards like Arctic Spider.
+- Fixed Dandelion missiles not scaling with Avacados.
+- Fixed a petal duping bug (maybe)
+- Balancing:
+-> Fire Bomb Fire Damage: 35 → 50
+-> Spikeball Damage: 15 → 55
+-> Gas Bomb Poison: 30 → 50
+-> Lightsaber Health: 150 → 200
+-> Visaber Health: 150 → 200
+-> Bugatti Damage: 15 → 25
+-> Mushroom Poison: 40 → 45
+-> Bomb Explosion: 20 → 40
+-> Hell Missile Fire Damage: 50 → 35
+-> Magma Fire Damage: 10 → 25 
+-> Blueberries Damage: 35 → 40
+-> Frozen Mark Damage: 15 → 25
+-> Yin Yang Damage: 30 → 40
+-> Snowball Damage: 15 → 25
+-> Electron Missile Lightning Damage: 5 → 10
+-> Snowflake Damage: 30 → 60
+-> Viper Poison: 20 → 30
+-> Mark Damage: 15 → 25
+-> Blood Stinger Damage: 150 → 200
+-> Rocket Explosion: 15 → 30
+-> Missile Damage: 25 → 25
+
+31st March 2025
+- New command: /block & /unblock. Chats from a username won't show up when blocked. 
+- Bubble Bomb no longer has poison.
+- Boba now drops Fire Bomb.
+- Death + Ygg no longer cures cancer.
+- Magnet no longer expands.
+- WBC missile damage: 5 -> 3
+- RBC spray health: 3 -> 5
+- Cancer spray health: 1 -> 2
+- Cancer now grows on hurt like Avacado.
+- New skin: Nazar.
+- New skin: Omega.
+- Damage increase caused by Bur (armor debuf) is now capped to 2x of the original damage to fix Common players abusing it.
+- Fixed all frozen petals not increasing their damage when a mob was bur-ed.
+- Fixed projectiles of pets not increasing your damage percentage.
+- Antibody is now a shootable petal.
+- Buffed Cancer petal subdivision rates.
+- Reduced Omega price in shop by 60%.
+- Fixed Hel Beetle teleporting outside wall sometimes.
+- Added report system. Use /report to report a player. Abusers will be auto muted if any severe toxcity is detected uwu.
+- Fixed Antibody shooting a lil too fast.
+- Fixed Ring Magnet & Magnet still expanding.
+
+30th March 2025
+- New skin: Stupid
+- New skin: Barbie
+- New skin: Virus
+- New skin: Slanted
+- New skin: Wloop
+- New skin: Ara Ara
+- New skin: Sirius
+- New skin: Dark
+- All spiders are now immune to web.
+- Spikeball now falls on ground when you press right mouse.
+- Fixed Pollen having too much inertia when you had a lot of fasters on.
+- Some minor changes to revive & mark notifications.
+- Buffed Chromosome petal healing: 15 -> 50.
+- You are now prompted before leaving page.
+- Fixed Arctic Spider not spawning in Arctic.
+- Fixed Stickbug not spawning in Jungle.
+- Increased Beam & Griffin price in shop.
+- Memory usage optimization (hope it doesn't break game uwu)
+- Stealth mode is now enabled by default.
+- USD price is now calculated based on nearest star packs instead of simply using average. It still might be a little inaccurate but better than before.
+- New command: /stars_to_usd.
+
+29th March 2025
+- New biome: Bio.
+- New petal: Chromosome
+- New petal: Antibody
+- New petal: Hemoglobin
+- New petal: Chloroplast
+- New petal: Sugar
+- New petal: Pill
+- New petal: DNA
+- New petal: Cancer
+- New petal: Virus Egg
+- New petal: Red Blood Cell Egg
+- New petal: Bacteria Egg
+- New petal: Bacteriophage Egg
+- New petal: Cancer Egg
+- New petal: Parasite Egg
+- New Petal: White Blood Cell Egg
+- New mob: Virus
+- New mob: Red Blood Cell
+- New mob: Bacteria
+- New mob: Bacteriophage
+- New mob: Cancer
+- New mob: Parasite
+- New mob: White Blood Cell
+- New mechanic: Cancer. When you are cancered, your petals start dying randomly every second. Cancer cures when you consume a Pill or respawn.
+- Amethyst Reload: 20s → 25s
+- Volcano Rock Health: 2 → 3
+- Waterspout Bubble Health: 1 → 2
+- New salt reflection formula. Higher rarity salt is now significantly stronger compared to lower rarity Salt. 
+- Heavy now extends.
+- Needle is now 3x more expensive.
+- Fixed Wind being able to move Target Dummy.
+- Fixed Ice Dragon pets not frosting enemies.
+
+27th March 2025
+- Added Mob Leaderboard. Super & Omega mobs now display a leaderboard for most damage casted. Disable from settings if you do not like uwu.
+- Pincer no longer despawns when used.
+- Battery body lightning now has cooldown of 0.3s. Firefly still has no cooldown.
+- Rock no longer drops Amethyst.
+- Target Dummy mass factor: 1000000000 -> 100000000000000000000000000
+- Lightning now immediately stops if it touches a target dummy to prevent firefly abuse.
+- Your damage to mobs is now stored even if you disconnect.
+- Some minor changes to UI.
+- Fixed accounts not saving before a game update.
+- Dragon Nest armor: 0 -> 0.3.
+- Bubblemaps can be zoomed using gestures on touch devices now uwu.
+
+27th March 2025
+- Some minor changes to UI.
+- Ice Cube no longer drops Amethyst.
+- Fixed Spider Yoba, Volcano, Hel Jellyfish not having body fire damage on them.
+- Mob changes (by MomyX): 
+-> fixed boba egg and dragon egg being completly black instead of having their proper color
+-> ice hornet missile rebalance
+-> volcano base hp nerfed from 600 to 400, added fire body damage to it
+-> nerfed volcano armor significantly
+-> buffed drops of rare mobs slightly
+-> normal and fire ant queen ant eggs buffed
+
+26th March 2025
+- New petal: Coffee. Dropped by Bush.
+- Added Inventory stacking.
+- Reduced all pet size by 25%.
+- Ice Hornet Missile Reload: 1s -> 2s
+- Ice Dragon FIre damage: 0.1 -> 1
+- Fixed Dandelion missiles pushing players.
+- Yggdrasil no longer expands.
+- Fixed Omega Worker Ant Egg spawning Ultra pet instead of Super.
+- Fixed Snowbush dropping Mark instead of Frozen Mark.
+- Urchin now shoots a lil bit in random direction. Incresed missile count: 10 -> 12.
+- New skin: Ant Hole
+- New skin: Eye
+- New skin: Roach
+- New skin: Griffin
+- New skin: Lava
+- New skin: Rose
+
+25th March 2025
+- New mob: Ice Hornet.
+- New petal: Frozen Mark.
+- New petal: Ice Hornet Egg.
+- Needle damage: 40 -> 60.
+- Fixed players having more HP than they were supposed to have after unequipping Soil.
+- Fixed Jungle showing Plains bg.
+- Removed Light drop from some firestorm, Waterspout & sandstorm. 
+- Removed all missile drops from Urchin.
+- Reduced Hornet Egg price a lil bit.
+- Tick & Ice Hornet missile can now penetrate armor.
+- Removed Icicle & Snowflake from Tick drops. It drops snowball now.
+- Firestorm now drops Fire instead of Sand.
+- Nerfed wind push a lil bit.
+- Fixed Super & Omega sponge having the same stats.
+
+25th March 2025
+- Balancing:
+-> Sand damage: 25 -> 30
+-> Volcano Spray Health: 1 -> 2
+-> Watersprout Bubble Health: 0.1 → 1
+-> Watersprout Bubble Damage: 2 → 1
+-> Fang damage: 5 → 15
+-> Fang health: 5 → 10
+- Added Obsidian drop in Volcano.
+- Menu BG now changes when you change biome uwu.
+- Fixed death screen covering menu sometimes (maybe).
+
+24th March 2025
+- Buffed super petal droprates by 2x. So overall drops are only 0.5x from yesterday instead of 0.25x.
+- New petal: Spikeball.
+- New petal: Needle.
+- New petal: Bubble Bomb.
+- New petal: Magma.
+- New petal: Fire Bomb. 
+- New petal: Obsidian.
+- Rebalanced Waterspout Egg & Volcano Egg.
+- Drop rates of all eggs have been buffed by 3x.
+- Fixed \"Money well spent\" not unlocking.
+- Reduced Omega mobs health by 20%.
+- Fixed some players getting stuck in black screen sometimes.
+- Fixed petals not doing damage some times.
+- Fixed admins losing priveleges on page reload.
+- (some secret admin stuff hehe)
+
+24th March 2025
+- New mob: Waterspout.
+- New mob: Urchin.
+- New mob: Volcano.
+- New petal: Waterspout Egg.
+- New petal: Urchin Egg.
+- New petal: Volcano Egg.
+- Added 12 more skins.
+- Some Omega Eggs now spawn Super pets: Baby Ant, Baby Fire Ant, Worker Ant, Worker Fire Ant, Shell, all Centipedes, Fly, Firefly & Tick eggs.
+- All super petal droprates have been nerfed by 4x.
+- All eggs have been recolored.
+- Rebalanced Hive, Ant Hole and Fire Ant Hole eggs.
+- Fixed Plains & Jungle maps.
+- Arctic map redone to fix narrow regions.
+- Fixed Min Craft Log Rarity setting not working.
+- Missile damage: 25 -> 20
+- Pollen damage: 25 -> 30
+- Amethyst Damage:  500 → 1250
+- Blood Stinger Damage: 125 → 150
+- Bur Armor Debuff: 4 → 3
+
+23rd March 2025
+- Egg reloads are no longer auto calculated. We have revereted back to manual egg reloads done by MomyX. Sowwy.
+- Magnet now absorbs lightning strikes from Jellyfish. Ring Magnet doesn't have this ability.
+- Omega Tick Egg now spawns Super Tick pet.
+- Toxic Dragon health: 100 -> 150.
+- Mantis health: 50 -> 100.
+- Stinger damage: 100 -> 101.
+- Stickbug health: 25 -> 50.
+
+23rd March 2025
+- New petal: Torch. Dropped by Dragon Nest. (Thanks Dwajl)
+- All eggs have been rebalanced. We have switched back to using automatic reload generations instead of manual stuff. Egg powers are calculated by Yoba (blame him for any inconvenience)
+- All egg drops have been nerfed by 25%.
+- Hive Egg now spawns 5 pets. Reduced its price slightly in shop too. 
+- Fly Egg & Wasp Egg are 4x more expensive now.
+- All ice mobs & petals can penetrate armor. This is the reason why Bone doesn't appear to be working.
+- Fixed Snowflake missiles not hurting.
+- New poo range formula.
+- Reduced Ring Magnet range.
+- Nazar petal now has 0 health & 0 damage.
+- Toxic Dragon fire damage: 1 -> 2.
+- Arctic Centipede Health: 15 -> 30.
+- Craft log rarity filter added. See settings.
+- All droprates have been buffed again.
+- Fixed Centipede eggs being a lil too OP.
+- Nerfed Dandelion egg.
+
+22nd March 2025
+- New map: Arctic.
+- New mob: Snowbush.
+- New mob: Ice Cube.
+- New mob: Snowstorm.
+- New mob: Arctic Spider.
+- New mob: Arctic Centipede.
+- New mob: Tick.
+- New petal: Ice Rose.
+- New petal: Blueberries.
+- New petal: Frost.
+- New petal: Snowball.
+- New petal: Snowflake.
+- New petal: Amethyst. Dropped by rock.
+- New petal: Snowbush Egg.
+- New petal: Ice Cube Egg.
+- New petal: Snowstorm Egg.
+- New petal: Arctic Spider Egg.
+- New petal: Arctic Centipede Egg.
+- New petal: Tick Egg.
+- Dragon Nest no longer drops Icicle.
+- Honey tiles now change color if you have Irey on.
+- Drop buffs now run RNG multiple times instead of simply multiplying drops (once again). You still wouldn't get multiple supers. 
+- To reduce push all of pets, reduced mass factor: 0.5x -> 0.1x.
+- Icicle now penetrates through armor.
+- Fixed way too many mobs spawning in maps.
+- Flower level is now colored according to the max petal rarity they have.
+- Wind no longer expands.
+- Balancing:
+-> Bur Armor Debuff: 5 → 4
+-> Laser Damage: 2 → 10
+-> Lightsaber Damage: 15 → 25
+-> Lightsaber Health: 120 → 150
+-> Visaber Damage: 15 → 25
+-> Visaber Health: 120 → 150
+-> Visaber Poison: 30 → 40
+-> Heavy Damage: 10 → 20
+-> Heavy Reload: 20 → 10
+-> Rice Damage: 10 → 12
+-> Bomb Damage: 5 → 10
+-> Bomb Reload: 4s → 2s
+-> Gas Bomb Poison: 20 → 30
+-> Usain Bolt Lightning Poison: 5  → 10 
+-> Hell Missile Fire Damage: 10 → 50
+-> Hell Lightning Fire Damage: 5 → 10
+-> Rock Damage: 10 → 20
+-> Gas Poison: 20 → 45
+-> Yin Yang Reload: 1.5s → 1s
+-> Lightning Damage: 8 → 10
+-> Grapes Poison: 25 → 40
+-> Iris Poison: 40 → 35
+-> Pincer Damage: 15 → 20
+-> Wing Damage: 20 → 30
+-> Peas Damage: 30 → 25
+-> Rocket Explosion Damage: 10 → 15
+-> Pollen Use Time: 1s → 0.2s
+-> Missile Damage: 15 → 25
+-> Blood Stinger Damage: 200 → 125
+-> Blood Stinger Reload: 6s → 5s
+-> Stinger Damage: 150 → 100
+-> Stinger Reload: 6s → 5s
+-> Fang damage healed is now fixed: 63%
+
+21st March 2025
+- New petal: Clover. Dropped by Soldier Ant.
+- Hel Beetle now teleports around every few seconds.
+- Reduced Irey droprate by 5x.
+- Wasp no longer drops Blood Stinger.
+- Hornet no longer drops Viper.
+- Dragon Nest no longer drops Fire & Rock.
+- Removed camping area from Jungle.
+- Balancing: 
+-> Dahlia Heal: 3 → 6
+-> Shell Shield: 10 → 15
+-> Cotton Health: 25 → 10
+-> Starfish Passive Healing: 6 → 5
+-> Yggdrasil Passive Healing: 0 → 3
+-> Yggdrasil Passive Shield: 0 → 4
+- Cotton now absorbs damage soaked by Sponge. 
+
+21st March 2025
+- New petal: Cryo Bomb. Dropped by Boba.
+- Dahlia healing now divides between petals.
+- New bg: Ice. 
+- Starfish no longer retreats if it has been Dandelion-ed.
+- /user_petals are now sorted by count & can be downloaded as text file. Admin only stuff.
+- Nerfed Sand damage: 35 -> 25
+- Added egg war. Pets will now damage another player's pets.
+- Fixed pets targetting players sometimes (maybe).
+- Bugatti now spawns in Hel.
+- Reduced Omega spawn rate in all maps.
+- Drop rates of all eggs have been nerfed by 50%.
+- Buffed Dragon Nest Egg but it is now 2x more rare. 
+- Toxic Dragon now drops Irey.
+- Mobs no do not auto despawn if they are in player's view.
+- Target Dummy now spawns in Plains.
+- Nazar Beetles now spawn in Desert.
+
+20th March 2025
+- New skin: Facist, Faster, Amobae, Melon.
+- Petal Balancing: 
+-> Web base size: 50 -> 100
+-> Buffed fire damage: 20 -> 35.
+-> Bone armor: 9 -> 15.
+-> Wind push: 30 -> 50
+-> Battery now stacks.
+-> Pollen now extends.
+-> Buffed bomb damage: 5 -> 20. Nerfed reload: 2s -> 4s.
+-> Sand damage: 20 -> 35.
+-> DMCA now only works if health is over 75%.
+-> Dice reload: 2.5s -> 1s.
+-> All missile damage: 25 -> 15.
+-> Starfish heal: 3 -> 6.
+-> Cutter flower body damage: 27 -> 50
+-> Icicle can be shot like missile now.
+-> Dice now has 7.5% chance of dealing 69x damage.
+-> Pincer damage: 5 -> 15.
+- Mob balancing:
+-> Bee and Hel Bee egg now only spawn 1 pet instead of 2
+-> Dragon Nest egg use time increased significantly
+-> Dragon and Toxic Dragon egg buffed, toxic dragon poision buffed too
+-> All centipede eggs buffed by around 200%
+-> Boba stats, xp and egg buffed
+-> Target Dummy egg buffed
+-> Scorpion missile speed: 400 -> 700
+-> Mantis health: 25 -> 50
+-> Firefly health: 15 -> 40
+- Tumbleweed now spawns in Desert. Hel Hornet now spawns in Hel.
+- Balances are from MomyX & Otane. Blame them if anything got nerfed.
+- Fixed Min RNG in craft log being incorrect sometimes. Precision issue.
+- Fixed page count being wrong in craft log in profile UI.
+
+19th March 2025
+- New petal: Dice. Dropped by M28.
+- New petal: Icicle. Dropped by Dragon Nest. Might be changed later on.
+- You can now view the bubblemap for your inventory.
+- Bubblemaps can be zoomed on touch devices now. Admin only stuff.
+- More code protection to keep away scripters uwu. (pray it doesn't break the game)
+- Hel Bee no longer drops normal stinger.
+- Buffed Firefly lightning drop chance by 3x.
+- New setting: Show Lightning.
+- Having potato hardware enabled now makes lightning strikes less detailed.
+- Kill messages can be filtered by rarity now.
+
+18th March 2025
+- Fixed Sunflower egg spawning Mushroom.
+- Fixed Evil Centipede egg spawning Centipede.
+- New command: /spin_speed.
+- Fixed badwords not getting censored in chat bubbles.
+- Fixed long chat messages appearing really sus sometimes.
+- /run_on_join is now accessible to non-admins too.
+- Fixed infinite pet exploit (thanks Ahmetcan)
+- Patched a fov script.
+- Hovering over your xp bar in-game now shows the XP you require to level up.
+
+17th March 2025
+- New petal: Plank. Dropped by stickbug.
+- Mark can be removed from players now if you unequip the petal.
+- XP of players that managed to kill Target Dummy has been reduced and their drops have been removed.
+- Loadouts can be moved up and down now.
+- Fixed some area of Jungle being too dense.
+- Lightning now bounces to nearest target instead of random.
+- New command: /mob_gif.
+- New settings: Show Explosion.
+- Damage blocked by Nazar no longer gets reflected when you have salt.
+- Drop buffs only apply upto Ultra petals now. You wouldn't received multiple Supers & Omegas no more (cope uwu).
+- Balancing:
+-> Hel Worm damage: 20 -> 40
+-> Stinger damage: 100 -> 150.
+-> Blood stinger damage: 150 -> 200.
+-> Iris poison: 35 -> 40.
+-> Firefly size reduced to 25.
+- Fixed textures glitching out sometimes.
+- Blood Stinger no longer kills you. Keeps you at 1 hp.
+- Removed a camping area in Jungle.
+- Fixed health bar showing 0% health when an entity is alive.
+- Fly & Firefly egg rebalanced. Super eggs spawn ultra pets now.
+
+16th March 2025
+- All eggs have been manually rebalanced. No more automatic generated reloads. Spawner eggs also act differently now.
+- Balancing: 
+-> Rock armor: 1.25 -> 1.
+-> Rock damage: 25 -> 15.
+-> Queen Ant XP factor: 1 -> 2
+-> Queen Ant XP factor: 1 -> 3
+-> Jellyfish lightning damage: 3 -> 1. 
+-> Hel Jellyfish lightning fire damage: 8 -> 2
+-> Hornet, Wasp and Hel Hornet missile speed: 800 and 400 -> 600
+-> Hornet missile reload: 1.5s -> 2.5s
+-> Spider Cave now spawns 1 spider on hurt instead of 3 and 3 spiders on death instead of 1.
+-> Starfish health: 150 -> 50
+-> Mantis peas are smaller now.
+-> Firefly body lightning: 5 -> 1.
+- Armor debuff can turn armor of an enemy negative now. Enemy receives more damage cos [dmg - (-armor) = dmg + armor]
+- Fixed some saving issues that caused some players to lose petals (we think so).
+- Added fullscreen button for touch devices uwu. See in settings.
+
+16th March 2025
+- Reduced blood stinger self damage now distributes over multiple petals.
+- Fixed Battery spawning lightning on web.
+- Attack now has priority over defense.
+- Fixed pet dandelion missiles pushing players.
+- Fixed pet leech body pushing players.
+- Drop multiplier now simply multiplies drops like before instead of running RNG multiple times.
+- Skin & star products descriptions can also be translated now.
+- Balancing: (by Otane)
+-> Sunflower heal: 1 -> 3
+-> Viper poison: 30 -> 15
+-> Buffed battery lightning: 1 -> 7.
+-> Bur armor debuff 2 -> 5.
+-> Mushroom poison: 30 -> 40.
+-> Mantis relaod: 1.5s -> 2.5s
+-> Nerfed Jellyfish health: 125 -> 100. 
+-> Nerfed Jellyfish lightning: 5 -> 3.
+-> Buffed lightning damage: 5 -> 8.
+
+15th March 2025
+- Hel map overhauled.
+- Fixed a server crash bug caused due to salt.
+- New mob: Stickbug.
+- New petal: Battery.
+- Buffed iris poison: 25 -> 35
+- Nerfed rice damage: 15 -> 10
+- Buffed faster rotation speed by 2x.
+- Fixed a speed hack (thanks AstRatJP).
+- Loadouts can be switched with L+NumberKey now.
+- Fixed blood stinger lying on ground after your death sometimes.
+- Reduced Bugatti slipperyness.
+- Buffed Powder by 2x.
+- Increased Fly evasion: 65% -> 80%.
+- Mantis now fires 3 peas instead of just 1.
+- Fixed unquipped golden leafs affecting reload on client-side.
+- Nerfed petal explosion by 80%.
+- Fixed players getting stuck in death screen sometimes.
+- New skin: Beam, Blue, Right-Angle.
+- Wasp now drops blood stinger.
+- Settings, profile, global leaderboards can be translated too now.
+- Extra damage & health is also shown in the menu now.
+- Fixed chat not working on some touch devices (we think so).
+- AS server upgrade cos laggy uwu.
+- Fixed shop not working from a few hours.
+
+14th March 2025
+- New map: Jungle.
+- New mob: Mantis.
+- New mob: Firefly.
+- New mob: Wasp.
+- Added 11 new skins uwu.
+- Fixed shop payment not working on some iOS devices.
+- Added wiki link in settings. Go contribute to the fandom page.
+- Fixed Spanish language not loading.
+- Fixed map editor not updating code when regions were editted.
+
+13th March 2025
+- New petal: Blood Stinger.
+- Upto 8 people can get loot from mobs now.
+- Added badword filter. Disable from settings if you are a racist.
+- Reduced Fly evasion to 65%. Reduced Fly size to 25.
+- Fixed armor only blocking honey tile damage.
+- Fixed /global_user_list showing up for non-admins.
+- Missiles now die if they are inside wall. For non-admins only.
+- Fixed players being able to corner camp.
+- Added stealth mode. Commands won't show up in chat if enabled.
+- Yggdrasil & Mark now auto move to nearby dead players.
+- Mark now has 1s reload.
+- Fixed Lighting Fire Damage not scaling with rarity.
+- Fixed players being able to heal when they were dead.
+
+12th March 2025
+- Reduced Super & Omega petal cost by 60%. Go buy them uwu.
+- Fixed players being able to walk around inside walls.
+- If you now die inside spawn checkpoint, you respawn in a lower level spawn checkpoint.
+- Fixed mob gallery search being broken.
+- Buffed flower base health: 200 -> 400
+- More code protection to keep away skiddies (hope it doesn't break game uwu);
+- Global user list now got more features.
+- Custom languages now just show default English values if a field is unknown.
+- Fixed mob names not showing in different language in-game.
+
+11th March 2025
+- To slow down progression, you now need more XP to gain levels. You also get less slots now. Your loadouts will be impacted (cope). 
+- New setting: Movement Helper.
+- If you now die inside a checkpoint, you respawn at spawn. 
+- Fixed achievement \"Money well spent\" not working.
+- We also keep track of how much stars players bought lol.
+- Global petal gallery is now sorted by count. Admin only stuff.
+- Fixed honey tile damage getting blocked by armor.
+- Decreased lightning stun time: 200ms -> 100ms.
+- Mobs spawned by admins no longer auto despawn.
+- Drop multiplier now runs RNG multiple times instead of simply multiplying the result.
+- Fixed Fang not showing damage healed.
+- New setting. Potato Hardware. Makes all petals render as circles to reduce lag.
+- Fixed Toxic Dragon not showing fire.
+- Shell is no longer moves around unless it has a target.
+- Time played leaderboard now shows hours instead of days.
+- Replaced Shift+NumberKey to `+NumberKey. For changing petals.
+- Dandelion pet & missile color has been changed uwu.
+- New command for admins: /global_user_list.
+- Balancing: 
+- Renamed Firestorm Egg into Fire Stick
+- Buffed Sunflower shield regeneration
+- Buffed Fang to normal values
+- Buffed Hell Hornet health x2
+- Buffed Leech speed 
+- Nerfed Fly Health
+
+10th March 2025
+- THERE WILL BE NO RESET OF PROGRESS NOW.
+- New petal: Fang. Dropped by Leech.
+- Leech no longer drops Stinger.
+- We now track shop item purchases.
+- Nerfed Mushroom by 5x.
+- Stinger reload: 5s -> 6s.
+- Nerfed Avacado by 5x.
+- Mobs only auto depsawn when their hp is more than 90% now.
+- Fixed players being able to roam outside map.
+- New command for admins: /mute. Don't be naughty naughty.
+- Fixed eggs spawning way too many mobs.
+- Removed beta message cos people already too invested into the game and we don't wanna reset their progress.
+- New language: Spanish & Russian.
+- Fixed bubblemap not panning on desktop.
+- Global leaderboard now only shows total users to admins (beware of nazar beetles). 
+
+9th March 2025
+- New petal: Rubber.
+- New language: Polish & German. Still incomplete UI translation.
+- Changing font now auto re-renders all UI icons. Don't have to reload page.
+- Fixed mobs getting stuck between 2 wall regions.
+- Mobs with over 80% hp now auto despawn after 10-20min cos yes.
+- Centipede now drops peas.
+- Spider Cave now drops Ears.
+- Mouse players now do not move when they got inventory open.
+- Players are no longer immune when they are tp-ed due to being stuck in wall.
+- Fixed game freezing for a few seconds when opening profiles with too many petals.
+- Mobs now have 2s immunity when they spawn to prevent them from killing players.
+- Fixed /ban & /kick not working.
+- Fixed Dandelion missile not firing instantly when it died.
+- Increased Dandelion mob missile speed: 200 -> 400. 
+- Keyboard and mouse movement controls can be toggled using Key O now.
+- New command: /edit_petals. Admins can now edit petals live.
+- New mob: Fly.
+- New petal: Fly Egg.
+- Fixed game freezing for a few seconds when you opened loadouts with many saved loadouts.
+- Bubble pet size reduced by 5x.
+- Petal tooltips now show final reload (affected by golden leaf). 
+- Debug info now shows your current location too.
+
+8th March 2025
+- New petal: Poo.
+- Plains map upgraded by MomyX.
+- Desert map upgraded by MomyX.
+- Ocean map upgraded by MomyX.
+- Fixed mobs spawning over walls sometimes.
+- Ring Magnet no longer pulls mobs. It just attracts like normal magnet but with longer range.
+- Admins no longer show up in global leaderboards.
+- Honey damage now ignores armor.
+- Poison and fire no longer affect you if you are immune.
+- Nerfed explosion knockback: 30 -> 18.
+- Nerfed Boba explosion damage: 100 -> 30
+- Mobs no longer chase you when you are immune now.
+- Fixed large mobs getting stuck in between.
+- Pollen now drops when you click right click too. Increased its use time to 0.5s.
+- Mobs now only change their target after 5s.
+- Fixed non-admins being able to see hitboxes and grid.
+- Nerfed salt reflection by 3x.
+- Added some basic custom language system. Use /lang to get language template and import your work. You will be rewarded with stars and a custom role in the Discord server for translating the game.
+- Bubblemaps also show percentage now. 
+- Fixed bubblemaps not panning on touch devices.
+
+7th March 2025
+- Fixed Nazar giving infinite damage blockage.
+- Fixed cotton not working correctly.
+- Updated beta testing message cos people didn't read.
+- Guild UI is now hidden cos there are no guilds xd.
+- Nerfed all pet mass factor by 0.5x.
+- Fixed players getting too many connections on US servers.
+- Fixed pet hornet missiles pushing players.
+- Fixed dandelion missiles.
+- Web slowness no longer stacks. 0.5x slowness.
+- Fixed missiles pushing teammates.
+- Missile health now scale with healthK multipliers too.
+- Mark now sends you to Hel after some time instead of instantly.
+- Golden leaf now doesn't affect use time of petals.
+- New command for admins: /give_all.
+- New command for admins: /run_on_join.
+- Wall stuck tp threshold: 7.5% -> 4%
+- Increased dragon fire size & fixed scorpion speed.
+- Fixed some issues with achievements based on petal collection.
+- Admins are now not counted in global data used for balancing and shit.
+- Salt no longer does damage when you are immune and not an admin.
+- Fixed a petal dupe bug (maybe).
+- Fixed mobs spawned from spawners going inside walls sometimes.
+- Fixed eggs not reloading correctly.
+- Fixed stick not spawning 2 pets immediately.
+- Mobs now auto despawn over some period if they have over 70% hp.
+- Increased AFK kick time: 30s -> 60s.
+- Fixed Jellyfish lightning making you immune.
+
+6th March 2025
+- Renamed Yobammad to Boba.
+- Nerfed honey.
+- Pets can no longer poop web or pollen.
+- Nerfed drop factor: 0.5 -> 0.25
+- Fixed Hel Hornet crashing the game.
+- Some settings are now disabled for non-admins.
+- Fixed Yggdrasil reloads.
+- Fixed not more than 2 players being able to connect.
+- Fixed /spawn_diff 150 bricking server.
+- If you get inside wall accidentally now, you will be teleported back a free area. Only for non-admins.
+- Fixed Mark crashing server.
+- Fixed Bur not working.
+- Pincer now works on all rarity mobs.
+- Fixed wall abuse thingy.
+- Fixed Dandelion uglyiness.
+- Mob balancing.
+- Leech size is 0.5x now.
+- Fixed players remaining stuck on connecting sometimes.
+- More code protection uwu.
+- Petal balancing.
+
+5th March 2025
+- Game is now open for more beta testers.
+- New command: /wipe_users.
+- Fixed players not spawning with immunity.
+- Fixed a visual bug with toast messages.
+- Crafting UI now doesn't show rows for petals you don't own.
+- Added search in mob gallery.
+
+4th March 2025
+- Added search in crafting.
+- Player health and damage is now shown.
+- Crafting UI click rate thingy.
+- Fixed chat not working on phone.
+- Better achievement unlocked UI.
+- Fixed a serber crash bug.
+
+3rd March 2025
+- Fixed some bugs with server selector.
+- More achievements.
+- New mob: Hel Bee.
+- New mob: Hel Hornet.
+- New petal: Hel Missile.
+- New petal: Bugatti.
+- New mob: Bugatti.
+- Added some more achievements.
+- Fixed R key not working.
+- New map: Hel.
+- Some more shop backend stuff.
+
+2nd March 2025
+- Added 9 servers.
+- Minor shop stuff.
+- Fixed a bug with global leaderboards.
+- Fixed equipped skin not staying equipped after reload sometimes.
+
+1st March 2025
+- Added some more achievements.
+
+28th February 2025
+- Added achievements system. Need to add more achievements soon.
+- Fixed some username links not working.
+- Fixed some achievements not showing progress bars.
+
+27th February 2025
+- New mob: Hel Jellyfish. 
+- New petal: Hel Lightning.
+- New mob: Tumbleweed.
+- New mob: Dragon Nest.
+- New mob: Firestorm.
+- Mobs can now have body fire damage.
+
+26th February 2025
+- New damage type: Fire. Like poison but grows over time.
+- You don't get 2x drops on the first day no more.
+- New bg: Hel.
+- New mob: Toxic Dragon.
+- Yoba is now red.
+- New mob: Hel Worm.
+- New mob: Hel Spider.
+- New mob: Hel Beetle.
+- New setting: Abbreviate DPS.
+
+25th February 2025
+- Added daily streaks. You earn stars. You get 2x drops for 1h every day.
+
+24th February 2025
+- New petal: Laser.
+- New mob: Nazar Beetle.
+- Made title bigger.
+- New petal: Mark.
+- New petal: Golden Leaf.
+- Bubblemaps can be viewed for inventory now.
+- New petal: Bur.
+- New petal: Cutter.
+- Added 10 more skins.
+- Fixed Irey poison damage not working.
+- Shop prices readjusted.
+- Shop now also shows dollar prices.
+- Profile now shows owned skins too.
+- Fixed plebs being able to use /give.
+
+23rd February 2025
+- Fixed Leech icon.
+- Added petals & stars in shop. Stars are not purchaseable yet.
+- Mobs can now have Score Factor based on rarity.
+- New command: /stars.
+- Everyone doesn't have admin now.
+- Added bubble maps for data.
+- Fixed a server crash bug.
+- Added zooming and panning on bubbley maps.
+- New petal: Nazar.
+
+22nd February 2025
+- User list can be searched now.
+- Fixed dragon showing wrong petal in build.
+- Added skin shop.
+
+21st February 2025
+- Added 40 skins.
+- New command: /skin
+- New map: Ocean.
+- Fixed a bug with Leech.
+- Fixed mobs chasing you when you are ghosted.
+- Added search box in user list & command helper.
+- Global leaderboard now shows your position too.
+
+20th February 2025
+- Honey now works like hornex honey (f u zert).
+- New petal: Irey.
+
+19th February 2025
+- User crafts can be viewed too now.
+- Fixed a bug with search boxes.
+
+18th February 2025
+- Craft logs can be filtered by rarity now.
+- Global crafts can be filted by success or failure now.
+
+16th February 2025
+- Added global craft logs.
+
+15th February 2025
+- Added search box for inventory.
+- Added server select.
+
+14th February 2025
+- Fixed login/logout bugs.
+
+13th February 2025
+- New mob: Leech.
+- Portals can now have names.
+- New command: /portal.
+- New command: /del_portal.
+- /tickrate now works.
+- Fixed a bug with other flowers.
+- Some more info to user list is now shown.
+
+11th February 2025
+- Added portals.
+- Menu bg now shows petals based on what you have acquired.
+
+9th February 2025
+- New texture: Ocean.
+- Map is now stored in local storage to prevent accidental loss.
+
+8th February 2025
+- Fixed global petal gallery not showing equipped petals.
+- New command: /user_equipped_petals.
+- New command: /User_mob_deaths. Global death by mobs are also recorded now.
+- Craft logs are only shown for over mythic petals now.
+
+7th February 2025
+- New mob: Dragon. 
+- New mob params: fireDamage, fireTime.
+- New command: /tp_to.
+- Fixed a bug with mob auto tp when they are inside wall.
+- Fixed player spawning inside wall sometimes.
+
+6th February 2025
+- Crab now moves like crab. New params: chargeTime, chargingTime.
+
+5th February 2025
+- Scorpion moves like scorpion now.
+- New mob def fields: missile, missileDamage, missileHealth, missilePoison, missileSize, missileOffset, missileHealAffectTime, missileCount.
+- Dandelion mob now shoots missiles.
+- Fixed uint32 overflow server crashes.
+- If you do not have a password, you are shown some indications.
+- New mob: Dandelion.
+- New petal: Dandelion.
+
+4th February 2025
+- Ring magnet now attracts petals.
+- Salt now stacks. Having sponge reduces reflection by 90%.
+- Pet knocked factor is now 0.1.
+- Fixed pets getting stuck in walls.
+- New command: /user_petals. Shows global petal gallery.
+- New command: /user_mobs. Shows global mob gallery.
+- Crafting is also now sorted alphabetically.
+- Minimap can be expanded using M now.
+
+3rd February 2025
+- All drop rates have been scaled by 0.5 (temporarily).
+- New command: /drop_factor.
+- New command: /ban & /unban
+- Nerfed mob size slightly.
+- Balancing.
+- New command: /kick.
+- New UI for banned users.
+- Petals & mob gallery are now sorted alphabetically.
+
+2nd February 2025
+- Fixed a bug with salt.
+- Fixed login not working.
+- Added logout button.
+- New setting: UI Scale.
+- New mob: Starfish.
+- New petal: Starfish. 
+- New setting: Font.
+- New mob: Crab. Does't move like a crab yet.
+
+1st February 2025
+- Sponge now works correctly.
+- Client code obfucation stuff.
+- New setting: Show Kills.
+- Fixed mobs getting stuck in walls.
+- Armor now doesn't affect lightning, poison & explosion.
+- Soaked damage is also shown now.
+- Fixed chat history turning undefined sometimes.
+
+31st January 2025
+- New mob: Scorpion. Doesn't shoot yet.
+- New setting: Resolution.
+- New command: /diff_rates.
+- Mobs can now support armor param.
+- New map & texture: Desert.
+- Dps counter now shows average DPS too.
+- Reduced base flower spin speed: 3.5 -> 2.5.
+- Target Dummy is now not spawned when you use /spawn_diff.
+- New petal: Dahlia.
+- Fixed ghost mobs. Mobs that froze in the game.
+
+30th January 2025
+- Fixed a bug with egg reload calculations.
+- Balancing.
+- Map editor now supports textures.
+- /orbit now works.
+- Added screen shake.
+- Fixed pets getting stuck sometimes.
+
+29th January 2025
+- New mob: Shiny Ladybug.
+- New mob: Dark Ladybug.
+- New mob: Sandstorm. 
+- New petal: Shiny Ladybug Egg.
+- New petal: Dark Ladybug Egg.
+- New petal: Sandstorm Egg. 
+- New command: /tp.
+- /spawn now supports duration and delay.
+- Passing no args to /tp_all now teleports all players to your location.
+- Map codes are now more compact.
+- Fixed a petal dupe bug. 
+- Maps from hornex sandbox can be imported now (f u zert).
+
+28th January 2025
+- Fixed player moving diagonally when you aren't supposed to.
+- New map: Plains.
+- Mobs get auto agro too now.
+- Accounts can now have descriptions.
+- Fixed pets targetting teammates sometimes.
+- Fixed checkpoint respawn not working sometimes. 
+- /reset works once again now.
+- New setting: Fixed Hud Size.
+- Inventory now shows rarity count too.
+
+27th January 2025
+- Basic map editor. Need to add more features.
+- Mobs can be defined in map editor now.
+- Map code can be imported now.
+- Removed some commands.
+- Maps be tested now.
+- Mobs now spawn based on mob list & density.
+- /petal_size now works.
+- Users can be searched too now.
+- Last activity is shown on profiles now.
+
+26th January 2025
+- New petal: Pincer.
+- Fixed a server crash bug.
+- Fixed a bug with builds.
+- New command: /tp_all.
+- /sim_craft now works.
+
+25th January 2025
+- Password can be set on accounts now.
+- You can now login using username & password too.
+- New petal: Cactus.
+- New petal: Soil.
+- New petal: Mushroom.
+- New petal: Ears.
+- New petal: Sand.
+- New petal: Light.
+- Damage of group of petals is now spread across its children.
+
+24th January 2025
+- New score formula.
+- Touch support for spin speed.
+
+23rd January 2025
+- Profiles can be viewed now.
+- Balancing.
+- Added Global Leaderboard.
+
+22nd January 2025
+- New command: /wipe. 
+- New command: /spawn_diff
+- New command: /reset
+- New command: /profile.
+- Fixed damage particles not showing damage over 65k.
+- Command /spawn works now.
+- Mobile support.
+- Petal balancing.
+- Username can be claimed now.
+- Fixed pets giving your XP.
+- Profile stats are now visible.
+
+21st January 2025
+- Hosted game.
+
+10th January 2025
+- Started development.
+

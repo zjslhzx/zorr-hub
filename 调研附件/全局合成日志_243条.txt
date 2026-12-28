@@ -1,0 +1,288 @@
+2251.|[43m 24.61s ago]|[@Aurora_YKN]|crafted|nothing|from|63 Ultra Hornet Egg!
+2252.|[43m 26.61s ago]|[@Aurora_YKN]|crafted|nothing|from|31 Ultra Wing!
+2253.|[43m 29.61s ago]|[@Aurora_YKN]|crafted|nothing|from|4 Ultra Worker Termite Egg!
+2254.|[43m 33.61s ago]|[@Aurora_YKN]|crafted|nothing|from|20 Ultra Worker Ant Egg!
+2255.|[43m 35.61s ago]|[@Aurora_YKN]|crafted|nothing|from|60 Ultra Orange!
+2256.|[43m 38.61s ago]|[@Aurora_YKN]|crafted|nothing|from|1 Ultra Magic Stinger!
+2257.|[43m 41.61s ago]|[@Aurora_YKN]|crafted|nothing|from|59 Ultra Bee Egg!
+2258.|[43m 43.61s ago]|[@Aurora_YKN]|crafted|nothing|from|63 Ultra Missile!
+2259.|[43m 51.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|8 Super Virus Egg!
+2260.|[43m 53.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|3 Super Sugar!
+2261.|[43m 55.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|3 Super Shrinker!
+2262.|[43m 57.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|4 Super Red Blood Cell Egg!
+2263.|[43m 59.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|21 Super Parasite Egg!
+2264.|[44m 1.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|21 Super Iris!
+2265.|[44m 10.61s ago]|[@Aurora_YKN]|crafted|nothing|from|3 Ultra Coconut!
+2266.|[44m 13.61s ago]|[@Aurora_YKN]|crafted|nothing|from|2 Ultra Ghost Egg!
+2267.|[44m 14.61s ago]|[@Plant2]|crafted|nothing|from|4 Ultra Air!
+2268.|[44m 3.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|30 Super Chromosome!
+2269.|[44m 5.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|21 Super Chloroplast!
+2270.|[44m 8.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|2 Super Blood!
+2271.|[44m 10.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|12 Super Bacteria Egg!
+2272.|[44m 14.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|17 Super Antibody!
+2273.|[44m 18.61s ago]|[@alexis2]|crafted|nothing|from|4 Super Wing!
+2274.|[44m 23.61s ago]|[@RoNN]|crafted|nothing|from|27 Ultra Blood Corn!
+2275.|[44m 31.61s ago]|[@RoNN]|crafted|nothing|from|22 Ultra Wing!
+2276.|[44m 9.61s ago]|[@koway]|crafted|nothing|from|2 Ultra Diplodocus Egg!
+2277.|[44m 11.61s ago]|[@koway]|crafted|nothing|from|4 Ultra Wind!
+2278.|[44m 13.61s ago]|[@koway]|crafted|nothing|from|1 Ultra Stegosaurus Egg!
+2279.|[44m 16.61s ago]|[@koway]|crafted|nothing|from|1 Ultra Wind!
+2280.|[44m 18.61s ago]|[@koway]|crafted|nothing|from|3 Ultra Wing!
+2281.|[44m 20.61s ago]|[@koway]|crafted|nothing|from|2 Ultra Leaf!
+2282.|[44m 23.61s ago]|[@koway]|crafted|nothing|from|3 Ultra Palm Leaf!
+2283.|[44m 23.61s ago]|[@meltingice]|crafted|nothing|from|11 Ultra Rose!
+2284.|[44m 25.61s ago]|[@koway]|crafted|nothing|from|3 Ultra Soil!
+2285.|[44m 28.61s ago]|[@koway]|crafted|nothing|from|2 Ultra Pea!
+2286.|[44m 29.61s ago]|[@meltingice]|crafted|nothing|from|5 Ultra Oxygen!
+2287.|[44m 31.61s ago]|[@koway]|crafted|nothing|from|3 Ultra Flower!
+2288.|[44m 32.61s ago]|[@meltingice]|crafted|nothing|from|2 Ultra Pterodactyl Egg!
+2289.|[44m 15.61s ago]|[@Aurora_YKN]|crafted|nothing|from|3 Ultra Dice!
+2290.|[44m 18.61s ago]|[@Aurora_YKN]|crafted|nothing|from|3 Ultra Fire Ant Hole Egg!
+2291.|[44m 35.61s ago]|[@Aurora_YKN]|crafted|1 Super Antennae|from|40 Ultra Antennae!
+2292.|[44m 38.61s ago]|[@Aurora_YKN]|crafted|nothing|from|4 Ultra Bacteriophage Egg!
+2293.|[44m 19.61s ago]|[@Plant2]|crafted|nothing|from|4 Ultra Ghost Egg!
+2294.|[44m 38.61s ago]|[@QianHuLiGuang]|crafted|1 Super White Blood Cell Egg|from|56 Ultra White Blood Cell Egg!
+2295.|[44m 40.61s ago]|[@QianHuLiGuang]|crafted|3 Super Virus Egg|from|1,171 Ultra Virus Egg!
+2296.|[44m 42.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|14 Ultra Uranium!
+2297.|[44m 44.61s ago]|[@QianHuLiGuang]|crafted|3 Super Sugar|from|1,067 Ultra Sugar!
+2298.|[44m 46.61s ago]|[@QianHuLiGuang]|crafted|2 Super Shrinker|from|244 Ultra Shrinker!
+2299.|[44m 48.61s ago]|[@QianHuLiGuang]|crafted|3 Super Red Blood Cell Egg|from|194 Ultra Red Blood Cell Egg!
+2300.|[44m 50.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|7 Ultra Pill!
+2301.|[44m 52.61s ago]|[@QianHuLiGuang]|crafted|9 Super Parasite Egg|from|998 Ultra Parasite Egg!
+2302.|[44m 54.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|61 Ultra Oxygen!
+2303.|[44m 57.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|8 Ultra Lotus!
+2304.|[44m 59.61s ago]|[@QianHuLiGuang]|crafted|13 Super Iris|from|2,755 Ultra Iris!
+2305.|[44m 37.61s ago]|[@RoNN]|crafted|1 Super Hel Lightning|from|88 Ultra Hel Lightning!
+2306.|[44m 41.61s ago]|[@RoNN]|crafted|nothing|from|2 Ultra Eyeball!
+2307.|[44m 44.61s ago]|[@RoNN]|crafted|nothing|from|6 Ultra Orange!
+2308.|[44m 45.61s ago]|[@alexis2]|crafted|nothing|from|40 Ultra Worker Fire Ant Egg!
+2309.|[44m 47.61s ago]|[@alexis2]|crafted|nothing|from|40 Ultra Wing!
+2310.|[44m 48.61s ago]|[@alexis2]|crafted|nothing|from|39 Ultra Soldier Fire Ant Egg!
+2311.|[44m 50.61s ago]|[@alexis2]|crafted|1 Super Relic|from|64 Ultra Relic!
+2312.|[44m 55.61s ago]|[@alexis2]|crafted|nothing|from|1 Ultra Elemental!
+2313.|[45m 2.61s ago]|[@alexis2]|crafted|nothing|from|6 Ultra Queen Fire Ant Egg!
+2314.|[44m 44.61s ago]|[@bruh_antoni]|crafted|nothing|from|1 Ultra Worker Ant Egg!
+2315.|[44m 55.61s ago]|[@bruh_antoni]|crafted|nothing|from|301 Ultra Wing!
+2316.|[44m 52.61s ago]|[@Eee]|crafted|nothing|from|3 Ultra Void Mark!
+2317.|[44m 55.61s ago]|[@Eee]|crafted|nothing|from|10 Ultra Rock!
+2318.|[44m 59.61s ago]|[@Eee]|crafted|nothing|from|3 Ultra Air!
+2319.|[44m 57.61s ago]|[@Plant2]|crafted|nothing|from|1 Ultra Slime!
+2320.|[45m 18.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|23 Ultra Irey!
+2321.|[45m 20.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|198 Ultra Hemoglobin!
+2322.|[45m 23.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|2 Ultra Fractal!
+2323.|[45m 25.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|3 Ultra Expander!
+2324.|[45m 27.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|12 Ultra Diamond!
+2325.|[45m 30.61s ago]|[@QianHuLiGuang]|crafted|12 Super Chromosome|from|3,049 Ultra Chromosome!
+2326.|[45m 5.61s ago]|[@alexis2]|crafted|nothing|from|10 Ultra Pincer!
+2327.|[45m 8.61s ago]|[@alexis2]|crafted|nothing|from|48 Ultra Leaf!
+2328.|[45m 10.61s ago]|[@alexis2]|crafted|nothing|from|3 Ultra Iris!
+2329.|[45m 12.61s ago]|[@alexis2]|crafted|nothing|from|2 Ultra Fire Ant Hole Egg!
+2330.|[45m 15.61s ago]|[@alexis2]|crafted|1 Super Blood Corn|from|36 Ultra Blood Corn!
+2331.|[45m 17.61s ago]|[@alexis2]|crafted|nothing|from|9 Ultra Beetle Egg!
+2332.|[45m 23.61s ago]|[@alexis2]|crafted|nothing|from|1 Ultra Baby Fire Ant Egg!
+2333.|[45m 8.61s ago]|[@Blizzardash]|crafted|nothing|from|2 Ultra Blood!
+2334.|[45m 15.61s ago]|[@LittleRabbit]|crafted|nothing|from|4 Ultra Fractal!
+2335.|[45m 16.61s ago]|[@LittleRabbit]|crafted|nothing|from|5 Ultra Hel Fire!
+2336.|[45m 19.61s ago]|[@LittleRabbit]|crafted|nothing|from|2 Ultra Plutonium!
+2337.|[45m 39.61s ago]|[@mapics11]|crafted|nothing|from|40 Ultra Chromosome!
+2338.|[45m 42.61s ago]|[@mapics11]|crafted|nothing|from|29 Ultra Chloroplast!
+2339.|[45m 32.61s ago]|[@QianHuLiGuang]|crafted|11 Super Chloroplast|from|2,514 Ultra Chloroplast!
+2340.|[45m 34.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|7 Ultra Barrel Egg!
+2341.|[45m 36.61s ago]|[@QianHuLiGuang]|crafted|1 Super Blood|from|179 Ultra Blood!
+2342.|[45m 38.61s ago]|[@QianHuLiGuang]|crafted|6 Super Bacteria Egg|from|1,872 Ultra Bacteria Egg!
+2343.|[45m 41.61s ago]|[@QianHuLiGuang]|crafted|8 Super Antibody|from|1,190 Ultra Antibody!
+2344.|[45m 43.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|8 Ultra Acid Bomb!
+2345.|[45m 45.61s ago]|[@QianHuLiGuang]|crafted|nothing|from|10 Ultra Acid!
+2346.|[45m 47.61s ago]|[@bruh_antoni]|crafted|nothing|from|7 Ultra Stinger!
+2347.|[45m 50.61s ago]|[@bruh_antoni]|crafted|nothing|from|1 Ultra Sunflower!
+2348.|[45m 54.61s ago]|[@bruh_antoni]|crafted|1 Super Soldier Ant Egg|from|33 Ultra Soldier Ant Egg!
+2349.|[45m 58.61s ago]|[@bruh_antoni]|crafted|nothing|from|30 Ultra Soldier Ant Egg!
+2350.|[46m 1.61s ago]|[@bruh_antoni]|crafted|nothing|from|2 Ultra Soldier Ant Egg!
+2351.|[46m 8.61s ago]|[@bruh_antoni]|crafted|nothing|from|10 Ultra Pollen!
+2352.|[46m 11.61s ago]|[@bruh_antoni]|crafted|nothing|from|3 Ultra Orange!
+2353.|[46m 13.61s ago]|[@alexis2]|crafted|nothing|from|4 Ultra Bandages!
+2354.|[46m 14.61s ago]|[@alexis2]|crafted|nothing|from|4 Ultra Wind!
+2355.|[46m 18.61s ago]|[@alexis2]|crafted|nothing|from|3 Ultra Citron!
+2356.|[46m 24.61s ago]|[@alexis2]|crafted|nothing|from|1 Ultra Glass!
+2357.|[46m 32.61s ago]|[@nickk]|crafted|nothing|from|10 Ultra Heavy!
+2358.|[46m 30.61s ago]|[@bruh_antoni]|crafted|1 Super Corn|from|67 Ultra Corn!
+2359.|[46m 27.61s ago]|[@Eee]|crafted|nothing|from|4 Ultra Void Mark!
+2360.|[46m 29.61s ago]|[@Eee]|crafted|nothing|from|3 Ultra Slime!
+2361.|[46m 34.61s ago]|[@Eee]|crafted|nothing|from|13 Ultra Air!
+2362.|[46m 35.61s ago]|[@Eee]|crafted|nothing|from|4 Ultra Balloon!
+2363.|[46m 40.61s ago]|[@Eee]|crafted|nothing|from|5 Ultra Ghost Egg!
+2364.|[46m 39.61s ago]|[@Archangel_Will]|crafted|nothing|from|24 Ultra Leaf!
+2365.|[46m 42.61s ago]|[@Archangel_Will]|crafted|nothing|from|1 Ultra Magnet!
+2366.|[46m 45.61s ago]|[@Archangel_Will]|crafted|nothing|from|22 Ultra Wing!
+2367.|[46m 47.61s ago]|[@Archangel_Will]|crafted|nothing|from|49 Ultra Worker Fire Ant Egg!
+2368.|[46m 49.61s ago]|[@Archangel_Will]|crafted|nothing|from|3 Ultra Soil!
+2369.|[46m 52.61s ago]|[@Archangel_Will]|crafted|nothing|from|17 Ultra Queen Fire Ant Egg!
+2370.|[46m 35.61s ago]|[@nickk]|crafted|nothing|from|36 Ultra Hel Centipede Egg!
+2371.|[46m 45.61s ago]|[@nickk]|crafted|nothing|from|17 Ultra Powder!
+2372.|[46m 51.61s ago]|[@nickk]|crafted|nothing|from|19 Ultra Leaf!
+2373.|[46m 56.61s ago]|[@nickk]|crafted|nothing|from|3 Ultra Scales!
+2374.|[46m 58.61s ago]|[@nickk]|crafted|nothing|from|4 Ultra Stegosaurus Egg!
+2375.|[47m 2.61s ago]|[@nickk]|crafted|nothing|from|1 Ultra Pterodactyl Egg!
+2376.|[46m 47.61s ago]|[@AOA]|crafted|nothing|from|4 Ultra Queen Fire Ant Egg!
+2377.|[46m 56.61s ago]|[@AOA]|crafted|nothing|from|1 Ultra Shiny Ladybug Egg!
+2378.|[47m 6.61s ago]|[@nickk]|crafted|nothing|from|3 Ultra Flower!
+2379.|[47m 9.61s ago]|[@nickk]|crafted|nothing|from|1 Ultra Flower!
+2380.|[47m 13.61s ago]|[@meltingice]|crafted|nothing|from|8 Ultra Hel Queen Bee Egg!
+2381.|[47m 25.61s ago]|[@Blizzardash]|crafted|nothing|from|3 Ultra Magma!
+2382.|[47m 20.61s ago]|[@Plant2]|crafted|nothing|from|3 Ultra Slime!
+2383.|[47m 43.61s ago]|[@Blizzardash]|crafted|nothing|from|3 Ultra Lava Bomb!
+2384.|[47m 45.61s ago]|[@Blizzardash]|crafted|nothing|from|1 Ultra Lava!
+2385.|[48m 32.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|4 Super Leaf!
+2386.|[48m 30.61s ago]|[@Lsg114514]|crafted|nothing|from|4 Ultra Frozen Mark!
+2387.|[48m 34.61s ago]|[@Lsg114514]|crafted|nothing|from|4 Ultra Lightning!
+2388.|[48m 38.61s ago]|[@Lsg114514]|crafted|nothing|from|3 Ultra Poo!
+2389.|[48m 30.61s ago]|[@Plant2]|crafted|nothing|from|3 Ultra Balloon!
+2390.|[48m 43.61s ago]|[@Plant2]|crafted|nothing|from|3 Ultra Air!
+2391.|[48m 31.61s ago]|[@18ma]|crafted|nothing|from|4 Ultra Magic Antennae!
+2392.|[48m 39.61s ago]|[@18ma]|crafted|nothing|from|3 Ultra Irey!
+2393.|[48m 47.61s ago]|[@Blizzardash]|crafted|1 Super Gas|from|139 Ultra Gas!
+2394.|[48m 41.61s ago]|[@Lsg114514]|crafted|nothing|from|5 Ultra Snowflake!
+2395.|[48m 45.61s ago]|[@Lsg114514]|crafted|nothing|from|3 Ultra Stick!
+2396.|[48m 49.61s ago]|[@Lsg114514]|crafted|nothing|from|8 Ultra Rocket!
+2397.|[48m 53.61s ago]|[@Lsg114514]|crafted|nothing|from|4 Ultra Poo Mark!
+2398.|[48m 56.61s ago]|[@Lsg114514]|crafted|nothing|from|3 Ultra Talisman!
+2399.|[48m 59.61s ago]|[@Lsg114514]|crafted|nothing|from|12 Ultra Web!
+2400.|[49m 5.61s ago]|[@Lsg114514]|crafted|nothing|from|2 Ultra Queen Bee Egg!
+2401.|[49m 9.61s ago]|[@Lsg114514]|crafted|nothing|from|9 Ultra Ice Rose!
+2402.|[49m 1.61s ago]|[@miaoyuhao]|crafted|nothing|from|7 Ultra Snowflake!
+2403.|[49m 4.61s ago]|[@miaoyuhao]|crafted|nothing|from|8 Ultra Fire!
+2404.|[49m 8.61s ago]|[@miaoyuhao]|crafted|nothing|from|11 Ultra Fire!
+2405.|[49m 11.61s ago]|[@miaoyuhao]|crafted|nothing|from|16 Ultra Gunpowder!
+2406.|[49m 1.61s ago]|[@122yuyuydc]|crafted|nothing|from|4 Ultra Plank!
+2407.|[49m 6.61s ago]|[@122yuyuydc]|crafted|nothing|from|3 Ultra Iris!
+2408.|[49m 11.61s ago]|[@122yuyuydc]|crafted|nothing|from|4 Ultra Leaf!
+2409.|[49m 5.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|23 Ultra Worker Ant Egg!
+2410.|[49m 7.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|33 Ultra Wing!
+2411.|[49m 9.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|5 Ultra Worker Fire Ant Egg!
+2412.|[49m 10.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|15 Ultra Web!
+2413.|[49m 12.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|8 Ultra Tick Egg!
+2414.|[49m 13.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|4 Ultra Stinger!
+2415.|[49m 16.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|2 Ultra Stick!
+2416.|[49m 18.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|17 Ultra Stick!
+2417.|[49m 23.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|6 Ultra Stalagmite Egg!
+2418.|[49m 25.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|3 Ultra Spider Egg!
+2419.|[49m 26.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|38 Ultra Soldier Ant Egg!
+2420.|[49m 27.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|15 Ultra Snowman Egg!
+2421.|[49m 28.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|7 Ultra Snowflake!
+2422.|[49m 30.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|40 Ultra Snowball!
+2423.|[49m 32.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|6 Ultra Snow Stick!
+2424.|[49m 31.61s ago]|[@hychyc]|crafted|nothing|from|3 Ultra Firefly Egg!
+2425.|[49m 33.61s ago]|[@hychyc]|crafted|nothing|from|2 Ultra Expander!
+2426.|[49m 13.61s ago]|[@Lsg114514]|crafted|nothing|from|4 Ultra Icicle!
+2427.|[49m 17.61s ago]|[@Lsg114514]|crafted|nothing|from|8 Ultra Snow Stick!
+2428.|[49m 21.61s ago]|[@Lsg114514]|crafted|nothing|from|4 Ultra Wing!
+2429.|[49m 23.61s ago]|[@Lsg114514]|crafted|nothing|from|3 Ultra Orange!
+2430.|[49m 28.61s ago]|[@Lsg114514]|crafted|nothing|from|3 Ultra Third Eye!
+2431.|[49m 32.61s ago]|[@Lsg114514]|crafted|nothing|from|5 Ultra Snowman Egg!
+2432.|[49m 34.61s ago]|[@Lsg114514]|crafted|nothing|from|10 Ultra Missile!
+2433.|[49m 38.61s ago]|[@Lsg114514]|crafted|nothing|from|11 Ultra Orange!
+2434.|[49m 15.61s ago]|[@miaoyuhao]|crafted|nothing|from|3 Ultra Fire Stick!
+2435.|[49m 17.61s ago]|[@miaoyuhao]|crafted|nothing|from|3 Ultra Icicle!
+2436.|[49m 33.61s ago]|[@nb123]|crafted|nothing|from|3 Ultra Slime!
+2437.|[49m 39.61s ago]|[@nb123]|crafted|nothing|from|3 Ultra Poo!
+2438.|[49m 25.61s ago]|[@122yuyuydc]|crafted|nothing|from|2 Ultra Fan!
+2439.|[49m 40.61s ago]|[@122yuyuydc]|crafted|nothing|from|4 Ultra Bacteria Egg!
+2440.|[49m 36.61s ago]|[@Archangel_ian]|crafted|nothing|from|2 Ultra Disc!
+2441.|[49m 40.61s ago]|[@Archangel_ian]|crafted|nothing|from|7 Ultra Usain Bolt!
+2442.|[49m 41.61s ago]|[@Archangel_ian]|crafted|nothing|from|9 Ultra Toxic Dragon Egg!
+2443.|[49m 43.61s ago]|[@Archangel_ian]|crafted|nothing|from|5 Ultra Torch!
+2444.|[49m 44.61s ago]|[@Archangel_ian]|crafted|nothing|from|2 Ultra Third Eye!
+2445.|[49m 45.61s ago]|[@Archangel_ian]|crafted|nothing|from|6 Ultra Pea!
+2446.|[49m 46.61s ago]|[@Archangel_ian]|crafted|nothing|from|3 Ultra Nitro!
+2447.|[49m 48.61s ago]|[@Archangel_ian]|crafted|nothing|from|8 Ultra Lamprey Eel Egg!
+2448.|[49m 53.61s ago]|[@6661111]|crafted|nothing|from|4 Ultra Chromosome!
+2449.|[49m 34.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|1 Ultra Sapphire!
+2450.|[49m 35.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|2 Ultra Rock!
+2451.|[49m 36.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|2 Ultra Rattlesnake Egg!
+2452.|[49m 38.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|3 Ultra Rocket!
+2453.|[49m 40.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|3 Ultra Rose!
+2454.|[49m 41.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|1 Ultra Ruby!
+2455.|[49m 42.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|4 Ultra Rice!
+2456.|[49m 44.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|3 Ultra Queen Ant Egg!
+2457.|[49m 45.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|1 Ultra Pea!
+2458.|[49m 47.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|3 Ultra Pincer!
+2459.|[49m 48.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|3 Ultra Pollen!
+2460.|[49m 49.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|6 Ultra Orange!
+2461.|[49m 50.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|6 Ultra Missile!
+2462.|[49m 51.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|6 Ultra Nitro!
+2463.|[49m 54.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|27 Ultra Leaf!
+2464.|[49m 55.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|5 Ultra Light!
+2465.|[49m 57.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|5 Ultra Ladybug Egg!
+2466.|[49m 58.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|21 Ultra Icicle!
+2467.|[50m 0.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|10 Ultra Ice Rose!
+2468.|[50m 1.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|7 Ultra Ice Hornet Egg!
+2469.|[50m 2.61s ago]|[@M4x1mumY33t]|crafted|nothing|from|2 Ultra Ice Cube Egg!
+2470.|[49m 35.61s ago]|[@hychyc]|crafted|nothing|from|2 Ultra Icicle!
+2471.|[49m 38.61s ago]|[@hychyc]|crafted|nothing|from|4 Ultra Jade!
+2472.|[49m 39.61s ago]|[@hychyc]|crafted|nothing|from|5 Ultra Iris!
+2473.|[49m 41.61s ago]|[@hychyc]|crafted|nothing|from|4 Ultra Stinger!
+2474.|[49m 43.61s ago]|[@hychyc]|crafted|nothing|from|3 Ultra Soil!
+2475.|[49m 45.61s ago]|[@hychyc]|crafted|nothing|from|10 Ultra Shrinker!
+2476.|[49m 47.61s ago]|[@hychyc]|crafted|nothing|from|6 Ultra Feather!
+2477.|[49m 50.61s ago]|[@hychyc]|crafted|nothing|from|3 Ultra Ice Cube Egg!
+2478.|[49m 54.61s ago]|[@hychyc]|crafted|nothing|from|4 Ultra Lightsaber!
+2479.|[50m 1.61s ago]|[@hychyc]|crafted|nothing|from|6 Ultra Whiskers!
+2480.|[49m 45.61s ago]|[@Lsg114514]|crafted|nothing|from|2 Ultra Magic Antennae!
+2481.|[49m 47.61s ago]|[@Lsg114514]|crafted|nothing|from|4 Ultra Hornet Egg!
+2482.|[49m 51.61s ago]|[@Lsg114514]|crafted|nothing|from|11 Ultra Hornet Egg!
+2483.|[49m 54.61s ago]|[@Lsg114514]|crafted|nothing|from|10 Ultra Whiskers!
+2484.|[49m 58.61s ago]|[@Lsg114514]|crafted|nothing|from|10 Ultra Tick Egg!
+2485.|[50m 1.61s ago]|[@Lsg114514]|crafted|nothing|from|22 Ultra Snowball!
+2486.|[50m 6.61s ago]|[@Lsg114514]|crafted|nothing|from|3 Ultra Fly Egg!
+2487.|[50m 9.61s ago]|[@Lsg114514]|crafted|nothing|from|3 Ultra Expander!
+2488.|[50m 1.61s ago]|[@VLADIK]|crafted|nothing|from|4 Ultra Fire Stick!
+2489.|[49m 49.61s ago]|[@Archangel_ian]|crafted|nothing|from|3 Ultra Hel Worm Egg!
+2490.|[49m 50.61s ago]|[@Archangel_ian]|crafted|nothing|from|20 Ultra Hel Spider Egg!
+2491.|[49m 52.61s ago]|[@Archangel_ian]|crafted|nothing|from|11 Ultra Hel Centipede Egg!
+2492.|[49m 54.61s ago]|[@Archangel_ian]|crafted|nothing|from|26 Ultra Hel Lightning!
+2493.|[49m 56.61s ago]|[@Archangel_ian]|crafted|nothing|from|18 Ultra Hel Beetle Egg!
+2494.|[49m 58.61s ago]|[@Archangel_ian]|crafted|nothing|from|4 Ultra Dragon Nest Egg!
+2495.|[50m 0.61s ago]|[@Archangel_ian]|crafted|nothing|from|7 Ultra Gas!
+2496.|[50m 2.61s ago]|[@Archangel_ian]|crafted|nothing|from|30 Ultra Fire Eel Egg!
+2497.|[50m 3.61s ago]|[@Archangel_ian]|crafted|nothing|from|5 Ultra Cherry!
+2498.|[50m 4.61s ago]|[@Archangel_ian]|crafted|nothing|from|3 Ultra Blood Stinger!
+2499.|[50m 6.61s ago]|[@Archangel_ian]|crafted|nothing|from|109 Ultra Fire!
+2500.|[50m 9.61s ago]|[@Archangel_ian]|crafted|1 Super Dragon Egg|from|114 Ultra Dragon Egg!
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#121916" />
+    <meta name="description" content="Live Zorr assembler recipes and complete Discord mob spawn tracking." />
+    <title>Zorr Hub</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" />
+    <link rel="stylesheet" href="__STYLE_URL__" />
+    <script type="module" src="__APP_URL__"></script>
+  </head>
+  <body class="hub-page">
+    <header class="zh-topbar">
+      <a class="zh-brand" href="./">
+        <span class="zh-brand-dot"></span>
+        <span>Zorr Hub</span>
+      </a>
+      <nav class="zh-nav" aria-label="Primary">
+        <a href="./" aria-current="page" data-i18n="common.home">首页</a>
+        <a href="./assembler/" data-i18n="common.assembler">重组配方</a>
+        <a href="./spawn/" data-i18n="common.spawn">生物刷新</a>
+      </nav>
+      <div class="zh-topbar-actions">
+        <span class="lang-switch-group" role="group" aria-label="Language">
+          <button type="button" class="lang-switch" data-lang="zh">中</button>
+          <button type="button" class="lang-switch" data-lang="en">EN</button>
+        </span>
+      </div>
+    </header>
+
+    <main class="hub-main">
+      <section class="hub-hero">
+        <h1 data-i18n="hub.title">Zorr Hub</h1>
+        <p data-i18n="hub.tagline">重组机配方实时显示与 Discord 生物刷新完整追踪，一站式查看。</p>
+      </section>
+
+      <section class="hub-grid">
+        <article class="zh-card hub-card" id="assembler-card">
+          <div class="hub-card-head">
+            <h2 data-i18n="hub.assemblerTitle">重组配方 Assembler</h2>
+            <span id="assembler-badge" class="zh-badge" hidden></span>
+          </div>
+          <p class="hub-card-desc" data-i18n="hub.assemblerDesc">实时显示当前与后续重组机配方，构建时从线上游戏客户端提取。</p>
+          <div id="assembler-body" class="hub-body">
+            <p class="zh-muted" data-i18n="common.loading">加载中…</p>
+          </div>
+          <a class="zh-button primary" href="./assembler/" data-i18n="hub.viewAll">查看全部配方</a>
+        </article>
+
+        <article class="zh-card hub-card" id="spawn-card">
+          <div class="hub-card-head">
+            <h2 data-i18n="hub.spawnTitle">生物刷新 Spawn</h2>
+            <span id="spawn-badge" class="zh-badge" hidden></span>
+          </div>
+          <p class="hub-card-desc" data-i18n="hub.spawnDesc">从 Discord 公告频道实时捕捉生物刷新、击杀与服务器重启信息。</p>
+          <div id="spawn-body" class="hub-body">
+            <p class="zh-muted" data-i18n="common.loading">加载中…</p>
+          </div>
+          <a class="zh-button primary" href="./spawn/" data-i18n="hub.openSpawn">打开生物刷新</a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="zh-footer">
+      <p data-i18n="hub.footerSources">数据来源：配方与花瓣图标在构建时从线上游戏客户端提取；刷新信息读取自 Discord 公告频道。</p>
+      <p data-i18n="hub.footerCredits">基于 MIT 许可的 zorr-assembler 与 zorr-mob-notifier 项目重构。</p>
+      <p data-i18n="hub.footerDisclaimer">非官方爱好者项目，游戏数据与美术资源版权归原权利方所有。</p>
+    </footer>
+  </body>
+</html>

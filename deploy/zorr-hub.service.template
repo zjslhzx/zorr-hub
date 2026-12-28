@@ -1,0 +1,21 @@
+[Unit]
+Description=Zorr Hub spawn reader and API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=zorr
+Group=zorr
+WorkingDirectory=/opt/zorr-hub
+EnvironmentFile=/opt/zorr-hub/.env
+ExecStart=/opt/zorr-hub/.venv/bin/python /opt/zorr-hub/bot/main.py --serve
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/zorr-hub/var
+
+[Install]
+WantedBy=multi-user.target

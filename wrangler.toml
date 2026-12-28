@@ -1,0 +1,21 @@
+name = "zorr-hub"
+main = "worker/index.js"
+compatibility_date = "2026-10-18"
+workers_dev = true
+preview_urls = false
+
+# For a custom domain, add routes and set workers_dev = false, e.g.:
+# routes = [
+#   { pattern = "example.com", zone_name = "example.com" },
+#   { pattern = "example.com/*", zone_name = "example.com" },
+# ]
+#
+# Set secrets with:
+#   npx wrangler secret put BOT_API_URL
+#   npx wrangler secret put BOT_API_TOKEN
+
+[assets]
+directory = "./dist"
+
+[observability]
+enabled = true

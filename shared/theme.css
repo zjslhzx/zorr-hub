@@ -1,0 +1,246 @@
+/* Shared Zorr Hub design tokens and navigation chrome. */
+:root {
+  --bg: #121916;
+  --bg-raised: #1b241f;
+  --bg-card: #18211c;
+  --border: #2a342e;
+  --border-strong: #34413a;
+  --text: #edf3ef;
+  --muted: #9db3a5;
+  --accent: #2bffa3;
+  --danger: #ff7b7b;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+.zh-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background: rgba(18, 25, 22, 0.94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+.zh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.zh-brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.zh-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;
+}
+
+.zh-nav a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.zh-nav a:hover,
+.zh-nav a[aria-current="page"] {
+  color: var(--text);
+  background: var(--bg-raised);
+}
+
+.zh-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.lang-switch-group {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+}
+
+.lang-switch {
+  min-width: 34px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lang-switch.active,
+.lang-switch[aria-pressed="true"] {
+  background: var(--accent);
+  color: #06120c;
+}
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-raised);
+  color: var(--text);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.github-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.github-link svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+
+.zh-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.zh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.zh-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.zh-button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06120c;
+  font-weight: 600;
+}
+
+.zh-button.primary:hover {
+  color: #06120c;
+  filter: brightness(1.05);
+}
+
+.zh-muted {
+  color: var(--muted);
+}
+
+.zh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.zh-badge.warn {
+  border-color: #8a6a1f;
+  color: #ffd479;
+  background: #2a2415;
+}
+
+.zh-badge.live {
+  border-color: #1f6b47;
+  color: var(--accent);
+  background: #12261d;
+}
+
+.zh-footer {
+  margin-top: 36px;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.zh-footer p {
+  margin: 6px 0;
+}
+
+@media (max-width: 640px) {
+  .zh-topbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .zh-nav a {
+    padding: 5px 9px;
+    font-size: 13px;
+  }
+}

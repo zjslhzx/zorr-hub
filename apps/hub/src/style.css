@@ -1,0 +1,177 @@
+body.hub-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hub-main {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 20px 0;
+  flex: 1;
+}
+
+.hub-hero h1 {
+  margin: 0 0 8px;
+  font-size: 34px;
+  letter-spacing: -0.01em;
+}
+
+.hub-hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 300px;
+}
+
+.hub-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hub-card-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.hub-card-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hub-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hub-recipe-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hub-countdown {
+  margin: 0;
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.hub-recipe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hub-recipe .arrow {
+  color: var(--muted);
+}
+
+.hub-petal {
+  position: relative;
+  display: inline-block;
+  width: 58px;
+  height: 58px;
+  border-radius: 10px;
+  background: #1e2a23;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hub-petal img {
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  padding: 0;
+}
+
+.hub-petal-count {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: rgba(6, 18, 12, 0.82);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hub-next {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hub-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.hub-stat {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+}
+
+.hub-stat dt {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.hub-stat dd {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.hub-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.hub-card .zh-button {
+  align-self: flex-start;
+}
+
+@media (max-width: 760px) {
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+  .hub-hero h1 {
+    font-size: 26px;
+  }
+}

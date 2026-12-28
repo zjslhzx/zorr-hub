@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `npx wrangler dev`.
+BOT_API_URL=http://127.0.0.1:8090
+BOT_API_TOKEN=replace-with-the-same-value-as-API_TOKEN

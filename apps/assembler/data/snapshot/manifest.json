@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-12-27T09:59:04.868Z",
+  "sourceUrl": "https://zorr.pages.dev/",
+  "source": {
+    "homepage": "https://zorr.pages.dev/",
+    "script": "https://zorr.pages.dev/1KAMP6GFL.js",
+    "sha256": "6437dff4d72a12db1c377bae25ca7173bc0e14e3caa24327253cd7944f53852c",
+    "fetchedAt": "2026-12-27T09:58:42.145Z",
+    "extraction": {
+      "apiAliases": 0,
+      "recipeLine": 86,
+      "rotationLine": 46382,
+      "rendererLine": 31791,
+      "labelLine": 31823,
+      "slotRendererLine": 33604,
+      "quantityLine": 33709
+    },
+    "mode": "live"
+  },
+  "intervalMs": 3600000,
+  "recipeCount": 55,
+  "petalCount": 104,
+  "files": {
+    "recipes": "recipes.json",
+    "quantity": "quantity.js",
+    "font": "font.ttf"
+  },
+  "sha256": {
+    "recipes": "0db5f68199f0f67b8edbf0c82779795ec4ae4f3474806351cebfdf0bd63aa86b",
+    "quantity": "5a586e75d39a594a5ac994fcb3ae2942c5adb5804644025b4fe192f98b73ee47",
+    "font": "209eadb0a6711cf8ae7431912455edc3d02e893efaa4fe81ce2dd3752e978d17"
+  }
+}

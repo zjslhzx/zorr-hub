@@ -1,0 +1,39 @@
+{
+  "name": "zorr-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unified Zorr Hub: live assembler recipes and complete Discord mob spawn/death tracking",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "build:assembler": "node apps/assembler/scripts/build.mjs",
+    "build:spawn": "node apps/spawn/scripts/build.mjs",
+    "build:hub": "node apps/hub/scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "test": "node --test apps/assembler/tests/*.test.mjs apps/spawn/tests/*.test.mjs tests/*.test.mjs",
+    "test:python": "node scripts/test-python.mjs",
+    "snapshot:assembler": "node apps/assembler/scripts/capture-snapshot.mjs",
+    "snapshot:assembler:live": "node apps/assembler/scripts/fetch-live-snapshot.mjs"
+  },
+  "dependencies": {
+    "@babel/generator": "8.0.0",
+    "@babel/parser": "8.0.4",
+    "@babel/traverse": "8.0.4",
+    "@babel/types": "8.0.4",
+    "@napi-rs/canvas": "1.0.11",
+    "@sparticuz/chromium": "153.0.0",
+    "esbuild": "0.28.2",
+    "lucide": "1.61.0",
+    "playwright-core": "1.64.1",
+    "webcrack": "2.16.0",
+    "zorr-deobfuscator": "https://codeload.github.com/suicanifuramu/zorr-deobfuscator/tar.gz/fdf8e0882ea9831ec58b695398069fa101df52be"
+  },
+  "devDependencies": {
+    "prettier": "3.9.10",
+    "wrangler": "4.151.1"
+  }
+}
