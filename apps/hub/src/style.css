@@ -2,6 +2,12 @@ body.hub-page {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  font-family: "Fredoka One", var(--font-ui);
+}
+
+.hub-body .zh-button {
+  align-self: flex-start;
+  margin-top: 8px;
 }
 
 .hub-main {

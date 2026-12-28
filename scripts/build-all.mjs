@@ -5,6 +5,7 @@ import path from "node:path";
 
 const root = path.resolve(fileURLToPath(new URL("../", import.meta.url)));
 const dist = path.join(root, "dist");
+const snapshotOnly = process.argv.includes("--snapshot") || process.env.ASSEMBLER_SNAPSHOT === "1";
 
 function run(label, script, args = [], env = {}) {
   console.log(`\n=== ${label} ===`);
@@ -22,7 +23,9 @@ function run(label, script, args = [], env = {}) {
 await rm(dist, { recursive: true, force: true });
 // Live extraction is attempted first; when upstream/native extraction is
 // unavailable, the checked-in snapshot is used with an explicit warning.
-run("Assembler", "apps/assembler/scripts/build.mjs", [], { ALLOW_ASSEMBLER_SNAPSHOT: "1" });
+run("Assembler", "apps/assembler/scripts/build.mjs",
+  snapshotOnly ? ["--snapshot"] : [],
+  snapshotOnly ? {} : { ALLOW_ASSEMBLER_SNAPSHOT: "1" });
 run("Spawn", "apps/spawn/scripts/build.mjs");
 run("Hub", "apps/hub/scripts/build.mjs");
 

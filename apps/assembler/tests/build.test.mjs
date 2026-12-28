@@ -120,6 +120,9 @@ test("published output has no placeholders, external scripts or game runtime", a
     data.rendering.fontSha256,
   );
   assert.match(css, /font:\s*[\d.]+px\/[\d.]+ var\(--font\)/);
+  assert.doesNotMatch(html, /<section id="hero"[^>]*aria-live/);
+  assert.ok(data.rendering.pixelSize <= 256, "petal bitmaps are downscaled at build time");
+  assert.ok(assets.some((name) => /^dom\..*\.js$/.test(name)), "shared DOM helpers are emitted");
   assert.deepEqual((await readdir(dist)).sort(), [
     "404.html",
     "_headers",

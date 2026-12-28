@@ -50,8 +50,7 @@ async function buildLive() {
   const { default: deobfuscator } = await import("zorr-deobfuscator");
   const { extract } = await import("./lib/extract.mjs");
   const { openRenderer } = await import("./lib/browser.mjs");
-  await rm(cache, { recursive: true, force: true });
-  await mkdir(path.join(cache, "assets"), { recursive: true });
+  await mkdir(cache, { recursive: true });
   log(`Fetching ${upstream}`);
   const page = await download(upstream);
   const scripts = [
@@ -237,14 +236,43 @@ async function buildSnapshot() {
   };
 }
 
+const IMAGE_TARGET = 256;
+
+async function downscalePetal(bytes) {
+  const { loadImage, createCanvas } = await import("@napi-rs/canvas");
+  const image = await loadImage(bytes);
+  if (image.width <= IMAGE_TARGET && image.height <= IMAGE_TARGET) return bytes;
+  const canvas = createCanvas(IMAGE_TARGET, IMAGE_TARGET);
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(image, 0, 0, IMAGE_TARGET, IMAGE_TARGET);
+  return canvas.toBuffer("image/png");
+}
+
+async function minifyJs(source) {
+  try {
+    const { transform } = await import("esbuild");
+    return (await transform(source, {
+      loader: "js", minify: true, legalComments: "none", charset: "utf8",
+    })).code;
+  } catch {
+    return source;
+  }
+}
+
 async function writeSite(bundle, args) {
   const { data, petalFiles, quantityCode, quantityLine, fontBytes, mode } = bundle;
   await rm(staging, { recursive: true, force: true });
   await mkdir(path.join(staging, "assets"), { recursive: true });
+  if (data.rendering.pixelSize > IMAGE_TARGET) {
+    data.rendering = { ...data.rendering, pixelSize: IMAGE_TARGET };
+  }
   const images = {};
   for (const [slug, petal] of Object.entries(data.petals)) {
-    const bytes = petalFiles.get(slug);
-    if (!bytes) throw new Error(`Missing rendered petal ${slug}`);
+    const original = petalFiles.get(slug);
+    if (!original) throw new Error(`Missing rendered petal ${slug}`);
+    const bytes = await downscalePetal(original);
     const file = assetName(`petal-${slug}`, "png", bytes);
     await writeFile(path.join(staging, "assets", file), bytes);
     images[slug] = { ...petal, image: `./${file}` };
@@ -254,21 +282,25 @@ async function writeSite(bundle, args) {
   const dataFile = assetName("recipes", "json", dataJSON);
   await writeFile(path.join(staging, "assets", dataFile), dataJSON);
 
-  const schedule = await readFile(path.join(root, "src/schedule.mjs"), "utf8");
+  const schedule = await minifyJs(await readFile(path.join(root, "src/schedule.mjs"), "utf8"));
   const scheduleFile = assetName("schedule", "js", schedule);
   await writeFile(path.join(staging, "assets", scheduleFile), schedule);
 
-  const recipesSource = await readFile(path.join(root, "src/recipes.mjs"), "utf8");
+  const recipesSource = await minifyJs(await readFile(path.join(root, "src/recipes.mjs"), "utf8"));
   const recipesFile = assetName("recipes", "js", recipesSource);
   await writeFile(path.join(staging, "assets", recipesFile), recipesSource);
 
-  const i18nSource = await readFile(path.join(sharedDir, "i18n.mjs"), "utf8");
+  const i18nSource = await minifyJs(await readFile(path.join(sharedDir, "i18n.mjs"), "utf8"));
   const i18nFile = assetName("i18n", "js", i18nSource);
   await writeFile(path.join(staging, "assets", i18nFile), i18nSource);
 
-  const formatSource = await readFile(path.join(sharedDir, "format.mjs"), "utf8");
+  const formatSource = await minifyJs(await readFile(path.join(sharedDir, "format.mjs"), "utf8"));
   const formatFile = assetName("format", "js", formatSource);
   await writeFile(path.join(staging, "assets", formatFile), formatSource);
+
+  const domSource = await minifyJs(await readFile(path.join(sharedDir, "dom.mjs"), "utf8"));
+  const domFile = assetName("dom", "js", domSource);
+  await writeFile(path.join(staging, "assets", domFile), domSource);
 
   const quantityExport = /export\s*\{[^}]*\bdrawQuantity\b/.test(quantityCode)
     ? ""
@@ -282,6 +314,7 @@ async function writeSite(bundle, args) {
     .replace('"./recipes.mjs"', `"./${recipesFile}"`)
     .replace('"./i18n.mjs"', `"./${i18nFile}"`)
     .replace('"./format.mjs"', `"./${formatFile}"`)
+    .replace('"../../shared/dom.mjs"', `"./${domFile}"`)
     .replace('"./quantity.mjs"', `"./${quantityFile}"`)
     .replace("__DATA_URL__", `./${dataFile}`);
   const appFile = assetName("app", "js", app);

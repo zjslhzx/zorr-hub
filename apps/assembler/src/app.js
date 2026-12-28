@@ -1,4 +1,4 @@
-import {
+﻿import {
   formatRemaining,
   formatUntil,
   formatClock,
@@ -9,6 +9,11 @@ import {
 import { t, getLang, setLang, bindLangSwitches, onLangChange } from "./i18n.mjs";
 import { recipeAtSlot, slotAt } from "./schedule.mjs";
 import { drawQuantity } from "./quantity.mjs";
+import {
+  escapeHtml as escape,
+  arrowSvg as arrow,
+  prefersReducedMotion,
+} from "../../shared/dom.mjs";
 import {
   filterEntries,
   countMatches,
@@ -25,16 +30,6 @@ const $ = (id) => document.getElementById(id);
 const list = $("list");
 const status = $("status");
 const dataURL = new URL("__DATA_URL__", import.meta.url);
-const escape = (value) =>
-  String(value).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
-const arrow =
-  '<svg viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 let data;
 let entries = [];
@@ -49,6 +44,23 @@ let lookupSlug = null;
 let notifyEnabled = false;
 const labels = new Map();
 const maxAssembles = 9999;
+let searchTimer = null;
+let assemblesTimer = null;
+let lastAnnouncedRecipe = null;
+
+function setText(node, text) {
+  if (node && node.textContent !== text) node.textContent = text;
+}
+
+function showLoadError() {
+  if (!status) return;
+  status.hidden = false;
+  status.setAttribute("role", "alert");
+  const text = $("status-text");
+  if (text) text.textContent = t("assembler.failed");
+  const retry = $("retry-load");
+  if (retry) retry.hidden = false;
+}
 
 function storageGet(key) {
   try {
@@ -115,6 +127,7 @@ function label(count) {
       offsetWidth: tileSize,
       [data.slot.count]: count,
     });
+    if (labels.size >= 400) labels.delete(labels.keys().next().value);
     labels.set(count, canvas.toDataURL());
   }
   return labels.get(count);
@@ -156,7 +169,7 @@ function renderHero() {
       <span class="hero-time">${escape(fmtTime(entry.start))}–${escape(fmtTime(entry.end))}</span>
       ${starButton(entry.recipe.id)}
     </div>
-    <div class="hero-recipe">${petals(entry.recipe.inputs)}${arrow}${petals(entry.recipe.outputs)}</div>
+    <div class="hero-recipe">${petals(entry.recipe.inputs)}${arrow()}${petals(entry.recipe.outputs)}</div>
     ${
       next
         ? `<p class="hero-next">${escape(t("assembler.next"))}: ${escape(fmtTime(next.start))} · ${escape(formatUntil(next.start - now, getLang()))}</p>`
@@ -194,7 +207,7 @@ function renderList() {
       ${starButton(entry.recipe.id)}
       <div class="row-main">
         <p class="row-time">${escape(fmtTime(entry.start))}–${escape(fmtTime(entry.end))} <b data-remaining data-index="${index}"></b></p>
-        <div class="row-petals">${petals(entry.recipe.inputs)}${arrow}${petals(entry.recipe.outputs)}</div>
+        <div class="row-petals">${petals(entry.recipe.inputs)}${arrow()}${petals(entry.recipe.outputs)}</div>
       </div>
     </section>`;
   }
@@ -232,7 +245,7 @@ function renderLookup() {
     const entry = entries[offset];
     return `<button type="button" class="lookup-row" data-jump="${offset}">
       <time>${escape(fmtTime(entry.start))}</time>
-      <span class="lookup-petals">${petals(entry.recipe.inputs, { interactive: false })}${arrow}${petals(entry.recipe.outputs, { interactive: false })}</span>
+      <span class="lookup-petals">${petals(entry.recipe.inputs, { interactive: false })}${arrow()}${petals(entry.recipe.outputs, { interactive: false })}</span>
     </button>`;
   };
   const section = (title, indices) =>
@@ -257,17 +270,17 @@ function renderBanner() {
   const status = favoriteStatus(entries, favorites, Date.now());
   if (status.current) {
     banner.hidden = false;
-    banner.textContent = `${t("assembler.favoriteCurrent")} · ${formatOutputNames(status.current.recipe, data)}`;
+    setText(banner, `${t("assembler.favoriteCurrent")} · ${formatOutputNames(status.current.recipe, data)}`);
     return;
   }
   if (status.soon.length) {
     const soon = status.soon[0];
     banner.hidden = false;
-    banner.textContent = `${t("assembler.favoriteSoon")} · ${formatOutputNames(soon.entry.recipe, data)} · ${formatUntil(soon.remaining, getLang())}`;
+    setText(banner, `${t("assembler.favoriteSoon")} · ${formatOutputNames(soon.entry.recipe, data)} · ${formatUntil(soon.remaining, getLang())}`);
     return;
   }
   banner.hidden = true;
-  banner.textContent = "";
+  setText(banner, "");
 }
 
 function renderSnapshot() {
@@ -310,18 +323,21 @@ function renderFooter() {
 function updateCountdowns() {
   const now = Date.now();
   const lang = getLang();
+  if (document.hidden) return;
   const heroRemaining = $("hero-remaining");
   if (heroRemaining && entries[0]) {
-    heroRemaining.textContent = formatRemaining(entries[0].end - now, lang);
+    setText(heroRemaining, formatRemaining(entries[0].end - now, lang));
   }
   for (const node of document.querySelectorAll("[data-remaining]")) {
     const index = Number(node.dataset.index);
     const entry = entries[index];
     if (!entry) continue;
-    node.textContent =
+    setText(
+      node,
       index === 0
         ? formatRemaining(entry.end - now, lang)
-        : formatUntil(entry.start - now, lang);
+        : formatUntil(entry.start - now, lang),
+    );
   }
 }
 
@@ -369,6 +385,13 @@ function renderAll(slot) {
   renderSearchSummary();
   renderLookup();
   renderBanner();
+  const currentId = entries[0]?.recipe?.id;
+  if (currentId && currentId !== lastAnnouncedRecipe) {
+    lastAnnouncedRecipe = currentId;
+    const announcer = $("recipe-announcer");
+    if (announcer)
+      announcer.textContent = `${t("assembler.current")}: ${formatOutputNames(entries[0].recipe, data)}`;
+  }
 }
 
 function update() {
@@ -389,7 +412,6 @@ function setAssembles(value, rewrite = true) {
   if (n === assembles) return;
   assembles = n;
   storageSet("assembles", n);
-  labels.clear();
   renderAll(currentSlot);
 }
 
@@ -453,20 +475,45 @@ function jumpTo(offset) {
   renderAll(currentSlot);
   const row = list.querySelector(`.row[data-index="${offset}"]`);
   if (!row) return;
-  row.scrollIntoView({ block: "center", behavior: "smooth" });
+  row.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
   row.classList.add("flash");
   setTimeout(() => row.classList.remove("flash"), 1400);
+}
+
+function syncFavoriteButtons(recipeId) {
+  const fav = favorites.includes(recipeId);
+  const text = fav ? "★" : "☆";
+  const label = t(fav ? "assembler.unfavorite" : "assembler.favorite");
+  for (const button of document.querySelectorAll("[data-fav]")) {
+    if (button.dataset.fav !== recipeId) continue;
+    button.textContent = text;
+    button.setAttribute("aria-pressed", String(fav));
+    button.title = label;
+    button.setAttribute("aria-label", label);
+  }
+  for (const row of list.querySelectorAll(`[data-recipe="${recipeId}"]`)) {
+    row.classList.toggle("favorite", fav);
+  }
 }
 
 function bindEvents() {
   document.addEventListener("click", (event) => {
     const fav = event.target.closest("[data-fav]");
     if (fav) {
-      favorites = toggleFavorite(favorites, fav.dataset.fav);
+      const recipeId = fav.dataset.fav;
+      favorites = toggleFavorite(favorites, recipeId);
       saveFavorites();
-      renderHero();
-      renderList();
-      renderLookup();
+      if (filter === "favorites") {
+        renderHero();
+        renderList();
+        renderLookup();
+        const next = [...document.querySelectorAll("[data-fav]")].find(
+          (button) => button.dataset.fav === recipeId,
+        );
+        (next || document.querySelector('[data-filter="favorites"]'))?.focus();
+      } else {
+        syncFavoriteButtons(recipeId);
+      }
       renderBanner();
       return;
     }
@@ -474,7 +521,7 @@ function bindEvents() {
     if (petal) {
       lookupSlug = petal.dataset.slug;
       renderLookup();
-      $("lookup").scrollIntoView({ block: "nearest", behavior: "smooth" });
+      $("lookup").scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" });
       return;
     }
     if (event.target.closest("[data-close-lookup]")) {
@@ -497,8 +544,12 @@ function bindEvents() {
 
   $("search").addEventListener("input", () => {
     query = $("search").value;
-    renderList();
-    renderSearchSummary();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      searchTimer = null;
+      renderList();
+      renderSearchSummary();
+    }, 120);
   });
 
   $("timezone").addEventListener("change", () => {
@@ -515,12 +566,17 @@ function bindEvents() {
   });
   $("assembles").addEventListener("input", () => {
     const input = $("assembles");
-    if (input.validity.valid && input.value)
+    if (!input.validity.valid || !input.value) return;
+    clearTimeout(assemblesTimer);
+    assemblesTimer = setTimeout(() => {
+      assemblesTimer = null;
       setAssembles(input.valueAsNumber, false);
+    }, 250);
   });
-  $("assembles").addEventListener("change", () =>
-    setAssembles($("assembles").valueAsNumber),
-  );
+  $("assembles").addEventListener("change", () => {
+    clearTimeout(assemblesTimer);
+    setAssembles($("assembles").valueAsNumber);
+  });
 
   onLangChange(() => {
     document.title = t("assembler.title");
@@ -536,6 +592,7 @@ function bindEvents() {
 }
 
 async function init() {
+  $("retry-load")?.addEventListener("click", () => location.reload());
   const response = await fetch(dataURL);
   if (!response.ok) throw new Error(`Data HTTP ${response.status}`);
   data = await response.json();
@@ -560,12 +617,15 @@ async function init() {
   $("timezone-label").textContent = `· ${timeZoneLabel()}`;
   $("assembles").value = assembles;
   renderAll(slotAt(Date.now(), data.intervalMs));
-  status.remove();
+  if (status) status.hidden = true;
   setInterval(update, 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) update();
+  });
   update();
 }
 
 init().catch((error) => {
-  if (status) status.textContent = t("assembler.failed");
+  showLoadError();
   console.error(error);
 });

@@ -421,10 +421,23 @@ button.p:focus-visible {
   color: var(--text);
 }
 
-#status {
+#status,
+.load-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   padding: 24px 0;
   color: var(--muted);
   text-align: center;
+}
+
+.load-status[hidden] {
+  display: none;
+}
+
+.load-status[role="alert"] {
+  color: var(--danger);
 }
 
 @media (max-width: 640px) {

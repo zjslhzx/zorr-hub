@@ -4,25 +4,30 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#121916">
   <meta name="description" content="Live Zorr mob spawns and desktop notifications filtered by petal, mob, or variant.">
+  <meta property="og:title" content="Zorr Spawn Tracker">
+  <meta property="og:description" content="Live Zorr mob spawns, defeats, and server restarts captured from Discord.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
   <title>Zorr Spawn Tracker</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121916'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%232bffa3'/%3E%3C/svg%3E">
+  __ATLAS_PRELOAD__
   <link rel="stylesheet" href="__STYLE_URL__">
   <script type="module" src="__APP_URL__"></script>
 </head>
 <body class="spawn-page">
   <header class="zh-topbar">
     <a class="zh-brand" href="../"><span class="zh-brand-dot"></span><span>Zorr Hub</span></a>
-    <nav class="zh-nav" aria-label="Primary">
+    <nav class="zh-nav" aria-label="Primary" data-i18n-aria="common.primaryNav">
       <a href="../" data-i18n="common.home">首页</a>
       <a href="../assembler/" data-i18n="common.assembler">重组配方</a>
       <a href="./" aria-current="page" data-i18n="common.spawn">生物刷新</a>
     </nav>
     <div class="zh-topbar-actions">
-      <span class="lang-switch-group" role="group" aria-label="Language">
+      <span class="lang-switch-group" role="group" aria-label="Language" data-i18n-aria="common.language">
         <button type="button" class="lang-switch" data-lang="zh">中</button>
         <button type="button" class="lang-switch" data-lang="en">EN</button>
       </span>
-      <a class="github-link" href="https://github.com/zjslhzx/zorr-hub/tree/main/apps/spawn" target="_blank" rel="noopener noreferrer" aria-label="Spawn tracker source on GitHub (opens in a new tab)"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
+      <a class="github-link" href="https://github.com/zjslhzx/zorr-hub/tree/main/apps/spawn" target="_blank" rel="noopener noreferrer" aria-label="Source on GitHub (opens in a new tab)" data-i18n-aria="common.githubSource"><svg viewBox="0 0 16 16" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a>
       <button id="notifications" class="notification-button" type="button" aria-label="Enable notifications" title="Enable notifications"><span id="notification-icon" aria-hidden="true"></span></button>
     </div>
   </header>
@@ -34,9 +39,11 @@
       <span id="capture-summary" class="muted"></span>
       <span id="backfill-summary" class="muted"></span>
       <span id="unparsed-summary" class="zh-badge warn" hidden></span>
+      <button id="open-api-config" class="small-button" type="button" data-i18n="spawn.apiConfig.button">连接设置</button>
       <button id="open-ops" class="small-button ops-button" type="button" data-i18n="spawn.opsButton">状态 / 运维</button>
     </div>
     <p id="notice" class="notice" role="status" hidden></p>
+    <div id="load-error" class="load-error" role="alert" hidden><p id="load-error-text"></p><button id="retry-load" class="small-button" type="button" data-i18n="spawn.retry">重试加载</button></div>
     <main>
       <section id="alerts" class="alerts" aria-labelledby="alerts-title">
         <div class="section-heading"><h2 id="alerts-title"><span data-i18n="spawn.filters">通知规则</span> <span id="rule-count" class="count">0</span></h2><button id="add-rule" type="button" class="small-button" data-i18n="spawn.addFilter">+ 添加规则</button></div>
@@ -45,17 +52,17 @@
       </section>
       <section class="feed" aria-labelledby="feed-title">
         <div class="section-heading"><h2 id="feed-title"><span data-i18n="spawn.liveSpawns">实时刷新</span> <span id="feed-count" class="count">0</span></h2><div class="feed-toggles"><label class="filter-toggle"><input id="only-alive" type="checkbox"><span data-i18n="spawn.aliveOnly">仅存活</span></label><label class="filter-toggle"><input id="only-matches" type="checkbox"><span data-i18n="spawn.matchesOnly">仅匹配规则</span></label></div></div>
-        <section class="quick-filters" aria-label="Quick filters">
+        <section class="quick-filters" aria-label="Quick filters" data-i18n-aria="spawn.quick.title">
           <div class="quick-row">
             <input id="quick-q" type="search" autocomplete="off" maxlength="80" data-i18n-placeholder="spawn.quick.searchPlaceholder" placeholder="搜索生物、击杀者、事件…">
-            <select id="quick-rarity" aria-label="Rarity"><option value="" data-i18n="common.all">全部</option></select>
-            <select id="quick-variant" aria-label="Variant"><option value="" data-i18n="common.all">全部</option></select>
-            <select id="quick-type" aria-label="Type">
+            <select id="quick-rarity" aria-label="Rarity" data-i18n-aria="spawn.quick.rarity"><option value="" data-i18n="common.all">全部</option></select>
+            <select id="quick-variant" aria-label="Variant" data-i18n-aria="spawn.quick.variant"><option value="" data-i18n="common.all">全部</option></select>
+            <select id="quick-type" aria-label="Type" data-i18n-aria="spawn.quick.type">
               <option value="" data-i18n="spawn.quick.typeAll">全部类型</option>
               <option value="spawn" data-i18n="spawn.quick.typeSpawn">刷新</option>
               <option value="death" data-i18n="spawn.quick.typeDeath">击杀</option>
             </select>
-            <select id="quick-alive" aria-label="Status">
+            <select id="quick-alive" aria-label="Status" data-i18n-aria="spawn.quick.alive">
               <option value="" data-i18n="spawn.quick.statusAll">全部状态</option>
               <option value="true" data-i18n="spawn.quick.statusAlive">存活</option>
               <option value="false" data-i18n="spawn.quick.statusDead">已击杀</option>
@@ -75,7 +82,7 @@
             <button id="export-json" class="small-button" type="button" data-i18n="spawn.export.json">导出 JSON</button>
           </div>
         </section>
-        <div id="feed" aria-label="Mob spawn log"></div>
+        <div id="feed" role="log" aria-live="off" aria-label="Mob spawn log" data-i18n-aria="spawn.logLabel"></div>
         <div id="feed-empty" class="empty-feed"><p id="empty-feed-title" data-i18n="spawn.emptyConnecting">正在连接刷新数据…</p></div>
         <div id="feed-pager" class="feed-pager">
           <span id="feed-progress" class="muted"></span>
@@ -84,36 +91,41 @@
       </section>
     </main>
   </div>
-  <button id="restart-toggle" class="restart-fab" type="button" aria-expanded="false" aria-controls="restarts" aria-label="Show recent restarts" title="Recent restarts"><span class="restart-fab-label" data-i18n="spawn.restarts">重启</span><span id="restart-fab-cue" class="restart-fab-cue" aria-hidden="true"></span></button>
-  <div id="restarts" class="restart-popup" role="dialog" aria-labelledby="restart-title" hidden>
+  <button id="restart-toggle" class="restart-fab" type="button" aria-expanded="false" aria-controls="restarts" aria-label="Show recent restarts" data-i18n-aria="spawn.showRestarts" title="Recent restarts"><span class="restart-fab-label" data-i18n="spawn.restarts">重启</span><span id="restart-fab-cue" class="restart-fab-cue" aria-hidden="true"></span></button>
+  <div id="restarts" class="restart-popup" role="dialog" aria-modal="true" aria-labelledby="restart-title" tabindex="-1" hidden>
     <div class="restart-popup-head">
       <div class="restart-popup-title"><h3 id="restart-title" data-i18n="spawn.recentRestarts">最近服务器重启</h3></div>
-      <button id="close-restarts" class="icon-button" type="button" aria-label="Close recent restarts">×</button>
+      <button id="close-restarts" class="icon-button" type="button" aria-label="Close recent restarts" data-i18n-aria="spawn.closeRestarts">×</button>
     </div>
-    <div id="restart-list" class="restart-list" aria-label="Recent restart times by map and region"></div>
+    <div id="restart-list" class="restart-list" aria-label="Recent restart times by map and region" data-i18n-aria="spawn.restartTimesLabel"></div>
     <p id="restart-empty" class="restart-empty" data-i18n="spawn.noRecentRestarts">暂无重启记录。</p>
   </div>
   <footer class="page-footer"><button id="test-notification" type="button" class="text-button" data-i18n="spawn.testNotification">测试通知</button><a href="https://zorr.pro/" target="_blank" rel="noopener noreferrer">Zorr ↗</a></footer>
   <dialog id="rule-dialog" aria-labelledby="rule-title">
     <form id="rule-form">
-      <div class="dialog-heading"><h2 id="rule-title" data-i18n="spawn.ruleAddTitle">添加规则</h2><button class="icon-button" id="close-rule" type="button" aria-label="Close">×</button></div>
+      <div class="dialog-heading"><h2 id="rule-title" data-i18n="spawn.ruleAddTitle">添加规则</h2><button class="icon-button" id="close-rule" type="button" aria-label="Close" data-i18n-aria="common.close">×</button></div>
       <div class="field-row"><label class="grow"><span data-i18n="spawn.filters">通知规则</span><select id="rule-kind"><option value="petal" data-i18n="spawn.ruleKindPetal">花瓣规则</option><option value="mob" data-i18n="spawn.ruleKindMob">生物规则</option><option value="any" data-i18n="spawn.ruleKindAny">变体规则</option></select></label></div>
       <div id="target-picker" class="target-picker">
         <div class="target-heading"><label for="rule-target" data-i18n="spawn.ruleTargetLabel">搜索</label><div class="target-tools"><button id="multi-toggle" type="button" class="small-button" aria-pressed="false" data-i18n="spawn.ruleMultiSelect">多选</button><button id="clear-selection" type="button" class="small-button" data-i18n="spawn.ruleClear">清空</button></div></div>
         <input id="rule-target" type="search" data-i18n-placeholder="spawn.ruleSearchPlaceholder" placeholder="按名称搜索" autocomplete="off" maxlength="80" aria-controls="target-grid">
         <p id="selection-hint" class="selection-hint" data-i18n="spawn.ruleHintSingle">点击选择。Ctrl/⌘+点击或长按可多选，Shift+点击选择连续范围。</p>
-        <div id="selected-strip" class="selected-strip" role="group" aria-label="Selected icons" hidden></div>
-        <div id="target-grid" class="target-grid" role="group" aria-label="Petals"></div>
+        <div id="selected-strip" class="selected-strip" role="group" aria-label="Selected icons" data-i18n-aria="spawn.ruleSelectedIcons" hidden></div>
+        <div id="target-grid" class="target-grid" role="group" aria-label="Petals" data-i18n-aria="spawn.rulePetalsLabel"></div>
         <p id="target-empty" class="target-empty" role="status" data-i18n="spawn.ruleNoMatches" hidden>没有匹配项</p>
       </div>
-      <div id="rule-options" class="field-row"><fieldset id="variant-field" class="variant-field grow"><legend data-i18n="spawn.ruleVariant">变体</legend><div id="variant-list" class="variant-list" role="group" aria-label="Variants"></div></fieldset><label class="grow rarity-field"><span data-i18n="spawn.ruleMobRarity">生物稀有度 ≥</span><select id="rule-mob-min"></select></label></div>
+      <div id="rule-options" class="field-row"><fieldset id="variant-field" class="variant-field grow"><legend data-i18n="spawn.ruleVariant">变体</legend><div id="variant-list" class="variant-list" role="group" aria-label="Variants" data-i18n-aria="spawn.ruleVariant"></div></fieldset><label class="grow rarity-field"><span data-i18n="spawn.ruleMobRarity">生物稀有度 ≥</span><select id="rule-mob-min"></select></label></div>
       <p id="rule-error" class="form-error" role="alert" hidden></p>
       <div class="dialog-actions"><button id="cancel-rule" type="button" class="small-button" data-i18n="common.cancel">取消</button><button type="submit" class="primary-button" data-i18n="common.save">保存</button></div>
     </form>
   </dialog>
-  <dialog id="drops-dialog" aria-labelledby="drops-title"><div class="dialog-heading"><h2 id="drops-title" data-i18n="spawn.possibleDropsTitle">可能掉落</h2><button id="close-drops" class="icon-button" type="button" aria-label="Close">×</button></div><p id="drops-name"></p><div id="drop-grid" class="drop-grid" role="group" aria-label="Possible drops by petal and rarity"></div><p id="drop-note" class="drop-note"></p></dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-heading"><h2 id="confirm-title" data-i18n="spawn.ruleDeleteTitle">删除规则</h2><button id="confirm-close" class="icon-button" type="button" aria-label="Close" data-i18n-aria="common.close">×</button></div>
+    <p id="confirm-message"></p>
+    <div class="dialog-actions"><button id="confirm-cancel" class="small-button" type="button" data-i18n="common.cancel">取消</button><button id="confirm-ok" class="small-button danger" type="button" data-i18n="common.delete">删除</button></div>
+  </dialog>
+  <dialog id="drops-dialog" aria-labelledby="drops-title"><div class="dialog-heading"><h2 id="drops-title" data-i18n="spawn.possibleDropsTitle">可能掉落</h2><button id="close-drops" class="icon-button" type="button" aria-label="Close" data-i18n-aria="common.close">×</button></div><p id="drops-name"></p><div id="drop-grid" class="drop-grid" role="group" aria-label="Possible drops by petal and rarity" data-i18n-aria="spawn.possibleDropsTitle"></div><p id="drop-note" class="drop-note"></p></dialog>
   <dialog id="stats-dialog" aria-labelledby="stats-title">
-    <div class="dialog-heading"><h2 id="stats-title" data-i18n="spawn.stats.title">刷新统计</h2><button id="close-stats" class="icon-button" type="button" aria-label="Close">×</button></div>
+    <div class="dialog-heading"><h2 id="stats-title" data-i18n="spawn.stats.title">刷新统计</h2><button id="close-stats" class="icon-button" type="button" aria-label="Close" data-i18n-aria="common.close">×</button></div>
     <div class="stats-windows" role="group">
       <button type="button" class="small-button stats-window" data-window="24h" aria-pressed="false" data-i18n="spawn.stats.window24h">最近 24 小时</button>
       <button type="button" class="small-button stats-window" data-window="7d" aria-pressed="false" data-i18n="spawn.stats.window7d">最近 7 天</button>
@@ -121,8 +133,17 @@
     </div>
     <div id="stats-content" class="stats-content"></div>
   </dialog>
+  <dialog id="api-dialog" aria-labelledby="api-title">
+    <form id="api-form">
+      <div class="dialog-heading"><h2 id="api-title" data-i18n="spawn.apiConfig.title">后端 API 连接设置</h2><button class="icon-button" id="close-api" type="button" aria-label="Close" data-i18n-aria="common.close">×</button></div>
+      <p class="muted api-hint" data-i18n="spawn.apiConfig.hint"></p>
+      <label class="api-field"><span data-i18n="spawn.apiConfig.baseLabel">API 地址</span><input id="api-base" type="url" inputmode="url" autocomplete="off" data-i18n-placeholder="spawn.apiConfig.basePlaceholder"></label>
+      <label class="api-field"><span data-i18n="spawn.apiConfig.tokenLabel">API Token</span><input id="api-token" type="password" autocomplete="off" data-i18n-placeholder="spawn.apiConfig.tokenPlaceholder"></label>
+      <div class="dialog-actions"><button id="reset-api" type="button" class="small-button" data-i18n="spawn.apiConfig.reset">恢复默认</button><button id="cancel-api" type="button" class="small-button" data-i18n="common.cancel">取消</button><button type="submit" class="primary-button" data-i18n="spawn.apiConfig.save">保存并重连</button></div>
+    </form>
+  </dialog>
   <dialog id="ops-dialog" aria-labelledby="ops-title">
-    <div class="dialog-heading"><h2 id="ops-title" data-i18n="spawn.ops.title">运维面板</h2><button id="close-ops" class="icon-button" type="button" aria-label="Close">×</button></div>
+    <div class="dialog-heading"><h2 id="ops-title" data-i18n="spawn.ops.title">运维面板</h2><button id="close-ops" class="icon-button" type="button" aria-label="Close" data-i18n-aria="common.close">×</button></div>
     <div id="ops-actions" class="ops-actions">
       <button id="reconcile-btn" class="small-button" type="button" data-i18n="spawn.ops.reconcile">重扫最近消息</button>
       <button id="backfill-btn" class="small-button" type="button" data-i18n="spawn.ops.backfillAll">重新补全历史</button>

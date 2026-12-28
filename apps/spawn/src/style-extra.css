@@ -1,4 +1,51 @@
 /* Additions layered after shared/theme.css and the reference style.css. */
+.load-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  max-width: 800px;
+  margin: 14px auto 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 123, 123, 0.45);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 123, 123, 0.08);
+  color: var(--text);
+}
+.load-error[hidden] { display: none; }
+.load-error p { margin: 0; }
+
+/* Keep the GitHub action size aligned with the shared topbar styles. */
+.github-link { width: 34px; height: 34px; }
+.github-link svg { width: 19px; height: 19px; }
+
+/* Readability and touch-target guardrails applied after reference overrides. */
+.target-name { font-size: 12px; }
+.chip-name { font-size: 11px; }
+.restart-time { font-size: 11px; }
+.rule-subtitle,
+.rule-target-count,
+.restart-head span { font-size: 11px; }
+.ops-table,
+.ops-meta,
+.dead-letter,
+.unknown-drops,
+.stat-row,
+.stat-card span { font-size: 12px; }
+.drop-roll { font-size: 11px; }
+.target-option,
+.selected-chip { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+@media (max-width: 520px) {
+  .restart-time { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .restart-popup,
+  .restart-fab,
+  .rule-card,
+  .spawn-row,
+  .feed-row { animation: none !important; transition: none !important; }
+}
 body.spawn-page {
   max-width: none;
   margin: 0;
@@ -351,3 +398,8 @@ dialog#ops-dialog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.api-hint { margin: 0 0 4px; font-size: 12px; }
+.api-field { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+.api-field input { width: 100%; box-sizing: border-box; height: 36px; padding: 6px 10px; border: 1px solid #3a5141; border-radius: 7px; background: #202e25; color: #e1eee5; font: inherit; font-size: 13px; }
+.api-field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }

@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import logging
+import os
 import re
 import sys
 from contextlib import suppress
@@ -265,6 +266,23 @@ class ChannelReader(discord.Client):
         if self.service is not None:
             self.service.ingest(message, historical=historical)
 
+    def _ingest_batch(self, messages, *, historical: bool) -> None:
+        if self.service is None or not messages:
+            return
+        if hasattr(self.service, "ingest_many"):
+            self.service.ingest_many(messages, historical=historical)
+            return
+        for message in messages:
+            self.service.ingest(message, historical=historical)
+
+    def _refresh_backfill_complete(self) -> None:
+        if self.service is None:
+            return
+        channels = getattr(self.service, "channels", {})
+        self.service.backfill_complete = bool(channels) and all(
+            info.get("backfill", {}).get("complete") for info in channels.values()
+        )
+
     # -- lifecycle --------------------------------------------------------
 
     async def on_ready(self) -> None:
@@ -316,8 +334,7 @@ class ChannelReader(discord.Client):
                 if channel is not None:
                     await self.dump_history(channel)
             await self.backfill_restarts()
-            if self.service:
-                self.service.backfill_complete = True
+            self._refresh_backfill_complete()
 
         if self.reconcile_on_start and not self._reconciled:
             self._reconciled = True
@@ -393,9 +410,8 @@ class ChannelReader(discord.Client):
                             store.set_meta(newest_key, newest)
                     batch.append(message)
                     if len(batch) >= 100:
-                        for item in reversed(batch):
-                            self._ingest(item, historical=True)
-                            scanned += 1
+                        self._ingest_batch(list(reversed(batch)), historical=True)
+                        scanned += len(batch)
                         info["oldestId"] = batch[-1].id
                         batch.clear()
                         if store is not None:
@@ -408,9 +424,8 @@ class ChannelReader(discord.Client):
                             hit_limit = True
                             break
                 if batch and not hit_limit:
-                    for item in reversed(batch):
-                        self._ingest(item, historical=True)
-                        scanned += 1
+                    self._ingest_batch(list(reversed(batch)), historical=True)
+                    scanned += len(batch)
                     info["oldestId"] = batch[-1].id
                 done = not hit_limit and (limit is None or scanned < limit)
                 info["complete"] = done
@@ -450,8 +465,7 @@ class ChannelReader(discord.Client):
                     await self.dump_history(channel)
         finally:
             self.rescan = previous
-        if self.service:
-            self.service.backfill_complete = True
+        self._refresh_backfill_complete()
 
     async def reconcile_recent(self) -> int:
         """Re-read recent messages to catch offline deaths/edits/restarts."""
@@ -478,6 +492,9 @@ class ChannelReader(discord.Client):
     async def backfill_restarts(self) -> None:
         """Recover recent restart embeds via Discord search (per channel)."""
         if not self.service:
+            return
+        if not self.guild_id:
+            log.warning("GUILD_ID is not configured; skipping restart search backfill.")
             return
         for cid in self.channel_ids:
             route = Route(
@@ -516,7 +533,7 @@ class ChannelReader(discord.Client):
             return
         if message.channel.id not in self.channel_ids:
             return
-        print(format_message(message), flush=True)
+        log.debug("Message %s: %s", getattr(message, "id", "?"), format_message(message))
         self._ingest(message, historical=False)
 
     async def on_message_edit(self, before: discord.Message, after: discord.Message) -> None:
@@ -716,11 +733,16 @@ async def run(args: argparse.Namespace) -> None:
             static_dir = None
             if local:
                 static_dir = _project_path(_env.get("STATIC_DIR") or "dist")
-            app = create_app(service, api_token or "", local=local, static_dir=static_dir)
+            cors_raw = str(_env.get("CORS_ORIGINS") or "").strip()
+            cors_origins = [part.strip() for part in cors_raw.split(",") if part.strip()]
+            if not cors_origins and not local:
+                cors_origins = ["*"]
+            app = create_app(service, api_token or "", local=local, static_dir=static_dir,
+                             enable_admin=local, cors_origins=cors_origins)
             runner = web.AppRunner(app, access_log=None, shutdown_timeout=2)
             await runner.setup()
-            host = _env.get("BOT_HOST") or "127.0.0.1"
-            port = int(_env.get("BOT_PORT") or "8090")
+            host = os.environ.get("BOT_HOST") or _env.get("BOT_HOST") or "127.0.0.1"
+            port = int(os.environ.get("BOT_PORT") or _env.get("BOT_PORT") or "8090")
             if local and host not in ("127.0.0.1", "localhost", "::1"):
                 raise ConfigError(
                     "--local binds loopback only. Use BOT_HOST=127.0.0.1 or --serve with API_TOKEN."

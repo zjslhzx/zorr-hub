@@ -1,15 +1,63 @@
-self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
-self.addEventListener('notificationclick',event=>{
+// Service worker for notifications + lightweight shell/asset caching.
+const CACHE = "zorr-spawn-v1";
+
+self.addEventListener("install", () => {
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin !== location.origin || url.pathname.includes("/api/")) return;
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request)),
+    );
+    return;
+  }
+  if (/\/assets\/.*\.[0-9a-f]{12}\./.test(url.pathname)) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        });
+      }),
+    );
+  }
+});
+
+self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  // The origin is shared with other tools, so stay inside this app's scope.
-  const destination=new URL(self.registration.scope);
-  if(event.notification.data?.targetId)destination.hash=event.notification.data.targetId;
-  else if(event.notification.data?.eventId)destination.hash=`spawn-${event.notification.data.eventId}`;
-  event.waitUntil((async()=>{
-    const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-    const tab=clients.find(client=>client.url.startsWith(self.registration.scope));
-    if(tab){await tab.navigate(destination.href);return tab.focus()}
-    return self.clients.openWindow(destination.href);
-  })());
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const client of windows) {
+        if ("focus" in client) return client.focus();
+      }
+      return self.clients.openWindow("./");
+    })(),
+  );
 });

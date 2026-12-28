@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -75,9 +76,36 @@ class EventStore:
         if not memory:
             Path(path).chmod(0o600)
         self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.execute("PRAGMA synchronous=NORMAL")
+        self.db.execute("PRAGMA busy_timeout=5000")
+        self._tx_depth = 0
+        self.write_version = 0
         self._ensure_tables()
         self._migrate()
         self.db.commit()
+
+    @contextmanager
+    def transaction(self):
+        """Group writes into one commit; nested calls join the outer transaction."""
+        outer = self._tx_depth == 0
+        self._tx_depth += 1
+        try:
+            yield
+        except Exception:
+            self._tx_depth -= 1
+            if outer:
+                self.db.rollback()
+            raise
+        else:
+            self._tx_depth -= 1
+            if outer:
+                self.db.commit()
+
+    @contextmanager
+    def batch(self):
+        """Batch ingestion/backfill writes into a single SQLite commit."""
+        with self.transaction():
+            yield
 
     # -- schema -----------------------------------------------------------
 
@@ -105,6 +133,7 @@ class EventStore:
             "channel_id TEXT, message_id TEXT, created_at TEXT, reason TEXT, text TEXT)"
         )
         self.db.execute("CREATE INDEX IF NOT EXISTS changes_event_key ON changes(event_key)")
+        self.db.execute("CREATE INDEX IF NOT EXISTS changes_spawn ON changes(spawn_id)")
         self.db.execute("CREATE INDEX IF NOT EXISTS spawns_created ON spawns(created_at)")
         self.db.execute("CREATE INDEX IF NOT EXISTS spawns_mob ON spawns(mob)")
         self.db.execute("CREATE INDEX IF NOT EXISTS spawns_killed_by ON spawns(killed_by)")
@@ -116,7 +145,7 @@ class EventStore:
 
     def _migrate(self) -> None:
         """Migrate legacy v1 databases in place, preserving IDs and cursors."""
-        with self.db:
+        with self.transaction():
             marker = self.db.execute(
                 "SELECT value FROM meta WHERE key = 'schema_version'"
             ).fetchone()
@@ -267,6 +296,7 @@ class EventStore:
             (spawn_id, event_key, json.dumps(clean, ensure_ascii=False)),
         ).lastrowid
         self._prune_changes()
+        self.write_version += 1
         return {**clean, "id": spawn_id, "sequence": sequence}
 
     def _write_projection(self, spawn_id: int, payload: dict) -> None:
@@ -292,7 +322,7 @@ class EventStore:
 
     def add_spawn(self, event: dict) -> dict | None:
         """Record a spawn. Duplicates and stale spawn payloads are ignored."""
-        with self.db:
+        with self.transaction():
             row = self.db.execute(
                 "SELECT id, payload FROM spawns WHERE event_key = ?", (event["key"],)
             ).fetchone()
@@ -314,7 +344,7 @@ class EventStore:
         """Record a server restart, updating the projection on later edits."""
         key = event["key"]
         incoming = _flat(event)
-        with self.db:
+        with self.transaction():
             row = self.db.execute(
                 "SELECT id, payload FROM restarts WHERE event_key = ?", (key,)
             ).fetchone()
@@ -344,7 +374,7 @@ class EventStore:
 
     def add_death(self, event: dict) -> dict | None:
         """Mark a spawn dead in place, or project a death seen without a spawn."""
-        with self.db:
+        with self.transaction():
             row = self.db.execute(
                 "SELECT id, event_key, payload FROM spawns WHERE event_key = ?", (event["key"],)
             ).fetchone()
@@ -408,7 +438,7 @@ class EventStore:
                         text: str = "") -> bool:
         """Store one unparseable suspected announcement (deduplicated)."""
         text = (text or "")[:2000]
-        with self.db:
+        with self.transaction():
             if message_id:
                 existing = self.db.execute(
                     "SELECT id FROM dead_letters WHERE message_id = ? AND reason = ?",
@@ -423,6 +453,7 @@ class EventStore:
                  created_at or _now(), reason, text),
             )
             self._prune_dead_letters()
+            self.write_version += 1
         return True
 
     # -- reads ------------------------------------------------------------
@@ -453,12 +484,44 @@ class EventStore:
             ).fetchall()
         return [self._row_event(spawn_id, payload) for spawn_id, payload in reversed(rows)]
 
+    def snapshot_events(self, limit: int = 200) -> tuple[list[dict], int | None, int]:
+        """Return latest-window projections plus older rows updated recently.
+
+        The anchor is the oldest id of the regular latest window so history
+        pagination stays contiguous even when a recently updated older spawn is
+        included.
+        """
+        base = self.latest(limit)
+        total = self.count()
+        base_ids = {event["id"] for event in base}
+        sequences = [event.get("sequence") for event in base]
+        sequences = [int(value) for value in sequences if isinstance(value, (int, float))]
+        extras: list[dict] = []
+        if base and sequences:
+            cutoff = min(sequences)
+            rows = self.db.execute(
+                "SELECT s.id, s.payload FROM spawns s "
+                "WHERE s.id IN (SELECT spawn_id FROM changes WHERE id > ?) "
+                "ORDER BY s.id DESC",
+                (cutoff,),
+            ).fetchall()
+            extras = [
+                self._row_event(spawn_id, payload)
+                for spawn_id, payload in rows
+                if spawn_id not in base_ids
+            ]
+        events = sorted(base + extras, key=lambda event: event["id"])
+        anchor = base[0]["id"] if base else None
+        return events, anchor, total
+
     def latest_restarts(self, limit: int = 100) -> list[dict]:
         """Current restart projections, newest restart first."""
-        rows = self.db.execute("SELECT id, payload FROM restarts").fetchall()
-        items = [{**json.loads(payload), "id": restart_id} for restart_id, payload in rows]
-        items.sort(key=lambda event: (event.get("createdAt") or "", event["id"]), reverse=True)
-        return items[:max(1, limit)]
+        rows = self.db.execute(
+            "SELECT id, payload FROM restarts "
+            "ORDER BY COALESCE(json_extract(payload, '$.createdAt'), '') DESC, id DESC LIMIT ?",
+            (max(1, int(limit)),),
+        ).fetchall()
+        return [{**json.loads(payload), "id": restart_id} for restart_id, payload in rows]
 
     def after(self, cursor: int) -> list[dict]:
         """Flat change records newer than the change cursor, chronologically."""
@@ -488,12 +551,24 @@ class EventStore:
             like = f"%{q}%"
             clauses.append(
                 f"({prefix}name LIKE ? OR {prefix}mob_name LIKE ? OR "
+                f"{prefix}rarity_name LIKE ? OR {prefix}variant_name LIKE ? OR "
                 f"{prefix}killed_by LIKE ? OR {prefix}mob LIKE ?)"
             )
-            params.extend([like, like, like, like])
+            params.extend([like, like, like, like, like, like])
         mob = str(filters.get("mob") or "").strip()
         if mob:
             add(f"{prefix}mob = ?", mob)
+        mobs_raw = filters.get("mobs")
+        if mobs_raw:
+            if isinstance(mobs_raw, str):
+                mobs = [item.strip() for item in mobs_raw.split(",") if item.strip()]
+            else:
+                mobs = [str(item).strip() for item in mobs_raw if str(item).strip()]
+            if mobs:
+                mobs = mobs[:100]
+                marks = ",".join("?" for _ in mobs)
+                clauses.append(f"{prefix}mob IN ({marks})")
+                params.extend(mobs)
         rarity = filters.get("rarity")
         if rarity is not None and str(rarity) != "":
             try:
@@ -568,11 +643,26 @@ class EventStore:
         }
 
     def export_rows(self, filters: dict | None = None) -> list[dict]:
+        return list(self.iter_export_rows(filters))
+
+    def iter_export_rows(self, filters: dict | None = None, chunk_size: int = 500):
+        """Yield rows in pages so large exports never load the whole table."""
         where, params = self._build_where(filters)
-        rows = self.db.execute(
-            f"SELECT id, payload FROM spawns WHERE {where} ORDER BY id ASC", params
-        ).fetchall()
-        return [self._row_event(spawn_id, payload) for spawn_id, payload in rows]
+        last_id = 0
+        size = max(1, int(chunk_size))
+        while True:
+            rows = self.db.execute(
+                f"SELECT id, payload FROM spawns WHERE ({where}) AND id > ? "
+                "ORDER BY id ASC LIMIT ?",
+                (*params, last_id, size),
+            ).fetchall()
+            if not rows:
+                return
+            for spawn_id, payload in rows:
+                last_id = spawn_id
+                yield self._row_event(spawn_id, payload)
+            if len(rows) < size:
+                return
 
     def stats(self, window: str = "all", channel: str | None = None,
               *, now: datetime | None = None) -> dict:
@@ -676,7 +766,7 @@ class EventStore:
         return row[0] if row else None
 
     def set_meta(self, key: str, value: str) -> None:
-        with self.db:
+        with self.transaction():
             self.db.execute(
                 "INSERT INTO meta(key, value) VALUES (?, ?) "
                 "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
@@ -684,7 +774,7 @@ class EventStore:
             )
 
     def delete_meta(self, key: str) -> None:
-        with self.db:
+        with self.transaction():
             self.db.execute("DELETE FROM meta WHERE key = ?", (key,))
 
     def close(self) -> None:

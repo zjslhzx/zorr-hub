@@ -64,9 +64,9 @@ bot/main.py  ChannelReader ── 解析/回溯/检查点 ──► notifier/par
 npm install
 python -m venv .venv
 # Windows:
-.venv\Scripts\pip install -r bot/requirements.txt
+.venv\Scripts\pip install -r bot/requirements.lock
 # Linux/macOS:
-.venv/bin/pip install -r bot/requirements.txt
+.venv/bin/pip install -r bot/requirements.lock
 ```
 
 若在 Node 26 上 `npm install` 因 `isolated-vm` 原生编译失败，可使用：
@@ -149,7 +149,24 @@ npm run build:hub
 .venv\Scripts\python.exe bot/main.py --serve
 ```
 
-需要 `.env` 中 `API_TOKEN`。所有 `/api/*` 与 `/spawn/api/*` 请求须携带 `Authorization: Bearer <API_TOKEN>`（`/healthz` 除外）。
+需要 `.env` 中 `API_TOKEN`。所有 `/api/*` 与 `/spawn/api/*` 请求须携带 `Authorization: Bearer <API_TOKEN>`（`/healthz` 除外）。`GET /api/stream` 额外接受 `?token=<API_TOKEN>`，供浏览器 `EventSource` 使用。跨域访问由 `.env` 的 `CORS_ORIGINS` 控制（逗号分隔；未设置时 `--serve` 默认 `*`）。
+
+### 在线站点连接本地机器人（cloudflared 隧道）
+
+在线站点 `https://zorr-hub.traesite.cn` 是纯静态前端，实时数据由本机机器人经 HTTPS 隧道提供：
+
+1. 确认 `.env` 已填写 `API_TOKEN`（已预生成）和 `DISCORD_TOKEN`（Discord 用户 token）；`CORS_ORIGINS` 包含 `https://zorr-hub.traesite.cn`（本地直连同源访问无需 CORS）。
+2. 运行一键脚本（自动下载/启动 cloudflared 和 `bot/main.py --serve`）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start-online.ps1
+# 先验证隧道与前端：加 -Demo 使用演示数据
+powershell -ExecutionPolicy Bypass -File scripts\start-online.ps1 -Demo
+```
+
+3. 脚本会打印本次随机隧道地址 `https://xxxx.trycloudflare.com`。打开在线站点 `/spawn/#api-config`（或首页“配置 API”），填入该地址与 `.env` 中的 `API_TOKEN`，保存并重连即可。配置保存在当前浏览器 `localStorage`（`zorr.apiBase` / `zorr.apiToken`），首页与 `/spawn/` 共用；也可通过 `?api=<地址>&token=<token>` 一次性写入后自动清理地址栏。
+
+注意：隧道地址每次重启都会变化，需要重新复制；浏览器必须保持能访问该地址；`--serve` 管理写接口默认关闭，运维面板中的管理按钮仅在本地 `--local` 模式可用。
 
 ### 公开 API
 
@@ -184,16 +201,19 @@ Worker 仅代理 `/spawn/api/{events,status,stream,history,stats,export,dead-let
 bash deploy/install-vps.sh
 ```
 
-脚本同步代码到 `/opt/zorr-hub`、安装依赖、构建、创建 `.venv`，首次运行会提示编辑 `/opt/zorr-hub/.env` 后重新执行以安装 `zorr-hub.service`。Nginx 反向代理模板见 `deploy/nginx.conf.template`（同时代理静态站点与 `/spawn/api/*`，并禁止代理 `/spawn/api/admin/*`）。建议使用 Node 24 LTS 以获得实时配方提取能力。
+脚本同步代码到 `/opt/zorr-hub`、创建 `zorr` 系统用户、安装依赖、执行快照构建、创建 `.venv`，首次运行会提示编辑 `/opt/zorr-hub/.env` 后重新执行以安装并校验 `zorr-hub.service`。Nginx 反向代理模板见 `deploy/nginx.conf.template`（同时代理静态站点与 `/spawn/api/*`、显式封禁 `/spawn/api/admin/*`、开启 gzip 与安全响应头）。`--serve` 模式默认不注册管理写接口；建议使用 Node 24 LTS 以获得实时配方提取能力。
 
 ## 测试
 
 ```bash
-npm test           # Node：组装器构建/配方/渲染/调度，Spawn 匹配/存储/概率/重启/代理，统一 Worker
+npm test             # Node：组装器构建/配方/渲染/调度，Spawn 匹配/存储/概率/重启/代理，统一 Worker
 npm run test:python  # Python：配置、解析器、存储迁移与查询、API、本地静态托管、多频道回溯
+npm run lint         # JS 语法与 i18n 键唯一性检查
+npm run build:static # 跳过实时提取，使用快照构建全部站点（适合 CI / 离线）
+npm run dev          # 同时启动 --local --demo 后端与带 API 代理的静态预览
 ```
 
-`test:python` 会自动优先使用项目 `.venv` 中的 Python。
+`test:python` 会自动优先使用项目 `.venv` 中的 Python。`bot/requirements.lock` 锁定完整 Python 依赖；`git` 仓库自带的 Node 24 版本由 `.nvmrc` 声明。静态资源通过构建期压缩（Assembler 花瓣降采样至 256px、JS 压缩；Spawn 图集转 WebP 并预加载）。
 
 ## 数据来源与说明
 
@@ -209,7 +229,7 @@ npm run test:python  # Python：配置、解析器、存储迁移与查询、API
 
 - **配方提取失败 / 构建回退快照**：确认 Node 版本为 24（`isolated-vm` 预编译）且能访问 `zorr.pages.dev`，并安装本机 Chrome/Edge 或设置 `CHROME_PATH`。可先执行 `npm run build:assembler` 查看详细日志；离线或调试前端时使用 `node apps/assembler/scripts/build.mjs --snapshot` 或 `npm run snapshot:assembler:live`。页面出现“快照数据”徽章即表示当前使用快照。
 - **Discord 登录失败**：确认 `.env` 使用**用户 token**（非 Bot token）、未过期且未被 Discord 风控；检查 `GUILD_ID` 与 `CHANNEL_IDS` 是否为该账号可读频道。日志会区分配置缺失、登录异常与消息解析死信；未解析公告可在页面运维面板或 `/api/dead-letters` 查看。
-- **管理按钮不可用**：管理操作仅在 `--local` 且非 `--demo` 的本机回环地址启用；`--serve` 与 Cloudflare Worker 不暴露管理写接口。
+- **管理按钮不可用**：管理操作仅在 `--local` 且非 `--demo` 的本机回环地址启用（本地管理 POST 还需带 `X-Zorr-Admin: 1`，页面会自动附带）；`--serve` 默认不注册管理写接口，Cloudflare Worker 与 Nginx 模板也不会代理 `/spawn/api/admin/*`。
 - **`--serve` 返回 401**：请求需携带 `Authorization: Bearer <API_TOKEN>`，并确认 `.env` 中 `API_TOKEN` 与 Worker 的 `BOT_API_TOKEN` 一致。
 - **端口占用 / 无法绑定**：修改 `.env` 中 `BOT_HOST`、`BOT_PORT`；`--local` 只允许 `127.0.0.1`、`localhost`、`::1`。
 - **Python 依赖安装失败**：确认使用 Python 3.11+ 与项目 `.venv`；`npm run test:python` 会自动选用 `.venv` 解释器。
@@ -224,7 +244,7 @@ npm run test:python  # Python：配置、解析器、存储迁移与查询、API
 
 ```bash
 npm install
-python -m venv .venv && .venv/bin/pip install -r bot/requirements.txt
+python -m venv .venv && .venv/bin/pip install -r bot/requirements.lock
 npm run build
 .venv/bin/python bot/main.py --local --demo   # http://127.0.0.1:8090/
 ```

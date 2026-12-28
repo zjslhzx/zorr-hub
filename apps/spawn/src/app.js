@@ -25,8 +25,13 @@ import {t,getLang,applyI18n,bindLangSwitches,onLangChange} from '../../../shared
 import {
   formatClock,formatDateTime,formatRelative,formatPercent,formatNumber,
 } from '../../../shared/format.mjs';
+import {
+  applyApiConfigFromQuery,getStoredApiBase,getStoredApiToken,saveApiConfig,
+  apiFetch as rawApiFetch,apiEventSource as rawApiEventSource,
+} from '../../../shared/api-config.mjs';
 
-const API='api';
+const api=(path,init={})=>rawApiFetch(path,init,'api');
+const stream=(path)=>rawApiEventSource(path,'api');
 const DROPS_PREVIEW=8;
 const HISTORY_LIMIT=100;
 const $=id=>document.getElementById(id);
@@ -47,9 +52,20 @@ let feedLoading=false;
 let statsWindow='all';
 let statsData=null;
 let statsReloadTimer=null;
+let statusReloadTimer=null;
 let deadLetters=[];
 let noticeTimer=null;
 let restartOpen=false;
+let restartReturnFocus=null;
+const MAX_FEED_ROWS=1000;
+let feedBefore=null;
+let renderedRows=new Map();
+let matchCache=new Map();
+let matchRulesSignature='';
+let liveQueue=[];
+let liveFrame=null;
+let targetRenderTimer=null;
+let exporting=false;
 
 // Rule editor state
 let editingRuleId=null;
@@ -72,11 +88,80 @@ function el(tag,className,text){
 
 function notice(message,isError=false){
   const node=$('notice');
+  node.setAttribute('role',isError?'alert':'status');
   node.textContent=message;
   node.classList.toggle('error',isError);
   node.hidden=!message;
   clearTimeout(noticeTimer);
   if(message&&!isError)noticeTimer=setTimeout(()=>{node.hidden=true},6000);
+}
+
+function prepareMatchCache(){
+  const signature=JSON.stringify(settings?.rules||[]);
+  if(signature===matchRulesSignature)return;
+  matchRulesSignature=signature;
+  matchCache=new Map();
+}
+
+function matchesForEvent(event){
+  prepareMatchCache();
+  const key=`${event.key}:${eventSequence(event)}`;
+  let matches=matchCache.get(key);
+  if(!matches){
+    matches=matchingRules(catalog,event,settings.rules);
+    if(matchCache.size>=MAX_FEED_ROWS*2)matchCache.clear();
+    matchCache.set(key,matches);
+  }
+  return matches;
+}
+
+function eventMatchesView(event){
+  if(!localMatchesQuickFilters(catalog,event,quick,favoriteMobs))return false;
+  if(settings.onlyAlive&&isDeath(event))return false;
+  if(settings.onlyMatches&&matchesForEvent(event).length===0)return false;
+  return true;
+}
+
+function effectiveQuick(){
+  return settings.onlyAlive?{...quick,alive:'true'}:quick;
+}
+
+function showLoadError(message){
+  const box=$('load-error');
+  const retry=$('retry-load');
+  if(!box||!retry)return;
+  $('load-error-text').textContent=message;
+  retry.onclick=()=>location.reload();
+  box.hidden=false;
+}
+
+function updateFavoriteButtons(favKey){
+  const isFav=favoriteMobs.includes(favKey);
+  for(const button of document.querySelectorAll(`[data-fav-mob]`)){
+    if(button.dataset.favMob!==favKey)continue;
+    const name=button.dataset.favName||favKey;
+    const label=t(isFav?'spawn.quick.unfavoriteMob':'spawn.quick.favoriteMob',{name});
+    button.textContent=isFav?'★':'☆';
+    button.setAttribute('aria-pressed',String(isFav));
+    button.setAttribute('aria-label',label);
+    button.title=label;
+  }
+}
+
+let confirmResolver=null;
+function confirmAction(message){
+  const dialog=$('confirm-dialog');
+  if(!dialog||typeof dialog.showModal!=='function')return Promise.resolve(confirm(message));
+  $('confirm-message').textContent=message;
+  dialog.showModal();
+  return new Promise(resolve=>{
+    confirmResolver=resolve;
+  });
+}
+function resolveConfirm(ok){
+  const dialog=$('confirm-dialog');
+  if(dialog?.open)dialog.close();
+  if(confirmResolver){confirmResolver(ok);confirmResolver=null;}
 }
 
 function renderIcon(container,icon,size=18){
@@ -252,6 +337,7 @@ function renderRules(){
   $('rule-empty').hidden=settings.rules.length>0;
   for(const rule of settings.rules){
     const row=el('div',`rule${rule.enabled?'':' disabled'}`);
+    row.dataset.ruleId=rule.id;
     const icons=el('div','rule-icons');
     if(rule.kind==='any'){
       icons.append(el('span','rule-more','✦'));
@@ -280,6 +366,8 @@ function renderRules(){
       persistSettings();
       renderRules();
       renderFeed();
+      const next=$('rules').querySelector(`[data-rule-id="${rule.id}"] input[type="checkbox"]`);
+      next?.focus();
     });
     toggle.append(checkbox,el('span'));
     const edit=el('button','icon-button','✎');
@@ -291,12 +379,14 @@ function renderRules(){
     del.type='button';
     del.setAttribute('aria-label',t('spawn.ruleDelete',{name:ruleName(rule)}));
     del.title=t('spawn.ruleDelete',{name:ruleName(rule)});
-    del.addEventListener('click',()=>{
-      if(!confirm(t('spawn.ruleDelete',{name:ruleName(rule)})))return;
+    del.addEventListener('click',async()=>{
+      const ok=await confirmAction(t('spawn.ruleDelete',{name:ruleName(rule)}));
+      if(!ok)return;
       settings.rules=settings.rules.filter(item=>item.id!==rule.id);
       persistSettings();
       renderRules();
       renderFeed();
+      $('add-rule')?.focus();
     });
     actions.append(toggle,edit,del);
     row.append(icons,info,actions);
@@ -366,6 +456,7 @@ function renderVariantList(){
   allInput.addEventListener('change',()=>{
     draftVariants=allInput.checked?['*']:['normal'];
     renderVariantList();
+    host.querySelector('input')?.focus();
   });
   allLabel.append(allInput,el('span','',t('spawn.ruleAllVariantsLabel')));
   host.append(allLabel);
@@ -383,6 +474,7 @@ function renderVariantList(){
       if(!next.length)next=['*'];
       draftVariants=next;
       renderVariantList();
+      host.querySelector(`input[value="${variant.slug}"]`)?.focus();
     });
     label.append(input,el('span','',variant.name));
     host.append(label);
@@ -475,6 +567,15 @@ function handleTargetPick(slug,mode){
   draftTargets=result.selected;
   draftAnchor=result.anchor;
   renderTargetGrid();
+  $('target-grid').querySelector(`[data-target-slug="${slug}"]`)?.focus();
+}
+
+function scheduleTargetGrid(){
+  clearTimeout(targetRenderTimer);
+  targetRenderTimer=setTimeout(()=>{
+    targetRenderTimer=null;
+    renderTargetGrid();
+  },110);
 }
 
 // -- quick filters -------------------------------------------------------
@@ -540,45 +641,63 @@ function hasActiveQuickFilters(){
 }
 
 let historyDebounce=null;
-function onQuickChange(){
+let quickDebounce=null;
+function onQuickChange(event){
   readQuickFromInputs();
-  renderFeed();
-  if(historyMode){
-    clearTimeout(historyDebounce);
-    historyDebounce=setTimeout(()=>runHistorySearch(),300);
-  }
+  clearTimeout(quickDebounce);
+  const apply=()=>{
+    renderFeed();
+    if(historyMode){
+      clearTimeout(historyDebounce);
+      historyDebounce=setTimeout(()=>runHistorySearch(),300);
+    }
+  };
+  if(event?.target?.id==='quick-q')quickDebounce=setTimeout(apply,120);
+  else apply();
 }
 
 async function runHistorySearch({append=false}={}){
   if(feedLoading)return;
+  if(quick.favoritesOnly&&!favoriteMobs.length){
+    events=[];
+    feedTotal=0;
+    feedHasMore=false;
+    feedBefore=null;
+    historyMode=true;
+    renderFeed();
+    return;
+  }
   feedLoading=true;
+  $('history-search').disabled=true;
+  $('feed').setAttribute('aria-busy','true');
   renderFeed();
   try{
     let url;
-    if(append){
-      const oldest=events.length?events[events.length-1].id:null;
-      url=`${API}/history?${historyQuery(quick,{before:oldest,limit:HISTORY_LIMIT})}`;
-    }else{
-      url=`${API}/history?${historyQuery(quick,{limit:HISTORY_LIMIT})}`;
-    }
-    const response=await fetch(url,{cache:'no-store'});
+    const params=historyQuery(effectiveQuick(),{
+      before:append?(feedBefore??(events.length?events[events.length-1].id:null)):null,
+      limit:HISTORY_LIMIT,
+    },favoriteMobs);
+    url=`/history?${params}`;
+    const response=await api(url);
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const result=await response.json();
     const incoming=(result.events||[]).filter(event=>validEvent(catalog,event));
     if(append){
-      events=mergeHistoryEvents(events,incoming);
+      events=mergeHistoryEvents(events,incoming).slice(0,MAX_FEED_ROWS);
     }else{
-      events=mergeHistoryEvents([],incoming);
+      events=mergeHistoryEvents([],incoming).slice(0,MAX_FEED_ROWS);
     }
+    feedBefore=incoming.length?incoming[incoming.length-1].id:feedBefore;
     feedTotal=Number.isFinite(result.total)?result.total:events.length;
     feedHasMore=result.hasMore===true;
     historyMode=true;
-    renderFeed();
   }catch(error){
     console.error(error);
     notice(t('spawn.pageLoadFailed'),true);
   }finally{
     feedLoading=false;
+    $('history-search').disabled=false;
+    $('feed').removeAttribute('aria-busy');
     renderFeed();
   }
 }
@@ -593,12 +712,13 @@ async function loadEarlier(){
   feedLoading=true;
   renderFeed();
   try{
-    const oldest=events[events.length-1].id;
-    const response=await fetch(`${API}/history?${historyQuery(quick,{before:oldest,limit:HISTORY_LIMIT})}`,{cache:'no-store'});
+    const oldest=feedBefore??events[events.length-1].id;
+    const response=await api(`/history?${historyQuery(effectiveQuick(),{before:oldest,limit:HISTORY_LIMIT},favoriteMobs)}`);
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const result=await response.json();
     const incoming=(result.events||[]).filter(event=>validEvent(catalog,event));
-    events=mergeHistoryEvents(events,incoming);
+    events=mergeHistoryEvents(events,incoming).slice(0,MAX_FEED_ROWS);
+    feedBefore=incoming.length?incoming[incoming.length-1].id:oldest;
     feedTotal=Number.isFinite(result.total)?result.total:events.length;
     feedHasMore=result.hasMore===true;
   }catch(error){
@@ -612,29 +732,20 @@ async function loadEarlier(){
 
 // -- feed rendering ------------------------------------------------------
 
-function renderFeed(){
+function updateFeedChrome(visibleCount){
   const lang=getLang();
-  const visible=events.filter(event=>{
-    if(!localMatchesQuickFilters(catalog,event,quick,favoriteMobs))return false;
-    if(settings.onlyAlive&&isDeath(event))return false;
-    if(settings.onlyMatches&&matchingRules(catalog,event,settings.rules).length===0)return false;
-    return true;
-  });
-  const host=$('feed');
-  const fragment=document.createDocumentFragment();
-  for(const event of visible)fragment.append(renderSpawn(event));
-  host.replaceChildren(fragment);
-  $('feed-count').textContent=String(visible.length);
+  $('feed-count').textContent=String(visibleCount);
   const empty=$('feed-empty');
-  empty.hidden=visible.length>0;
-  if(!visible.length){
+  empty.hidden=visibleCount>0;
+  if(!visibleCount){
     let message;
     if(events.length===0){
       message=streamConnected?t('spawn.emptyWaiting'):t('spawn.emptyConnecting');
     }else{
       message=t('spawn.emptyFiltered');
     }
-    $('empty-feed-title').textContent=message;
+    const title=$('empty-feed-title');
+    if(title.textContent!==message)title.textContent=message;
   }
   $('feed-progress').textContent=events.length
     ?t('spawn.feed.loaded',{loaded:formatNumber(events.length,lang),total:formatNumber(feedTotal||events.length,lang)})
@@ -646,19 +757,56 @@ function renderFeed(){
   $('clear-history').hidden=!historyMode;
   $('feed-mode').textContent=historyMode
     ?t('spawn.quick.historyResults',{count:formatNumber(feedTotal,lang)})
-    :(hasActiveQuickFilters()?t('spawn.quick.liveFiltered',{count:formatNumber(visible.length,lang)}):'');
+    :(hasActiveQuickFilters()?t('spawn.quick.liveFiltered',{count:formatNumber(visibleCount,lang)}):'');
 }
 
-function renderSpawn(event){
+function renderFeed(){
+  prepareMatchCache();
+  const visible=events.filter(eventMatchesView);
+  const host=$('feed');
+  renderedRows=new Map();
+  const fragment=document.createDocumentFragment();
+  for(const event of visible){
+    const row=renderSpawn(event);
+    renderedRows.set(event.key,row);
+    fragment.append(row);
+  }
+  host.replaceChildren(fragment);
+  updateFeedChrome(visible.length);
+}
+
+function focusDescriptor(node){
+  if(!node||!node.dataset)return null;
+  if(node.dataset.favMob!==undefined)return {type:'fav',value:node.dataset.favMob};
+  if(node.dataset.drops!==undefined)return {type:'drops',value:node.dataset.key};
+  if(node.id)return {type:'id',value:node.id};
+  return null;
+}
+
+function restoreRowFocus(row,descriptor){
+  if(!row||!descriptor)return;
+  let next=null;
+  if(descriptor.type==='fav'){
+    next=[...row.querySelectorAll('[data-fav-mob]')].find(node=>node.dataset.favMob===descriptor.value);
+  }else if(descriptor.type==='drops'){
+    next=row.querySelector('[data-drops]');
+  }else if(descriptor.type==='id'){
+    next=row.querySelector(`#${descriptor.value}`);
+  }
+  next?.focus();
+}
+
+function renderSpawn(event,matches){
   const lang=getLang();
   const mob=eventMob(catalog,event);
   const rarity=eventRarity(catalog,event);
   const variant=eventVariant(catalog,event);
   const dead=isDeath(event);
-  const matches=matchingRules(catalog,event,settings.rules);
-  const row=el('article',`spawn${matches.length?' match':''}${dead?' dead':''}`);
+  const ruleMatches=matches??matchesForEvent(event);
+  const row=el('article',`spawn${ruleMatches.length?' match':''}${dead?' dead':''}`);
   row.id=`spawn-${event.id}`;
   row.dataset.key=event.key;
+  row.dataset.eventId=String(event.id);
 
   let icon;
   if(mob.unknown){
@@ -677,6 +825,7 @@ function renderSpawn(event){
   const favButton=el('button','favorite-mob',isFav?'★':'☆');
   favButton.type='button';
   favButton.dataset.favMob=favKey;
+  favButton.dataset.favName=mob.name;
   favButton.setAttribute('aria-pressed',String(isFav));
   favButton.setAttribute('aria-label',favLabel);
   favButton.title=favLabel;
@@ -695,7 +844,7 @@ function renderSpawn(event){
   if(mob.unknown||event.known===false||rarity.unknown||variant.unknown){
     meta.append(el('span','zh-badge warn',t('spawn.unknownMob')));
   }
-  if(matches.length)meta.append(el('span','match-label',t('spawn.match')));
+  if(ruleMatches.length)meta.append(el('span','match-label',t('spawn.match')));
   if(event.source==='demo')meta.append(el('span','zh-badge',t('common.demo')));
   main.append(meta);
 
@@ -723,7 +872,7 @@ function renderSpawn(event){
     if(drops.length){
       const wrap=el('div','spawn-drops');
       const wanted=new Set();
-      for(const rule of matches){
+      for(const rule of ruleMatches){
         if(rule.kind!=='petal')continue;
         for(const slug of ruleTargets(rule))wanted.add(slug);
       }
@@ -820,7 +969,16 @@ function openDrops(event){
 
 // -- restarts ------------------------------------------------------------
 
+function updateRestartFabLabel(){
+  const fab=$('restart-toggle');
+  if(!fab)return;
+  const label=t(restartOpen?'spawn.hideRestarts':'spawn.showRestarts');
+  fab.setAttribute('aria-label',label);
+  fab.title=label;
+}
+
 function renderRestarts(){
+  updateRestartFabLabel();
   restarts=latestRestarts(restarts);
   const host=$('restart-list');
   host.replaceChildren();
@@ -849,14 +1007,25 @@ function renderRestarts(){
 }
 
 function toggleRestarts(force){
-  restartOpen=force===undefined?!restartOpen:force;
+  const next=force===undefined?!restartOpen:force;
+  if(next===restartOpen)return;
+  restartOpen=next;
   $('restarts').hidden=!restartOpen;
   const fab=$('restart-toggle');
   fab.setAttribute('aria-expanded',String(restartOpen));
   const label=t(restartOpen?'spawn.hideRestarts':'spawn.showRestarts');
   fab.setAttribute('aria-label',label);
   fab.title=label;
-  if(restartOpen)renderRestarts();
+  if(restartOpen){
+    restartReturnFocus=document.activeElement;
+    renderRestarts();
+    $('restarts').focus();
+    updateRestartFabLabel();
+  }else{
+    const target=restartReturnFocus&&restartReturnFocus.isConnected?restartReturnFocus:fab;
+    restartReturnFocus=null;
+    target.focus?.();
+  }
 }
 
 // -- connection / status -------------------------------------------------
@@ -919,14 +1088,22 @@ function updateStatus(status){
 
 async function refreshStatus(){
   try{
-    const response=await fetch(`${API}/status`,{cache:'no-store'});
+    const response=await api('/status');
     if(response.ok)updateStatus(await response.json());
   }catch{}
 }
 
+function scheduleStatusReload(){
+  if(statusReloadTimer!==null)return;
+  statusReloadTimer=setTimeout(()=>{
+    statusReloadTimer=null;
+    refreshStatus();
+  },1200);
+}
+
 async function refreshSnapshot(){
   try{
-    const response=await fetch(`${API}/events?after=0&limit=200`,{cache:'no-store'});
+    const response=await api('/events?after=0&limit=200');
     if(!response.ok)return;
     const payload=await response.json();
     if(payload.snapshot)applySnapshot(payload);
@@ -938,11 +1115,52 @@ function applySnapshot(payload){
   events=mergeHistoryEvents([],(payload.events||[]).filter(event=>validEvent(catalog,event)));
   feedTotal=Number.isFinite(payload.total)?payload.total:events.length;
   feedHasMore=payload.hasMore===true;
+  feedBefore=payload.oldestId??(events.length?events[events.length-1].id:null);
   historyMode=false;
   restarts=latestRestarts(payload.restarts||restarts);
   updateStatus(payload.status);
   renderFeed();
   renderRestarts();
+}
+
+function enqueueLiveRow(event){
+  liveQueue.push(event);
+  if(liveFrame===null)liveFrame=requestAnimationFrame(flushLiveRows);
+}
+
+function flushLiveRows(){
+  liveFrame=null;
+  const batch=liveQueue.splice(0);
+  if(!batch.length)return;
+  prepareMatchCache();
+  const host=$('feed');
+  const activeElement=document.activeElement;
+  const activeDescriptor=host.contains(activeElement)?focusDescriptor(activeElement):null;
+  for(const event of batch){
+    const existing=renderedRows.get(event.key);
+    if(!eventMatchesView(event)){
+      if(existing){existing.remove();renderedRows.delete(event.key);}
+      continue;
+    }
+    const row=renderSpawn(event);
+    renderedRows.set(event.key,row);
+    if(existing){
+      const hadFocus=existing.contains(document.activeElement);
+      existing.replaceWith(row);
+      if(hadFocus)restoreRowFocus(row,activeDescriptor);
+      continue;
+    }
+    let inserted=false;
+    for(const child of host.children){
+      if(Number(child.dataset.eventId)<Number(event.id)){
+        host.insertBefore(row,child);
+        inserted=true;
+        break;
+      }
+    }
+    if(!inserted)host.append(row);
+  }
+  updateFeedChrome(host.childElementCount);
 }
 
 function notifyForEvent(event,action){
@@ -955,7 +1173,7 @@ function notifyForEvent(event,action){
     const age=Date.now()-Date.parse(event.createdAt);
     if(!Number.isFinite(age)||age>RECENT_MS||age<-FUTURE_MS)return;
   }
-  const matches=matchingRules(catalog,event,settings.rules);
+  const matches=matchesForEvent(event);
   if(!matches.length)return;
   const key=notificationKey(event);
   claimNotification(key).then(claimed=>{
@@ -987,20 +1205,28 @@ function notifyRestart(event){
 
 function handleLiveEvent(event){
   if(!event||typeof event!=='object')return;
+  if(event.historical)return;
   if(isRestart(event)){
     if(!validRestart(event))return;
     const result=mergeRestart(restarts,event);
     restarts=result.restarts;
     renderRestarts();
     notifyRestart(event);
+    scheduleStatusReload();
     return;
   }
   if(!validEvent(catalog,event))return;
-  const limit=Math.max(200,events.length+1);
+  scheduleStatusReload();
+  if(historyMode){
+    const action=events.some(item=>item.key===event.key)?'update':'insert';
+    notifyForEvent(event,action);
+    return;
+  }
+  const limit=Math.max(200,events.length);
   const result=mergeEvent(events,event,{limit});
   if(result.action==='stale'||result.action==='ignored')return;
   events=result.events;
-  renderFeed();
+  enqueueLiveRow(event);
   if(statsReloadTimer===null&&$('stats-dialog').open){
     statsReloadTimer=setTimeout(()=>{
       statsReloadTimer=null;
@@ -1011,12 +1237,16 @@ function handleLiveEvent(event){
 }
 
 function connect(){
-  const source=new EventSource(`${API}/stream`);
+  const source=stream('/stream');
+  const fallbackTimer=setTimeout(()=>{
+    if(!streamConnected)refreshSnapshot();
+  },1800);
   source.addEventListener('open',()=>{
     streamConnected=true;
     renderConnection();
   });
   source.addEventListener('snapshot',event=>{
+    clearTimeout(fallbackTimer);
     streamConnected=true;
     applySnapshot(JSON.parse(event.data));
     renderConnection();
@@ -1089,7 +1319,7 @@ function renderStats(){
 
 async function loadStats(windowName){
   try{
-    const response=await fetch(`${API}/stats?window=${encodeURIComponent(windowName)}`,{cache:'no-store'});
+    const response=await api(`/stats?window=${encodeURIComponent(windowName)}`);
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     statsData=await response.json();
     renderStats();
@@ -1125,28 +1355,39 @@ function triggerDownload({filename,mime,content}){
 }
 
 function filteredEventsForClient(){
-  return events.filter(event=>{
-    if(!localMatchesQuickFilters(catalog,event,quick,favoriteMobs))return false;
-    if(settings.onlyAlive&&isDeath(event))return false;
-    if(settings.onlyMatches&&matchingRules(catalog,event,settings.rules).length===0)return false;
-    return true;
-  });
+  prepareMatchCache();
+  return events.filter(eventMatchesView);
+}
+
+function setExportBusy(busy){
+  exporting=busy;
+  $('export-csv').disabled=busy;
+  $('export-json').disabled=busy;
 }
 
 async function exportData(format){
-  const rows=filteredEventsForClient();
-  if(quick.favoritesOnly||!rows.length){
-    if(!rows.length){
-      notice(t('spawn.export.none'),true);
-      return;
-    }
-    triggerDownload(clientExport(rows,format));
+  if(exporting)return;
+  const fallbackRows=filteredEventsForClient();
+  if(quick.favoritesOnly&&!favoriteMobs.length){
+    notice(t('spawn.export.none'),true);
     return;
   }
+  setExportBusy(true);
   try{
-    const params=new URLSearchParams(buildFilterParams(quick));
+    const params=new URLSearchParams(buildFilterParams(effectiveQuick(),favoriteMobs));
+    if(settings.onlyMatches){
+      params.set('format','json');
+      const response=await api(`/export?${params.toString()}`);
+      if(!response.ok)throw new Error(`HTTP ${response.status}`);
+      const all=await response.json();
+      prepareMatchCache();
+      const rows=(Array.isArray(all)?all:[]).filter(event=>matchesForEvent(event).length>0);
+      if(!rows.length){notice(t('spawn.export.none'),true);return}
+      triggerDownload(clientExport(rows,format));
+      return;
+    }
     params.set('format',format);
-    const response=await fetch(`${API}/export?${params.toString()}`,{cache:'no-store'});
+    const response=await api(`/export?${params.toString()}`);
     if(!response.ok)throw new Error(`HTTP ${response.status}`);
     const blob=await response.blob();
     const disposition=response.headers.get('Content-Disposition')||'';
@@ -1163,7 +1404,9 @@ async function exportData(format){
   }catch(error){
     console.error(error);
     notice(t('spawn.export.failed'),true);
-    triggerDownload(clientExport(rows,format));
+    if(fallbackRows.length)triggerDownload(clientExport(fallbackRows,format));
+  }finally{
+    setExportBusy(false);
   }
 }
 
@@ -1275,7 +1518,7 @@ function renderOps(){
 
 async function fetchDeadLetters(){
   try{
-    const response=await fetch(`${API}/dead-letters?limit=50`,{cache:'no-store'});
+    const response=await api('/dead-letters?limit=50');
     if(!response.ok)return;
     const payload=await response.json();
     deadLetters=Array.isArray(payload.deadLetters)?payload.deadLetters:[];
@@ -1295,12 +1538,17 @@ async function runAdminTask(kind){
     return;
   }
   try{
-    const response=await fetch(`${API}/admin/${kind}`,{method:'POST'});
+    const response=await api(`/admin/${kind}`,{
+      method:'POST',
+      headers:{'X-Zorr-Admin':'1'},
+    });
     const payload=await response.json().catch(()=>({}));
     if(response.ok&&payload.started){
       notice(t('spawn.ops.taskStarted'));
       setTimeout(refreshStatus,1500);
       setTimeout(refreshStatus,5000);
+      if(kind==='reconcile')setTimeout(refreshSnapshot,2500);
+      else setTimeout(refreshSnapshot,5000);
     }else if(response.status===409){
       notice(payload.reason==='already running'
         ?t('spawn.ops.taskAlreadyRunning')
@@ -1336,7 +1584,7 @@ function bindRuleEditorEvents(){
   });
   $('rule-target').addEventListener('input',()=>{
     targetQuery=$('rule-target').value;
-    renderTargetGrid();
+    scheduleTargetGrid();
   });
   $('multi-toggle').addEventListener('click',()=>{
     multiMode=!multiMode;
@@ -1400,6 +1648,9 @@ function bindRuleEditorEvents(){
   grid.addEventListener('pointerup',()=>{
     if(holdState&&holdState.releasedAt===0)holdState.releasedAt=Date.now();
   });
+  grid.addEventListener('contextmenu',event=>{
+    if(pointerDown||holdState)event.preventDefault();
+  });
 
   $('selected-strip').addEventListener('click',event=>{
     const chip=event.target.closest('[data-remove-target]');
@@ -1429,7 +1680,8 @@ function bindEvents(){
   $('only-alive').addEventListener('change',()=>{
     settings.onlyAlive=$('only-alive').checked;
     persistSettings();
-    renderFeed();
+    if(historyMode)runHistorySearch();
+    else renderFeed();
   });
   $('only-matches').addEventListener('change',()=>{
     settings.onlyMatches=$('only-matches').checked;
@@ -1468,6 +1720,22 @@ function bindEvents(){
   $('export-csv').addEventListener('click',()=>exportData('csv'));
   $('export-json').addEventListener('click',()=>exportData('json'));
 
+  $('open-api-config').addEventListener('click',openApiConfigDialog);
+  $('close-api').addEventListener('click',()=>$('api-dialog').close());
+  $('cancel-api').addEventListener('click',()=>$('api-dialog').close());
+  $('api-dialog').addEventListener('click',event=>{
+    if(event.target===$('api-dialog'))$('api-dialog').close();
+  });
+  $('api-form').addEventListener('submit',event=>{
+    event.preventDefault();
+    saveApiConfig($('api-base').value,$('api-token').value);
+    location.reload();
+  });
+  $('reset-api').addEventListener('click',()=>{
+    saveApiConfig('','');
+    location.reload();
+  });
+
   $('open-ops').addEventListener('click',openOps);
   $('close-ops').addEventListener('click',()=>$('ops-dialog').close());
   $('reconcile-btn').addEventListener('click',()=>runAdminTask('reconcile'));
@@ -1484,9 +1752,17 @@ function bindEvents(){
   $('feed').addEventListener('click',event=>{
     const fav=event.target.closest('[data-fav-mob]');
     if(fav){
-      favoriteMobs=toggleFavoriteMob(favoriteMobs,fav.dataset.favMob);
+      const favKey=fav.dataset.favMob;
+      favoriteMobs=toggleFavoriteMob(favoriteMobs,favKey);
       saveFavoriteMobs(favoriteMobs);
-      renderFeed();
+      if(quick.favoritesOnly){
+        renderFeed();
+        const next=[...document.querySelectorAll('[data-fav-mob]')].find(button=>button.dataset.favMob===favKey);
+        (next||$('quick-favorites')).focus();
+      }else{
+        updateFavoriteButtons(favKey);
+        fav.focus();
+      }
       return;
     }
     const drop=event.target.closest('[data-drops]');
@@ -1507,6 +1783,38 @@ function bindEvents(){
     if(event.target.closest('#restarts')||event.target.closest('#restart-toggle'))return;
     toggleRestarts(false);
   });
+  document.addEventListener('keydown',event=>{
+    if(!restartOpen)return;
+    if(event.key==='Escape'){
+      event.preventDefault();
+      toggleRestarts(false);
+      return;
+    }
+    if(event.key!=='Tab')return;
+    const popup=$('restarts');
+    const focusable=[...popup.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')]
+      .filter(node=>!node.hidden&&node.offsetParent!==null);
+    if(!focusable.length){event.preventDefault();popup.focus();return;}
+    const first=focusable[0];
+    const last=focusable[focusable.length-1];
+    if(event.shiftKey&&(document.activeElement===first||document.activeElement===popup)){
+      event.preventDefault();
+      last.focus();
+    }else if(!event.shiftKey&&document.activeElement===last){
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  $('confirm-cancel').addEventListener('click',()=>resolveConfirm(false));
+  $('confirm-ok').addEventListener('click',()=>resolveConfirm(true));
+  $('confirm-close').addEventListener('click',()=>resolveConfirm(false));
+  $('confirm-dialog').addEventListener('cancel',event=>{
+    event.preventDefault();
+    resolveConfirm(false);
+  });
+  $('confirm-dialog').addEventListener('click',event=>{
+    if(event.target===$('confirm-dialog'))resolveConfirm(false);
+  });
   for(const id of ['rule-dialog','stats-dialog','ops-dialog']){
     const dialog=$(id);
     dialog.addEventListener('click',event=>{
@@ -1517,7 +1825,14 @@ function bindEvents(){
   bindRuleEditorEvents();
 }
 
+function openApiConfigDialog(){
+  $('api-base').value=getStoredApiBase();
+  $('api-token').value=getStoredApiToken();
+  $('api-dialog').showModal();
+}
+
 function updateRelativeTimes(){
+  if(typeof document!=='undefined'&&document.hidden)return;
   const lang=getLang();
   for(const node of document.querySelectorAll('[data-restart-time]')){
     node.title=`${formatDateTime(node.dataset.restartTime,lang)} · ${formatRelative(node.dataset.restartTime,lang)}`;
@@ -1529,6 +1844,7 @@ function updateRelativeTimes(){
 
 async function init(){
   try{
+    applyApiConfigFromQuery();
     const catalogUrl=__CATALOG_URL__;
     const response=await fetch(catalogUrl);
     if(!response.ok)throw new Error(`Catalog HTTP ${response.status}`);
@@ -1547,6 +1863,10 @@ async function init(){
     bindLangSwitches();
     document.title=t('spawn.title');
     bindEvents();
+    if(location.hash==='#api-config'||location.hash==='#configure'){
+      openApiConfigDialog();
+      history.replaceState(null,'',location.pathname+location.search);
+    }
 
     renderNotificationButton();
     renderRules();
@@ -1560,7 +1880,15 @@ async function init(){
     }
     connect();
     setInterval(updateRelativeTimes,30000);
-    setInterval(()=>{if(!streamConnected)renderConnection()},5000);
+    setInterval(()=>{
+      if(!streamConnected&&!historyMode&&document.visibilityState==='visible')refreshSnapshot();
+    },5000);
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden){
+        updateRelativeTimes();
+        if(!streamConnected&&!historyMode)refreshSnapshot();
+      }
+    });
 
     onLangChange(()=>{
       document.title=t('spawn.title');
@@ -1580,6 +1908,7 @@ async function init(){
   }catch(error){
     console.error(error);
     notice(t('spawn.pageLoadFailed'),true);
+    showLoadError(t('spawn.pageLoadFailed'));
   }
 }
 

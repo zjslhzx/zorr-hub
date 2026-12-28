@@ -7,23 +7,20 @@ import {
   formatNumber,
 } from "../../../shared/format.mjs";
 import { recipeAtSlot, slotAt } from "../../assembler/src/schedule.mjs";
+import { escapeHtml as escape, arrowSvg } from "../../../shared/dom.mjs";
+import { applyApiConfigFromQuery, apiFetch } from "../../../shared/api-config.mjs";
 
 const $ = (id) => document.getElementById(id);
-const escape = (value) =>
-  String(value).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
-const arrow =
-  '<svg class="arrow" viewBox="0 0 20 12" width="20" height="12" aria-hidden="true"><path d="M1 6h17M13 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const arrow = arrowSvg("arrow");
 
 let assembler = null; // {data, dataURL, entries, slot}
+let assemblerError = false;
+let assemblerPromise = null;
+let lastBoundaryRefresh = 0;
 let spawnStatus = null;
 let spawnAvailable = false;
 let spawnError = false;
+let spawnPromise = null;
 
 function favorites() {
   try {
@@ -45,7 +42,10 @@ function renderAssembler() {
   const body = $("assembler-body");
   const badge = $("assembler-badge");
   if (!assembler) {
-    body.innerHTML = `<p class="zh-muted">${escape(t("hub.noRecipe"))}</p>`;
+    const message = assemblerError
+      ? `${escape(t("hub.assemblerUnavailable"))} <button type="button" class="zh-button" data-retry="assembler">${escape(t("common.retry"))}</button>`
+      : `<p class="zh-muted">${escape(t("hub.noRecipe"))}</p>`;
+    body.innerHTML = assemblerError ? `<p class="zh-muted">${message}</p>` : message;
     badge.hidden = true;
     return;
   }
@@ -77,7 +77,9 @@ function renderSpawn() {
   const badge = $("spawn-badge");
   if (!spawnAvailable) {
     badge.hidden = true;
-    body.innerHTML = `<p class="zh-muted">${escape(spawnError ? t("hub.spawnUnavailable") : t("common.loading"))}</p>`;
+    body.innerHTML = spawnError
+      ? `<p class="zh-muted">${escape(t("hub.spawnUnavailable"))} <a class="zh-button" href="./spawn/#api-config">${escape(t("hub.configureApi"))}</a> <button type="button" class="zh-button" data-retry="spawn">${escape(t("common.retry"))}</button></p>`
+      : `<p class="zh-muted">${escape(t("common.loading"))}</p>`;
     return;
   }
   const status = spawnStatus;
@@ -111,57 +113,77 @@ function renderSpawn() {
 }
 
 function tick() {
+  if (document.hidden) return;
   const node = $("hub-countdown");
   if (!node) return;
   const remaining = Number(node.dataset.end) - Date.now();
   if (remaining <= 0) {
-    refreshAssembler();
+    const now = Date.now();
+    if (now - lastBoundaryRefresh > 3000) {
+      lastBoundaryRefresh = now;
+      refreshAssembler();
+    }
     return;
   }
-  node.textContent = formatRemaining(remaining, getLang());
+  const text = formatRemaining(remaining, getLang());
+  if (node.textContent !== text) node.textContent = text;
 }
 
-async function refreshAssembler() {
-  try {
-    const manifestResponse = await fetch("./assembler/manifest.json", { cache: "no-store" });
-    if (!manifestResponse.ok) throw new Error(`manifest HTTP ${manifestResponse.status}`);
-    const manifest = await manifestResponse.json();
-    const dataURL = new URL(manifest.data, new URL("./assembler/", location.href));
-    const dataResponse = await fetch(dataURL, { cache: "no-store" });
-    if (!dataResponse.ok) throw new Error(`data HTTP ${dataResponse.status}`);
-    const data = await dataResponse.json();
-    const now = Date.now();
-    const slot = slotAt(now, data.intervalMs);
-    const entries = data.recipes.map((_, i) => ({
-      ...recipeAtSlot(slot + i, data.recipes, data.intervalMs),
-      index: i,
-    }));
-    assembler = { data, dataURL, entries, slot };
-  } catch (error) {
-    console.error(error);
-    assembler = null;
-  }
-  renderAssembler();
-}
-
-async function refreshSpawn() {
-  try {
-    const response = await fetch("./spawn/api/status", { cache: "no-store" });
-    if (!response.ok) throw new Error(`status HTTP ${response.status}`);
-    spawnStatus = await response.json();
-    spawnAvailable = true;
-    spawnError = false;
-  } catch (error) {
-    console.error(error);
-    if (!spawnStatus) {
-      spawnAvailable = false;
-      spawnError = true;
+function refreshAssembler() {
+  if (assemblerPromise) return assemblerPromise;
+  assemblerPromise = (async () => {
+    try {
+      const manifestResponse = await fetch("./assembler/manifest.json", { cache: "no-cache" });
+      if (!manifestResponse.ok) throw new Error(`manifest HTTP ${manifestResponse.status}`);
+      const manifest = await manifestResponse.json();
+      const dataURL = new URL(manifest.data, new URL("./assembler/", location.href));
+      const dataResponse = await fetch(dataURL);
+      if (!dataResponse.ok) throw new Error(`data HTTP ${dataResponse.status}`);
+      const data = await dataResponse.json();
+      const now = Date.now();
+      const slot = slotAt(now, data.intervalMs);
+      const entries = data.recipes.map((_, i) => ({
+        ...recipeAtSlot(slot + i, data.recipes, data.intervalMs),
+        index: i,
+      }));
+      assembler = { data, dataURL, entries, slot };
+      assemblerError = false;
+    } catch (error) {
+      console.error(error);
+      if (!assembler) assemblerError = true;
     }
-  }
-  renderSpawn();
+    renderAssembler();
+  })().finally(() => {
+    assemblerPromise = null;
+  });
+  return assemblerPromise;
+}
+
+function refreshSpawn() {
+  if (spawnPromise) return spawnPromise;
+  spawnPromise = (async () => {
+    try {
+      const response = await apiFetch("/status", {}, "./spawn/api");
+      if (!response.ok) throw new Error(`status HTTP ${response.status}`);
+      spawnStatus = await response.json();
+      spawnAvailable = true;
+      spawnError = false;
+    } catch (error) {
+      console.error(error);
+      if (!spawnStatus) {
+        spawnAvailable = false;
+        spawnError = true;
+      }
+    }
+    renderSpawn();
+  })().finally(() => {
+    spawnPromise = null;
+  });
+  return spawnPromise;
 }
 
 async function init() {
+  applyApiConfigFromQuery();
   bindLangSwitches();
   document.title = t("hub.title");
   onLangChange(() => {
@@ -169,10 +191,26 @@ async function init() {
     renderAssembler();
     renderSpawn();
   });
+  document.addEventListener("click", (event) => {
+    const retry = event.target.closest("[data-retry]");
+    if (!retry) return;
+    if (retry.dataset.retry === "assembler") refreshAssembler();
+    else refreshSpawn();
+  });
   await Promise.all([refreshAssembler(), refreshSpawn()]);
   setInterval(tick, 1000);
-  setInterval(refreshAssembler, 60_000);
-  setInterval(refreshSpawn, 10_000);
+  setInterval(() => {
+    if (!document.hidden) refreshAssembler();
+  }, 60_000);
+  setInterval(() => {
+    if (!document.hidden) refreshSpawn();
+  }, 10_000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      refreshSpawn();
+      tick();
+    }
+  });
 }
 
 init();

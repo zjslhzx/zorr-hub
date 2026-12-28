@@ -9,6 +9,7 @@ User=zorr
 Group=zorr
 WorkingDirectory=/opt/zorr-hub
 EnvironmentFile=/opt/zorr-hub/.env
+Environment=PYTHONUNBUFFERED=1
 ExecStart=/opt/zorr-hub/.venv/bin/python /opt/zorr-hub/bot/main.py --serve
 Restart=always
 RestartSec=5

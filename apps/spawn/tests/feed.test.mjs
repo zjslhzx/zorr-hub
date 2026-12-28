@@ -60,13 +60,18 @@ test('filter parameters and history queries encode server filters only',()=>{
     to:new Date('2026-10-22T23:59:59.999').toISOString(),
   });
   assert.equal(params.favoritesOnly,undefined);
-  const query=historyQuery(quick,{before:123,limit:50});
+  assert.deepEqual(buildFilterParams(quick,['rock','tumbleweed']),{
+    ...params,mobs:'rock,tumbleweed',
+  });
+  const query=historyQuery(quick,{before:123,limit:50},['rock']);
   const parsed=new URLSearchParams(query);
   assert.equal(parsed.get('before'),'123');
   assert.equal(parsed.get('limit'),'50');
   assert.equal(parsed.get('q'),'rock');
+  assert.equal(parsed.get('mobs'),'rock');
   assert.equal(new URLSearchParams(filterQueryString(defaultQuickFilters())).toString(),'');
 });
+
 
 const baseEvent={
   id:10,key:'10:0',messageId:'10',channelId:'1',mob:'rock',mobName:'Rock',

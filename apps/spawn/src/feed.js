@@ -47,8 +47,9 @@ export function toggleFavoriteMob(list,mob){
   return list.includes(key)?list.filter(item=>item!==key):[...list,key];
 }
 
-// Server-side filter parameters (favoritesOnly is client-side only).
-export function buildFilterParams(quick){
+// Server-side filter parameters. Favorites are sent as a mob list when the
+// caller provides one, keeping history totals and exports consistent.
+export function buildFilterParams(quick,favoriteMobs=null){
   const params={};
   if(quick.q&&quick.q.trim())params.q=quick.q.trim();
   if(quick.rarity!==''&&quick.rarity!==null&&quick.rarity!==undefined)params.rarity=String(quick.rarity);
@@ -57,15 +58,18 @@ export function buildFilterParams(quick){
   if(quick.alive==='true'||quick.alive==='false')params.alive=quick.alive;
   if(quick.from)params.from=new Date(`${quick.from}T00:00:00`).toISOString();
   if(quick.to)params.to=new Date(`${quick.to}T23:59:59.999`).toISOString();
+  if(quick.favoritesOnly&&Array.isArray(favoriteMobs)&&favoriteMobs.length){
+    params.mobs=favoriteMobs.join(',');
+  }
   return params;
 }
 
-export function filterQueryString(quick){
-  return new URLSearchParams(buildFilterParams(quick)).toString();
+export function filterQueryString(quick,favoriteMobs=null){
+  return new URLSearchParams(buildFilterParams(quick,favoriteMobs)).toString();
 }
 
-export function historyQuery(quick,{before=null,limit=100}={}){
-  const params=new URLSearchParams(buildFilterParams(quick));
+export function historyQuery(quick,{before=null,limit=100}={},favoriteMobs=null){
+  const params=new URLSearchParams(buildFilterParams(quick,favoriteMobs));
   if(before)params.set('before',String(before));
   params.set('limit',String(limit));
   return params.toString();
@@ -106,8 +110,8 @@ export function localMatchesQuickFilters(catalog,event,quick,favoriteMobs=[]){
     }
   }
   if(quick.favoritesOnly){
-    const favorites=new Set(favoriteMobs||[]);
-    if(!favorites.has(event.mob)&&!favorites.has(event.mobName))return false;
+    if(!favoriteMobs||!favoriteMobs.length)return false;
+    if(!favoriteMobs.includes(event.mob)&&!favoriteMobs.includes(event.mobName))return false;
   }
   return true;
 }

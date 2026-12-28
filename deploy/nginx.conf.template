@@ -1,5 +1,6 @@
 # Nginx reverse proxy for Zorr Hub (static dist/ + authenticated spawn API).
-# Replace zorr.example.com and __API_TOKEN__ before use.
+# Replace zorr.example.com and __API_TOKEN__ before use, and terminate TLS
+# (certbot or an upstream proxy) before exposing this server publicly.
 server {
     listen 80;
     listen [::]:80;
@@ -8,13 +9,38 @@ server {
     root /opt/zorr-hub/dist;
     index index.html;
 
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/plain text/css application/javascript application/json application/manifest+json image/svg+xml;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+
     location / {
         try_files $uri $uri/ =404;
     }
 
+    # Never proxy admin write routes, even though the upstream token is injected.
+    location ~ ^/spawn/api/admin(/|$) {
+        return 403;
+    }
+
     # Hashed assets can be cached aggressively.
-    location ~* \.[0-9a-f]{12}\.(js|css|png|ttf)$ {
+    location ~* \.[0-9a-f]{12}\.(js|css|json|png|webp|ttf|woff2)$ {
         add_header Cache-Control "public, max-age=31536000, immutable";
+        try_files $uri =404;
+    }
+
+    location = /spawn/sw.js {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
+    location ~* /(index\.html|manifest\.json)$ {
+        add_header Cache-Control "no-cache";
         try_files $uri =404;
     }
 
@@ -28,6 +54,5 @@ server {
         proxy_buffering off;
         proxy_cache off;
         proxy_read_timeout 1h;
-        add_header X-Content-Type-Options nosniff always;
     }
 }

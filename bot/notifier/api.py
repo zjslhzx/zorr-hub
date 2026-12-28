@@ -20,7 +20,7 @@ from .store import EventStore
 
 log = logging.getLogger("zorr-hub.api")
 
-FILTER_KEYS = ("q", "mob", "rarity", "variant", "type", "alive", "killer",
+FILTER_KEYS = ("q", "mob", "mobs", "rarity", "variant", "type", "alive", "killer",
                "channel", "from", "to", "known")
 CSV_COLUMNS = [
     "key", "messageId", "channelId", "type", "dead", "mob", "mobName", "known",
@@ -53,6 +53,35 @@ def event_name(event: dict) -> str:
     return "death" if is_death(event) else "spawn"
 
 
+def _later(current: str | None, candidate: str | None) -> str | None:
+    if not candidate:
+        return current
+    if not current or str(candidate) > str(current):
+        return candidate
+    return current
+
+
+def _meta_int(store: EventStore, key: str) -> int:
+    try:
+        raw = store.get_meta(key)
+        return int(raw) if raw and str(raw).lstrip("-").isdigit() else 0
+    except Exception:
+        return 0
+
+
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Content-Security-Policy": (
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; "
+        "worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    ),
+}
+
+
 class SpawnService:
     def __init__(self, store: EventStore, *, demo: bool = False,
                  parser: SpawnParser | None = None) -> None:
@@ -68,11 +97,20 @@ class SpawnService:
         recent_restarts = self.store.latest_restarts(1)
         self.last_restart_at = recent_restarts[0].get("createdAt") if recent_restarts else None
         self.backfill_complete = False
-        self.unparsed_spawns = 0
-        self.unparsed_deaths = 0
-        self.unparsed_restarts = 0
+        self.unparsed_spawns = _meta_int(store, "stats:unparsed_spawns")
+        self.unparsed_deaths = _meta_int(store, "stats:unparsed_deaths")
+        self.unparsed_restarts = _meta_int(store, "stats:unparsed_restarts")
         self.channels: dict[int, dict] = {}
         self.unknown_mobs: set[str] = set()
+        try:
+            persisted_unknown = json.loads(self.store.get_meta("stats:unknown_mobs") or "[]")
+            if isinstance(persisted_unknown, list):
+                self.unknown_mobs = {str(name) for name in persisted_unknown if name}
+        except (TypeError, ValueError, json.JSONDecodeError):
+            pass
+        self._status_version = -1
+        self._counts_cache: dict | None = None
+        self._dead_letters_cache = 0
         self.database_path = ""
         self.reconcile_callback = None
         self.backfill_callback = None
@@ -101,7 +139,12 @@ class SpawnService:
         return info
 
     def status(self) -> dict:
-        counts = self.store.status_counts()
+        version = getattr(self.store, "write_version", None)
+        if version is None or version != self._status_version or self._counts_cache is None:
+            self._counts_cache = self.store.status_counts()
+            self._dead_letters_cache = self.store.dead_letter_count()
+            self._status_version = version
+        counts = self._counts_cache
         channels = [
             {"id": info["id"], "name": info.get("name"),
              "backfill": info.get("backfill", {})}
@@ -119,7 +162,7 @@ class SpawnService:
             "alive": counts["alive"], "earliest": counts["earliest"], "latest": counts["latest"],
             "unknownMobs": len(self.unknown_mobs),
             "unknownMobNames": sorted(self.unknown_mobs),
-            "deadLetters": self.store.dead_letter_count(),
+            "deadLetters": self._dead_letters_cache,
             "retention": {"spawns": self.store.retention,
                           "changes": self.store.change_retention,
                           "restarts": self.store.restart_retention},
@@ -135,6 +178,11 @@ class SpawnService:
             created_at=_iso(created_at) if isinstance(created_at, datetime) else created_at,
             reason=reason, text=text,
         )
+
+    def _bump_unparsed(self, name: str) -> None:
+        value = getattr(self, name) + 1
+        setattr(self, name, value)
+        self.store.set_meta(f"stats:{name}", str(value))
 
     def ingest(self, message, *, historical: bool = False,
                channel_id: int | str | None = None) -> list[dict]:
@@ -158,7 +206,7 @@ class SpawnService:
         if restarts:
             return [event for event in (self.publish(item) for item in restarts) if event]
         if "server restarted" in lower:
-            self.unparsed_restarts += 1
+            self._bump_unparsed("unparsed_restarts")
             self._dead_letter(channel_id=channel_id, message_id=message_id,
                               created_at=created_at, reason="unparsed_restart", texts=texts)
 
@@ -170,7 +218,7 @@ class SpawnService:
         if deaths:
             return [event for event in (self.publish(item) for item in deaths) if event]
         if "defeated" in lower:
-            self.unparsed_deaths += 1
+            self._bump_unparsed("unparsed_deaths")
             self._dead_letter(channel_id=channel_id, message_id=message_id,
                               created_at=created_at, reason="unparsed_defeat", texts=texts)
 
@@ -181,7 +229,7 @@ class SpawnService:
         if events:
             return [event for event in (self.publish(item) for item in events) if event]
         if "has spawned" in lower or "mob spawned" in lower:
-            self.unparsed_spawns += 1
+            self._bump_unparsed("unparsed_spawns")
             self._dead_letter(channel_id=channel_id, message_id=message_id,
                               created_at=created_at, reason="unparsed_spawn", texts=texts)
         return []
@@ -196,23 +244,36 @@ class SpawnService:
         if not event:
             return None
         if event.get("known") is False:
-            self.unknown_mobs.add(str(event.get("mobName") or event.get("mob") or "unknown"))
+            unknown_name = str(event.get("mobName") or event.get("mob") or "unknown")
+            if unknown_name not in self.unknown_mobs:
+                self.unknown_mobs.add(unknown_name)
+                self.store.set_meta("stats:unknown_mobs",
+                                    json.dumps(sorted(self.unknown_mobs), ensure_ascii=False))
         if is_restart(event):
-            restart_at = event.get("createdAt")
-            if restart_at and (self.last_restart_at is None or restart_at > self.last_restart_at):
-                self.last_restart_at = restart_at
+            self.last_restart_at = _later(self.last_restart_at, event.get("createdAt"))
         elif is_death(event):
-            self.last_death_at = event.get("killedAt")
+            self.last_death_at = _later(self.last_death_at, event.get("killedAt"))
         else:
-            self.last_spawn_at = event["createdAt"]
-        for queue in tuple(self.listeners):
-            if queue.full():
-                queue.get_nowait()
-                queue.put_nowait(None)
-                self.listeners.discard(queue)
-            else:
-                queue.put_nowait(event)
+            self.last_spawn_at = _later(self.last_spawn_at, event.get("createdAt"))
+        # Historical backfill/reconcile updates are delivered through snapshots,
+        # never fanned out as live stream events (which would flood open pages).
+        if not event.get("historical"):
+            for queue in tuple(self.listeners):
+                if queue.full():
+                    queue.get_nowait()
+                    queue.put_nowait(None)
+                    self.listeners.discard(queue)
+                else:
+                    queue.put_nowait(event)
         return event
+
+    def ingest_many(self, messages, *, historical: bool = True) -> list[list[dict]]:
+        """Ingest messages inside one SQLite transaction (used by backfill)."""
+        results: list[list[dict]] = []
+        with self.store.batch():
+            for message in messages:
+                results.append(self.ingest(message, historical=historical))
+        return results
 
     # -- background admin tasks ------------------------------------------
 
@@ -278,12 +339,11 @@ def history_payload(service: SpawnService, after: int, limit: int = 200) -> dict
     expired = after > current or bool(after and first and after < first - 1)
     snapshot = not after or bool(expired)
     if snapshot:
-        events = service.store.latest(limit)
-        total = service.store.count()
+        events, anchor, total = service.store.snapshot_events(limit)
         payload = {
             "snapshot": True, "reset": bool(expired), "cursor": current,
             "events": events, "hasMore": total > len(events),
-            "oldestId": events[0]["id"] if events else None, "total": total,
+            "oldestId": anchor, "total": total,
             "restarts": service.store.latest_restarts(), "status": service.status(),
         }
     else:
@@ -332,16 +392,32 @@ def _safe_static_path(static_dir: Path, raw_path: str) -> Path | None:
 
 
 def create_app(service: SpawnService, token: str, *, heartbeat: float = 15,
-               local: bool = False, static_dir: str | Path | None = None) -> web.Application:
+               local: bool = False, static_dir: str | Path | None = None,
+               enable_admin: bool = True,
+               cors_origins: tuple[str, ...] | list[str] | None = None) -> web.Application:
     if not token and not local:
         raise ValueError("API_TOKEN is required for --serve")
+    cors = tuple(str(origin).strip() for origin in (cors_origins or ()) if str(origin).strip())
 
     @web.middleware
     async def authenticate(request, handler):
+        if request.method == "OPTIONS":
+            return web.Response(status=204)
         if local or request.path == "/healthz":
+            if (local and request.method not in ("GET", "HEAD", "OPTIONS")
+                    and "/api/admin/" in request.path
+                    and request.headers.get("X-Zorr-Admin") != "1"):
+                return web.json_response({"error": "Forbidden"}, status=403,
+                                         headers={"Cache-Control": "no-store"})
             return await handler(request)
         supplied = request.headers.get("Authorization", "")
-        if not secrets.compare_digest(supplied.encode(), ("Bearer " + token).encode()):
+        authorized = secrets.compare_digest(supplied.encode(), ("Bearer " + token).encode())
+        if not authorized and request.path in ("/api/stream", "/spawn/api/stream"):
+            query_token = request.query.get("token", "")
+            authorized = bool(query_token) and secrets.compare_digest(
+                query_token.encode(), token.encode()
+            )
+        if not authorized:
             return web.json_response({"error": "Unauthorized"}, status=401,
                                      headers={"Cache-Control": "no-store"})
         return await handler(request)
@@ -349,16 +425,43 @@ def create_app(service: SpawnService, token: str, *, heartbeat: float = 15,
     app = web.Application(middlewares=[authenticate])
     no_store = {"Cache-Control": "no-store"}
 
+    @app.on_response_prepare.append
+    async def add_security_and_cors_headers(request, response):
+        for name, value in SECURITY_HEADERS.items():
+            response.headers.setdefault(name, value)
+        origin = request.headers.get("Origin")
+        if origin and cors:
+            if "*" in cors:
+                allow_origin = "*"
+            elif origin in cors:
+                allow_origin = origin
+            else:
+                allow_origin = None
+            if allow_origin:
+                response.headers.setdefault("Access-Control-Allow-Origin", allow_origin)
+                response.headers.setdefault("Vary", "Origin")
+                response.headers.setdefault(
+                    "Access-Control-Allow-Headers",
+                    "Authorization, Content-Type, X-Zorr-Admin",
+                )
+                response.headers.setdefault("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+                response.headers.setdefault("Access-Control-Max-Age", "600")
+
+    def ok(data, *, status: int = 200, headers: dict | None = None) -> web.Response:
+        response = web.json_response(data, status=status, headers=headers)
+        response.enable_compression()
+        return response
+
     async def health(_):
-        return web.json_response({"ok": True})
+        return ok({"ok": True})
 
     async def status(_):
-        return web.json_response(service.status(), headers=no_store)
+        return ok(service.status(), headers=no_store)
 
     async def events(request):
         cursor = read_cursor(request)
         limit = read_limit(request, 200, 1000)
-        return web.json_response(history_payload(service, cursor, limit), headers=no_store)
+        return ok(history_payload(service, cursor, limit), headers=no_store)
 
     async def stream(request):
         after = read_cursor(request)
@@ -392,7 +495,9 @@ def create_app(service: SpawnService, token: str, *, heartbeat: float = 15,
                         await response.write(sse(event_name(event), event, event["sequence"]))
                         after = event["sequence"]
                 except asyncio.TimeoutError:
-                    await response.write(sse("status", service.status()))
+                    # Lightweight keepalive comment: counts update through feed
+                    # events/snapshots, so heartbeats must not reserialize status.
+                    await response.write(b": keepalive\n\n")
         except (ConnectionResetError, ConnectionError):
             pass
         finally:
@@ -409,14 +514,14 @@ def create_app(service: SpawnService, token: str, *, heartbeat: float = 15,
             before_id = int(before_raw)
         limit = read_limit(request, 100, 500)
         result = service.store.history(filters, before_id=before_id, limit=limit)
-        return web.json_response({**result, "filters": filters}, headers=no_store)
+        return ok({**result, "filters": filters}, headers=no_store)
 
     async def stats(request):
         window = request.query.get("window", "all")
         if window not in ("24h", "7d", "all"):
             window = "all"
         channel = request.query.get("channel") or None
-        return web.json_response(service.store.stats(window, channel), headers=no_store)
+        return ok(service.store.stats(window, channel), headers=no_store)
 
     def export_csv(rows: list[dict]) -> bytes:
         buffer = io.StringIO()
@@ -442,38 +547,78 @@ def create_app(service: SpawnService, token: str, *, heartbeat: float = 15,
         fmt = request.query.get("format", "json").lower()
         if fmt not in ("csv", "json"):
             raise web.HTTPBadRequest(text="Unsupported format")
-        rows = service.store.export_rows(parse_filters(request))
+        filters = parse_filters(request)
         day = datetime.now(timezone.utc).strftime("%Y%m%d")
         if fmt == "csv":
-            body = export_csv(rows)
             headers = {
                 **no_store,
                 "Content-Type": "text/csv; charset=utf-8",
                 "Content-Disposition": f'attachment; filename="zorr-spawns-{day}.csv"',
             }
         else:
-            body = json.dumps(rows, ensure_ascii=False).encode("utf-8")
             headers = {
                 **no_store,
                 "Content-Type": "application/json; charset=utf-8",
                 "Content-Disposition": f'attachment; filename="zorr-spawns-{day}.json"',
             }
-        return web.Response(body=body, headers=headers)
+        response = web.StreamResponse(headers=headers)
+        try:
+            response.enable_compression()
+        except Exception:  # pragma: no cover - compression optional
+            pass
+        await response.prepare(request)
+        if fmt == "csv":
+            buffer = io.StringIO()
+            writer = csv.writer(buffer)
+            await response.write(b"\xef\xbb\xbf")
+            writer.writerow(CSV_COLUMNS)
+            await response.write(buffer.getvalue().encode("utf-8"))
+            buffer.seek(0)
+            buffer.truncate(0)
+            for event in service.store.iter_export_rows(filters):
+                dead = is_death(event)
+                writer.writerow([
+                    event.get("key", ""), event.get("messageId", ""),
+                    event.get("channelId", ""), "death" if dead else event.get("type", "spawn"),
+                    1 if dead else 0, event.get("mob", ""), event.get("mobName", ""),
+                    1 if event.get("known", True) else 0, event.get("rarity", ""),
+                    event.get("rarityName", ""), event.get("variant", ""),
+                    event.get("variantName", ""), event.get("name", ""),
+                    event.get("killedBy") or "",
+                    "" if event.get("damagePct") is None else event.get("damagePct"),
+                    event.get("createdAt") or "", event.get("killedAt") or "",
+                    event.get("sourceUrl") or "",
+                ])
+                chunk = buffer.getvalue()
+                if len(chunk) >= 65536:
+                    await response.write(chunk.encode("utf-8"))
+                    buffer.seek(0)
+                    buffer.truncate(0)
+            tail = buffer.getvalue()
+            if tail:
+                await response.write(tail.encode("utf-8"))
+        else:
+            await response.write(b"[")
+            first = True
+            for event in service.store.iter_export_rows(filters):
+                payload = json.dumps(event, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                await response.write((b"" if first else b",") + payload)
+                first = False
+            await response.write(b"]")
+        await response.write_eof()
+        return response
 
     async def dead_letters(request):
         limit = read_limit(request, 50, 200)
-        return web.json_response({"deadLetters": service.store.dead_letters(limit)},
-                                 headers=no_store)
+        return ok({"deadLetters": service.store.dead_letters(limit)}, headers=no_store)
 
     async def admin_reconcile(_):
         result = service.request_reconcile()
-        return web.json_response(result, status=200 if result.get("started") else 409,
-                                 headers=no_store)
+        return ok(result, status=200 if result.get("started") else 409, headers=no_store)
 
     async def admin_backfill(_):
         result = service.request_backfill()
-        return web.json_response(result, status=200 if result.get("started") else 409,
-                                 headers=no_store)
+        return ok(result, status=200 if result.get("started") else 409, headers=no_store)
 
     def add_api(path: str, handler, *, method: str = "GET") -> None:
         app.router.add_route(method, path, handler)
@@ -487,8 +632,9 @@ def create_app(service: SpawnService, token: str, *, heartbeat: float = 15,
     add_api("/api/stats", stats)
     add_api("/api/export", export)
     add_api("/api/dead-letters", dead_letters)
-    add_api("/api/admin/reconcile", admin_reconcile, method="POST")
-    add_api("/api/admin/backfill", admin_backfill, method="POST")
+    if enable_admin:
+        add_api("/api/admin/reconcile", admin_reconcile, method="POST")
+        add_api("/api/admin/backfill", admin_backfill, method="POST")
 
     if static_dir:
         root = Path(static_dir)
@@ -497,19 +643,23 @@ def create_app(service: SpawnService, token: str, *, heartbeat: float = 15,
             if not target.is_file():
                 fallback = root / "404.html"
                 if fallback.is_file():
-                    return web.Response(body=fallback.read_bytes(), status=404,
-                                        content_type="text/html", charset="utf-8")
+                    response = web.FileResponse(fallback, status=404, headers={
+                        "Cache-Control": "no-cache",
+                        "Content-Type": "text/html; charset=utf-8",
+                    })
+                    response.enable_compression()
+                    return response
                 raise web.HTTPNotFound()
             rel = target.resolve().relative_to(root.resolve()).as_posix()
-            headers = {"X-Content-Type-Options": "nosniff"}
+            headers = {"Cache-Control": "no-cache"}
             if re.search(r"\.[0-9a-f]{12}\.", rel):
                 headers["Cache-Control"] = "public, max-age=31536000, immutable"
-            else:
-                headers["Cache-Control"] = "no-cache"
             suffix = target.suffix.lower()
             content_type = MIME_OVERRIDES.get(suffix) or mimetypes.guess_type(target.name)[0] or "application/octet-stream"
-            return web.Response(body=target.read_bytes(), status=status_code,
-                                headers={**headers, "Content-Type": content_type})
+            headers["Content-Type"] = content_type
+            response = web.FileResponse(target, status=status_code, headers=headers)
+            response.enable_compression()
+            return response
 
         async def redirect_slash(request: web.Request):
             target = request.path.rstrip("/") + "/"

@@ -765,7 +765,8 @@ class RawEditTests(unittest.IsolatedAsyncioTestCase):
 class RestartBackfillTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.service = SimpleNamespace(ingest=Mock(return_value=[]))
-        self.reader = ChannelReader(limit=1, backfill=True, service=self.service)
+        self.reader = ChannelReader(limit=1, backfill=True, service=self.service,
+                                    guild_id=main.GUILD_ID or 123456)
         self.message = {
             **RESTART_FIXTURES["multi"]["message"],
             "channel_id": str(main.CHANNEL_ID), "guild_id": str(main.GUILD_ID),
